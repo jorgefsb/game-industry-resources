@@ -11,18 +11,18 @@
   "cadence": "trimestral",
   "archived_at": "2026-10-24",
   "archive_url": "/historico/2024-2025/",
-  "source_es": "Encuesta online pública, junio a octubre de 2025. 292 respuestas. Publicada el 1 de febrero de 2026.",
-  "source_en": "Public online survey, June to October 2025. 292 responses. Published February 1, 2026.",
-  "source_note_es": "Pulso público, no censo. El informe largo en PDF no está leído aquí.",
-  "source_note_en": "Public pulse, not a census. The long PDF report is not read here.",
+  "source_es": "Diagnóstico de la Industria Mexicana de Desarrollo de Videojuegos 2024-2025, de Motor de Juegos. Encuesta en línea, junio a octubre de 2025, 292 participantes. Publicado el 1 de febrero de 2026.",
+  "source_en": "2024-2025 assessment of the Mexican game development industry, by Motor de Juegos. Online survey, June to October 2025, 292 participants. Published February 1, 2026.",
+  "source_note_es": "Pulso público, no censo. Corregido el 4-dic-2026 tras leer la fuente: el 79% es la parte de los empleos que está en empresas de servicios.",
+  "source_note_en": "Public pulse, not a census. Corrected Dec 4, 2026 after reading the source: the 79% is the share of jobs at service companies.",
   "metrics": [
     {
       "key": "estudios_servicios",
       "value": "+50",
-      "label_es": "Estudios de servicios",
-      "label_en": "Services studios",
-      "detail_es": "Desarrollo y apoyo externo en el país.",
-      "detail_en": "External development and support in the country."
+      "label_es": "Empresas de desarrollo y servicios externos",
+      "label_en": "Development and external services companies",
+      "detail_es": "Así lo cuenta la fuente, en todo el país.",
+      "detail_en": "As counted by the source, nationwide."
     },
     {
       "key": "empleos_directos",
@@ -33,12 +33,12 @@
       "detail_en": "People getting paid to make games in Mexico."
     },
     {
-      "key": "puestos_en_desarrollo",
+      "key": "empleos_en_empresas_de_servicios",
       "value": "79%",
-      "label_es": "En desarrollo",
-      "label_en": "In development",
-      "detail_es": "Casi 8 de cada 10 puestos están en hacer el juego.",
-      "detail_en": "Almost 8 in 10 roles are making the game."
+      "label_es": "De los empleos",
+      "label_en": "Of the jobs",
+      "detail_es": "Están en empresas de servicios, que son 24% de las entidades.",
+      "detail_en": "Sit at service companies, which are 24% of the entities."
     },
     {
       "key": "facturacion_anual",
@@ -49,5 +49,6 @@
       "detail_en": "Average yearly figure for the services sector."
     }
   ],
-  "superseded_by": "data/pulsos/2026.json"
+  "superseded_by": "data/pulsos/2026.json",
+  "source_url": "https://www.motordejuegos.com/diagn%C3%B3stico-2024-2025"
 }
