@@ -28,11 +28,10 @@ Una guía por semana (tarea de los viernes). La meta: que cada búsqueda en espa
 
 ## Reescrituras pendientes (una al mes, en lugar de la guía de esa semana)
 
-Estas tres secciones nacieron de la estructura de otra fuente. Se rehacen con formato propio:
+Estas secciones nacieron de la estructura de otra fuente. Se rehacen con formato propio:
 
-1. `industria.html`: pasa a ser «Radar de la industria»: qué informes existen, de quién, de qué fecha y qué dicen, con liga a cada uno. Sin repetir sus tablas.
-2. `ecosistema.html`: pasa a ser un directorio que se puede filtrar por ciudad y por tipo (comunidad, evento, escuela), cada ficha con liga oficial revisada.
-3. `ciclo.html`: pasa a ser una ruta con las plantillas del kit y la calculadora metidas en cada etapa.
+1. `ecosistema.html`: pasa a ser un directorio que se puede filtrar por ciudad y por tipo (comunidad, evento, escuela), cada ficha con liga oficial revisada.
+2. `ciclo.html`: pasa a ser una ruta con las plantillas del kit y la calculadora metidas en cada etapa.
 
 ## Publicadas
 
@@ -40,15 +39,28 @@ Estas tres secciones nacieron de la estructura de otra fuente. Se rehacen con fo
    - Fuentes: documentación de Steamworks (incorporación, cuota, impuestos, pagos, precios), tabla 1 de tratados del IRS (rev. mayo 2023), W-8BEN del IRS y trámites del RFC del SAT. Todas en 200 el 13-nov-2026.
    - Ojo al revisar: la espera entre cuota y lanzamiento hoy es de 21 días (antes eran 30). El porcentaje de Steam no está en la documentación abierta; no se publicó cifra.
    - Sin «Lo que hemos visto»: EXPERIENCIA-JORGE.md no tiene nada sobre publicar en tienda todavía.
+   - Visitas (Pulso, 28 días al 4-dic): 5 vistas. Gamedev tuvo 7 visitas de google.com en total (Pulso sigue sin dar orígenes por página). Lleva 3 semanas.
    - Visitas (Pulso, 28 días al 27-nov): 3 vistas. Pulso da los orígenes por sitio, no por página: gamedev tuvo 5 visitas de google.com en total. Lleva 2 semanas publicada; el aviso de «revisar título» toca el 11-dic si sigue sin visitas de buscador.
 2. 2026-11-27 · Cuánto cuesta hacer un videojuego indie en Latinoamérica · `guias/cuanto-cuesta-hacer-un-videojuego-indie.html` · https://gamedev.jorgesuarez.com.mx/guias/cuanto-cuesta-hacer-un-videojuego-indie
    - Fuentes: cuota de Steam Direct y anuncio de reparto de 2018 (Valve), distribución de Epic Games Store, itch.io (FAQ y pagos), Play Console (alta y comisiones), Apple (programa y Small Business Program), licencias de Godot, Unity, Unreal, GameMaker y FMOD, FAQ de Nintendo y tipo de cambio de Banxico. Todas en 200 el 27-nov-2026; Epic y Unreal dan 403 a curl y 200 en navegador.
    - Ojo al revisar: Unity Pro «desde 2,310 dólares al año» y el tope de 200,000 de Personal cambian seguido. El precio de GameMaker Enterprise no se publicó porque la página no deja claro si es mensual o anual. La comisión base de Steam sigue sin estar en documentación abierta.
    - Sin cifras de sueldos ni rangos de presupuesto: no hay fuente pública con fecha y método para LATAM. El ejemplo de la cuenta usa números inventados y lo dice.
    - Sin «Lo que hemos visto»: EXPERIENCIA-JORGE.md no tiene nada sobre presupuestos todavía (la pregunta abierta 2 lo resolvería).
-   - Visitas (Pulso, 28 días): se mide desde el 4-dic.
+   - Visitas (Pulso, 28 días al 4-dic): no aparece entre las 12 rutas más vistas del sitio (la última de esa lista tiene 3 vistas), así que lleva menos de 3 en su primera semana.
    - La semana del 20-nov no hubo guía (la tarea no corrió).
+
+3. 2026-12-04 · Reescritura mensual: Radar de la industria (antes «Pulso MX») · `industria.html`, datos en `tools/revamp/radar.py` · https://gamedev.jorgesuarez.com.mx/industria
+   - Qué es: 20 informes con quién los hizo, fecha, método, qué dicen, sus límites y la liga. Filtros por lugar y tema, cinco preguntas para leer una cifra y la lista de lo que no se pudo leer. No repite tablas de nadie.
+   - Fuentes abiertas el 4-dic-2026: Motor de Juegos, The CIU, Endeavor México, IFT (edición 2024), BID, Observatorio UNRaf/ADVA, Abragames, Uruguay XXI, Pesquisa Game Brasil, DEV, GDC, Unity, Valve (dos), Sensor Tower, ESA, Bain, IGDA, Skillsearch y Aream/InvestGame. Todas 200 por curl salvo el PDF del BID (403 a curl; se leyó con WebFetch).
+   - Sin leer, y así se dice en la página: Newzoo GGMR 2026 (403), informe de GamesBeat/Xsolla (formulario), libro blanco de la Universidad de Colima (catálogo caído), documento completo de Endeavor (visor aparte). No se encontró censo de Chile, Colombia ni Perú.
+   - Ojo al revisar (marzo de 2027): el IFT 1S2025 vivía en somosaudiencias.ift.org.mx, dominio que ya no resuelve; Abragames presentó un avance 2026 que al 4-dic solo estaba en prensa; GDC ahora saca informe en noviembre; el Steam Year in Review 2026 debe salir en marzo.
+   - Corrección de paso: el archivo 2024-2025 decía «79% en desarrollo». La fuente dice que 79% de los empleos está en empresas de servicios. Corregido en `historico/2024-2025/`, `i18n.js` y `data/pulsos/2025.json`, ya con liga a Motor de Juegos.
+   - Sin «Lo que hemos visto»: EXPERIENCIA-JORGE.md no tiene nada sobre leer informes o cifras del sector.
+   - Visitas: se mide desde el 11-dic. /industria no estaba entre las 12 rutas más vistas en los 28 días previos.
+   - Esta semana no hubo guía de la cola (regla de la primera semana del mes). Sigue «Cómo cobrar en dólares por tu juego o tu trabajo desde México» el 11-dic.
 
 ## Cómo se arma una guía (técnico)
 
 El contenido vive en `tools/revamp/guias.py` (lista `GUIAS`). `build.py` genera `guias/<slug>.html` y `guias/index.html`, las mete al menú, al diccionario SEO y al sitemap. Texto en ES y EN por bloque; se muestra uno u otro con `data-l`.
+
+El Radar de la industria vive aparte en `tools/revamp/radar.py` (lista `INFORMES` y `NO_LEIDOS`); `build.py` genera `industria.html` con la función `radar()`. Regla: un informe solo entra con cifras si se abrió en la fuente el día de la revisión.

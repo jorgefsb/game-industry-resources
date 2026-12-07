@@ -32,7 +32,7 @@ GROUPS = [
     ("mexico-indie.html", "INDI-ES", "INDI-ES", "Pista de estudios indie en México", "Leads on indie studios in Mexico"),
   ]),
   ("industria", "Industria", "Industry", [
-    ("industria.html", "Pulso MX", "Mexico pulse", "Corte 2024-2025, ya histórico", "2024-2025 snapshot, now historical"),
+    ("industria.html", "Radar de la industria", "Industry radar", "Qué informes hay y qué dicen", "Which reports exist and what they say"),
     ("noticias/", "Noticias", "News", "Digest semanal de la región", "Weekly digest of the region"),
     ("actividad.html", "Actividad", "Activity", "Lanzamientos de referencia", "Reference launches"),
     ("gracias.html", "Fuentes y gracias", "Sources and thanks", "A quién le debemos este mapa", "Who we owe this map to"),
@@ -82,7 +82,7 @@ SEO = {
     "ecosistema.html": ("Videojuegos en México: comunidades, eventos y escuelas | Jorge Suárez", None, "/ecosistema"),
     "mexico-indie.html": ("Estudios indie de México: la pista de INDI-ES | Jorge Suárez",
                           "Estudios indie y eventos de México según INDI-ES. Es una pista para buscar, no un censo.", "/mexico-indie"),
-    "industria.html": ("Industria de videojuegos en México: cifras 2024-2025 | Jorge Suárez", None, "/industria"),
+    "industria.html": ("Industria de videojuegos en México y Latinoamérica: qué informes hay y qué dicen | Jorge Suárez", None, "/industria"),
     "actividad.html": ("Juegos y estudios en español: actividad reciente | Jorge Suárez", None, "/actividad"),
     "noticias/index.html": ("Noticias de gamedev en México y Latinoamérica, cada semana | Jorge Suárez", None, "/noticias/"),
     "guides/cv.html": ("Cómo hacer tu CV para trabajar en videojuegos | Jorge Suárez",
@@ -272,6 +272,19 @@ def guia_page(rel, title, desc, body, canon, ld="", og_type="article"):
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(_prefijo(head, "../") + hud + body + _prefijo(foot, "../"), encoding="utf-8")
     print("guía", rel)
+
+def radar():
+    """Radar de la industria (industria.html), desde tools/revamp/radar.py. Reescritura del 4-dic-2026."""
+    import sys
+    sys.path.insert(0, str(HERE))
+    import radar as R
+    (HERE / "industria_body.html").write_text(R.cuerpo(), encoding="utf-8")
+    page("industria.html", R.TITLE, R.DESC, "industria_body.html", extra_js='<script src="scripts/radar.js" defer></script>')
+    p = ROOT / "industria.html"
+    s = p.read_text(encoding="utf-8")
+    s = s.replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">', 1)
+    s = s.replace("build 10 nov 2026", "build 4 dic 2026").replace("build Nov 10 2026", "build Dec 4 2026")
+    p.write_text(s.replace("</head>", R.ld() + "</head>", 1), encoding="utf-8")
 
 def guias():
     """Guías propias: una página por guía más el índice. Devuelve [(archivo, título, ruta canónica)]."""
@@ -546,7 +559,7 @@ if __name__ == "__main__":
     shell("actividad.html"); shell("mexico-indie.html")
     page("index.html", "", "", "home_body.html")
     page("kit.html", "Kit de arranque: paga con un post | Game Industry Resources",
-         "Plantillas para avanzar tu juego: GDD de una página, checklist de tu página de tienda, pitch en 10 láminas, plan de 12 semanas antes del lanzamiento, press kit en una página y guion de tráiler de 30 segundos. La primera es libre; las demás se abren al compartir.",
+         "Plantillas para avanzar tu juego: GDD de una página, checklist de tu página de tienda, pitch en 10 láminas, plan de 12 semanas antes del lanzamiento, press kit en una página, guion de tráiler de 30 segundos y correo a un publisher o fondo. La primera es libre; las demás se abren al compartir.",
          "kit_body.html", extra_js='<script src="scripts/unlock.js" defer></script>')
     page("presupuesto.html", "¿Cuánto cuesta tu juego? Calculadora de presupuesto | Game Industry Resources",
          "Calculadora gratis para gamedevs: pon a tu equipo, los meses y tus gastos, y ve el total y cuántas copias necesitas vender para recuperarlo.",
@@ -555,6 +568,7 @@ if __name__ == "__main__":
          "De quién aprendimos, de dónde sale cada dato y a dónde ir por el original: Motor de Juegos, DeVuego, INDI-ES y más.",
          "gracias_body.html")
     convocatorias()
+    radar()
     GUIAS_PAGS = guias()
     for _rel, _t, _c in GUIAS_PAGS:
         SEO[_rel] = (_t, None, _c)
@@ -569,7 +583,7 @@ if __name__ == "__main__":
     ]:
         patch(path, prefix, current)
     noticias_archivo()
-    for path, prefix in [("industria.html", ""), ("ecosistema.html", ""), ("ciclo.html", ""), ("actividad.html", ""), ("mexico-indie.html", ""), ("historico/2024-2025/index.html", "../../")]:
+    for path, prefix in [("ecosistema.html", ""), ("ciclo.html", ""), ("actividad.html", ""), ("mexico-indie.html", ""), ("historico/2024-2025/index.html", "../../")]:
         if "  </main>" in (ROOT / path).read_text(encoding="utf-8"):
             creditos(path, prefix)
         else:

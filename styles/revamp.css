@@ -404,3 +404,14 @@ html:not([lang="en"]) [data-l="en"], html[lang="en"] [data-l="es"] { display: no
 .cv-left:empty { display: none; }
 .cv-card .cv-left.is-urgent { color: var(--accent); }
 .cv-soon .cv-left { white-space: nowrap; }
+
+/* Radar de la industria (4-dic-2026): tarjetas de informe sobre las de convocatorias */
+.rd-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); }
+.rd-card h3 { overflow-wrap: anywhere; }
+.rd-dice { display: grid; gap: var(--sp-2); margin: 0; padding-left: 1.1em; }
+.rd-dice li { line-height: 1.5; }
+.rd-ojo { padding: var(--sp-3); border: 1px dashed var(--border); border-radius: 12px; }
+.rd-ojo dt { color: var(--accent); }
+.rd-card .cv-card__foot { margin-top: auto; padding-top: var(--sp-2); }
+.rd-card .cv-card__foot .btn { max-width: 100%; white-space: normal; text-align: left; }
+.rd-grid { margin-top: var(--sp-5); }
