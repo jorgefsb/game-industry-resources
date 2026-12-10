@@ -15,6 +15,8 @@ Uso:
 ...
 <papacito-pie></papacito-pie>
 ```
+Carga `papacito-shell.js` **antes** que los scripts de juice: así juice usa el botón de sonido de la barra y no pinta otro.
+
 Copia ligera: no trae fuentes ni Moki; salen del propio sitio (Outfit 700 + Inter 400). `manifest.json` guarda el sha256 de cada archivo; `node tools/estandar/sellar.mjs --check` lo revisa y `tools/estandar/cascada.mjs` sube cada sitio a la versión nueva.
 
 ---
@@ -25,5 +27,7 @@ Changes from 1.0.0 (brand standard 1.1.0, spec 035):
 - Sound **starts on** (same as juice 1.2.x and the papacito-juice skill); one tap turns it off and it is remembered.
 - If the page has no juice, the bar loads **full juice 1.2.1** (hidden Moki and Hardcore included) from the same site's `/juice/1.2.1/`. Override with `juice-src` or disable with `juice="no"`.
 - 1.0.0 was not edited: this is a new version. The site directory is unchanged.
+
+Load `papacito-shell.js` **before** the juice scripts so juice reuses the bar's sound button instead of adding a second one.
 
 Light copy: no fonts or Moki images; the site provides them. `manifest.json` stores each file's sha256; `node tools/estandar/sellar.mjs --check` verifies it and `tools/estandar/cascada.mjs` moves each site to the new version.
