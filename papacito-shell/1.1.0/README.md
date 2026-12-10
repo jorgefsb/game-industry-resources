@@ -2,7 +2,7 @@
 
 **ES** · La barra y el pie comunes de todas las páginas de JorgeSuarez.com.mx: Moki, migas, Apps (todos los sitios), buscador Ctrl/⌘ K, ES/EN que se recuerda en todos los sitios, un solo botón de sonido y el menú de juice.
 
-Qué cambió contra 1.0.0 (estándar de marca 1.1.0, spec 035):
+Qué cambió contra 1.0.0 (estándar de marca 1.1.0, spec 037):
 - El sonido **arranca prendido** (como juice 1.2.x y la skill papacito-juice); se apaga con un toque y se recuerda.
 - Si la página no trae juice, la barra carga **juice 1.2.1 completo** (con Moki escondido y Hardcore) desde `/juice/1.2.1/` del mismo sitio. Se puede cambiar con `juice-src` o apagar con `juice="no"`.
 - 1.0.0 no se editó: esta es una versión nueva. El directorio de sitios es el mismo.
@@ -23,7 +23,7 @@ Copia ligera: no trae fuentes ni Moki; salen del propio sitio (Outfit 700 + Inte
 
 **EN** · The shared top bar and footer for every JorgeSuarez.com.mx page: Moki, breadcrumbs, Apps (every site), Ctrl/⌘ K search, ES/EN remembered across sites, a single sound button and the juice menu.
 
-Changes from 1.0.0 (brand standard 1.1.0, spec 035):
+Changes from 1.0.0 (brand standard 1.1.0, spec 037):
 - Sound **starts on** (same as juice 1.2.x and the papacito-juice skill); one tap turns it off and it is remembered.
 - If the page has no juice, the bar loads **full juice 1.2.1** (hidden Moki and Hardcore included) from the same site's `/juice/1.2.1/`. Override with `juice-src` or disable with `juice="no"`.
 - 1.0.0 was not edited: this is a new version. The site directory is unchanged.

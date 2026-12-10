@@ -1,6 +1,6 @@
 # Estándar de la marca personal · tools/estandar
 
-**En claro:** un solo estándar para todas las páginas de JorgeSuarez.com.mx. Si cambia, se cascadea a todas el mismo día. Spec: `specs/035-estandar-marca-cascada` en jorgefsb/papacitoos-v2.
+**En claro:** un solo estándar para todas las páginas de JorgeSuarez.com.mx. Si cambia, se cascadea a todas el mismo día. Spec: `specs/037-estandar-marca-cascada` en jorgefsb/papacitoos-v2.
 
 | Archivo | Para qué |
 |---|---|

@@ -1,5 +1,5 @@
 {
-  "nota": "Estándar de la marca personal (spec 035 en jorgefsb/papacitoos-v2). Una versión publicada no se edita: se saca otra. Las páginas se listan por host; repo = donde vive su código.",
+  "nota": "Estándar de la marca personal (spec 037 en jorgefsb/papacitoos-v2). Una versión publicada no se edita: se saca otra. Las páginas se listan por host; repo = donde vive su código.",
   "version": "1.1.0",
   "piezas": {
     "brand_tokens": "0.3",
