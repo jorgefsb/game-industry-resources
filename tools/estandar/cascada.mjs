@@ -45,7 +45,7 @@ for (const c of carpetasJuice) {
 }
 const re = /(?<![\w-])(juice\/)(\d+\.\d+\.\d+)(\/)/g; // «papacito-juice/1.0.1/» no cuenta
 for (const f of archivos) {
-  if (f.includes(`/juice/`) && /\/juice\/\d+\.\d+\.\d+\//.test(f)) continue; // nunca editar archivos de un paquete
+  if (/\/\d+\.\d+\.\d+\//.test(relative(repo, f).replace(/^/, '/'))) continue; // nunca editar archivos de un paquete con versión (juice, papacito-shell, vfx…)
   const s = readFileSync(f, 'utf8');
   let t = s.replace(re, (m, p1, v, p3) => (v === nueva ? m : p1 + nueva + p3));
   // Estándar: sonido prendido (opt-out) en toda página HTML que carga juice.
