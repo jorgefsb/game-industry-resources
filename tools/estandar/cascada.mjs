@@ -51,6 +51,10 @@ for (const c of carpetasJuice) {
 if (paqueteShell && existsSync(join(paqueteShell, 'manifest.json'))) for (const c of carpetasShell) {
   const destino = join(c, shellNueva);
   if (!existsSync(destino)) { cambios.push(`copia ${relative(repo, destino)}/`); if (!dry) cpSync(paqueteShell, destino, { recursive: true }); }
+  // La barra carga juice de ../../juice/<versión>/ (mismo sitio): si junto a la barra no hay juice, se pone.
+  const jj = join(dirname(c), 'juice', nueva);
+  if (!existsSync(jj)) { cambios.push(`copia ${relative(repo, jj)}/ (para la barra)`); if (!dry) cpSync(paquete, jj, { recursive: true }); }
+  if (!carpetasJuice.includes(join(dirname(c), 'juice'))) carpetasJuice.push(join(dirname(c), 'juice'));
 }
 const re = /(?<![\w-])(juice\/)(\d+\.\d+\.\d+)(\/)/g; // «papacito-juice/1.0.1/» no cuenta
 const reShell = /(?<![\w-])(papacito-shell\/)(\d+\.\d+\.\d+)(\/)/g;
