@@ -1,0 +1,40 @@
+{
+  "nota": "Estándar de la marca personal (spec 035 en jorgefsb/papacitoos-v2). Una versión publicada no se edita: se saca otra. Las páginas se listan por host; repo = donde vive su código.",
+  "version": "1.0.0",
+  "piezas": {
+    "brand_tokens": "0.3",
+    "brandkit_diseno": "0.6",
+    "juice": "1.2.1",
+    "favicon": "monograma JS",
+    "footer": "Hecho con amor ❤️🎮 por JorgeSuarez.com.mx",
+    "regreso": "https://jorgesuarez.com.mx"
+  },
+  "paginas": [
+    {"host": "jorgesuarez.com.mx", "repo": "jorgefsb/jorgesuarez.com.mx"},
+    {"host": "gamedev.jorgesuarez.com.mx", "repo": "jorgefsb/game-industry-resources", "rutas": ["/", "/ia/", "/ia/patrocina/", "/jobs", "/database", "/tools", "/marketing", "/guides/cv"]},
+    {"host": "brandkit.jorgesuarez.com.mx", "repo": "jorgefsb/brandkit-jorgesuarez", "rutas": ["/", "/plantillas-reporte/"]},
+    {"host": "presskit.jorgesuarez.com.mx", "repo": "jorgefsb/presskit-jorgesuarez"},
+    {"host": "os.jorgesuarez.com.mx", "repo": "jorgefsb/papacitoos-v2", "nota": "solo portada pública; nunca nombrar empresas"},
+    {"host": "muro.jorgesuarez.com.mx", "repo": "jorgefsb/muro"},
+    {"host": "mpb.jorgesuarez.com.mx", "repo": "jorgefsb/master-prompt-builder"},
+    {"host": "moki.jorgesuarez.com.mx", "repo": "jorgefsb/moki-studio-sitio", "nota": "se publica con wrangler desde el repo del estudio; GitHub main va atrás"},
+    {"host": "cartero.jorgesuarez.com.mx", "repo": "jorgefsb/papacitoos-cartero-preview"},
+    {"host": "prueba.jorgesuarez.com.mx", "repo": "jorgefsb/jorgesuarez.com.mx-v2"},
+    {"host": "richlife.jorgesuarez.com.mx", "repo": "jorgefsb/sitio-richlife"},
+    {"host": "gamestory.jorgesuarez.com.mx", "repo": "jorgefsb/gamestory"},
+    {"host": "eligebien.jorgesuarez.com.mx", "repo": "jorgefsb/eligebien"},
+    {"host": "disenador.jorgesuarez.com.mx", "repo": "jorgefsb/modo-disenador"},
+    {"host": "pulso.jorgesuarez.com.mx", "repo": "jorgefsb/papacito-pulso"},
+    {"host": "talacha.jorgesuarez.com.mx", "repo": "jorgefsb/talacha"},
+    {"host": "cheatcode1k.jorgesuarez.com.mx", "repo": "jorgefsb/sitio-cheatcode1k"},
+    {"host": "productos.jorgesuarez.com.mx", "repo": "jorgefsb/sitio-productos"},
+    {"host": "moki-prueba.jorgesuarez.com.mx", "repo": "jorgefsb/sitio-moki-prueba"},
+    {"host": "pepeteayuda.jorgesuarez.com.mx", "repo": "jorgefsb/pepeteayuda", "publicar": "espera el sí de Jorge"},
+    {"host": "betterremix.jorgesuarez.com.mx", "repo": "jorgefsb/betterremix", "publicar": "espera el sí de Jorge"}
+  ],
+  "fuera": {
+    "v2.jorgesuarez.com.mx": "NO TOCAR",
+    "detrás de Access": "sala, marca, viejo-os, *.apps",
+    "otras empresas": "conservan su propia marca"
+  }
+}
