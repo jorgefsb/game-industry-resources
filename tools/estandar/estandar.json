@@ -1,13 +1,14 @@
 {
   "nota": "Estándar de la marca personal (spec 035 en jorgefsb/papacitoos-v2). Una versión publicada no se edita: se saca otra. Las páginas se listan por host; repo = donde vive su código.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "piezas": {
     "brand_tokens": "0.3",
     "brandkit_diseno": "0.6",
     "juice": "1.2.1",
     "favicon": "monograma JS",
     "footer": "Hecho con amor ❤️🎮 por JorgeSuarez.com.mx",
-    "regreso": "https://jorgesuarez.com.mx"
+    "regreso": "https://jorgesuarez.com.mx",
+    "shell": "papacito-shell 1.1.0: barra <papacito-barra> + pie <papacito-pie>, un solo botón de sonido que arranca prendido"
   },
   "paginas": [
     {"host": "jorgesuarez.com.mx", "repo": "jorgefsb/jorgesuarez.com.mx"},
