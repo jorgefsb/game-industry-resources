@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Cascada: pone una página (su repo ya clonado) en la versión del estándar.
 // 1) copia byte por byte juice/<nueva>/ junto a cada carpeta juice/<x.y.z>/ que ya tenga el repo;
-// 2) cambia en HTML/JS/CSS/TS/TOML las rutas juice/<cualquier versión>/ por juice/<nueva>/;
+// 2) cambia en HTML/JS/TS las rutas juice/<cualquier versión>/ por juice/<nueva>/;
+// 3) en las páginas HTML con juice deja data-jz-sound="on" en <html> (sonido prendido, se puede apagar).
 // No borra versiones viejas (son el rollback) ni toca textos. Si el repo no tiene juice, lo dice: esa página se instala a mano la primera vez.
 // Uso: node tools/estandar/cascada.mjs --repo-dir ../muro [--juice 1.2.1] [--dry-run]
 import { readFileSync, writeFileSync, readdirSync, statSync, existsSync, cpSync } from 'node:fs';
@@ -15,6 +16,7 @@ const opt = k => (a.includes(k) ? a[a.indexOf(k) + 1] : null);
 const repo = opt('--repo-dir');
 const nueva = opt('--juice') || est.piezas.juice;
 const dry = a.includes('--dry-run');
+const excluir = (opt('--excluir') || '').split(',').filter(Boolean); // carpetas extra a no tocar, p. ej. juice-demo
 const paquete = join(here, '..', '..', 'juice', nueva);
 if (!repo || !existsSync(repo)) { console.error('Falta --repo-dir'); process.exit(2); }
 if (!existsSync(join(paquete, 'manifest.json'))) { console.error(`No existe el paquete juice ${nueva}`); process.exit(2); }
@@ -24,7 +26,7 @@ const EXT = /\.(html?|njk|astro|jsx?|tsx?)$/i; // solo donde se cargan los archi
 const carpetasJuice = [], archivos = [];
 (function walk(d) {
   for (const n of readdirSync(d)) {
-    if (SALTAR.has(n) || n.startsWith('respaldo')) continue;
+    if (SALTAR.has(n) || n.startsWith('respaldo') || excluir.includes(n)) continue;
     const p = join(d, n), s = statSync(p);
     if (s.isDirectory()) {
       if (n === 'juice' && readdirSync(p).some(v => /^\d+\.\d+\.\d+$/.test(v) && existsSync(join(p, v, 'manifest.json')))) carpetasJuice.push(p);
@@ -45,7 +47,11 @@ const re = /(?<![\w-])(juice\/)(\d+\.\d+\.\d+)(\/)/g; // «papacito-juice/1.0.1/
 for (const f of archivos) {
   if (f.includes(`/juice/`) && /\/juice\/\d+\.\d+\.\d+\//.test(f)) continue; // nunca editar archivos de un paquete
   const s = readFileSync(f, 'utf8');
-  const t = s.replace(re, (m, p1, v, p3) => (v === nueva ? m : p1 + nueva + p3));
+  let t = s.replace(re, (m, p1, v, p3) => (v === nueva ? m : p1 + nueva + p3));
+  // Estándar: sonido prendido (opt-out) en toda página HTML que carga juice.
+  if (/\.html?$/i.test(f) && /juice\/[\d.]+\/juice\.js/.test(t)) {
+    t = t.replace(/<html\b([^>]*)>/i, (m, at) => (/data-jz-sound=/.test(at) ? m.replace(/data-jz-sound=["'][^"']*["']/, 'data-jz-sound="on"') : `<html${at} data-jz-sound="on">`));
+  }
   if (t !== s) { cambios.push(`edita ${relative(repo, f)}`); if (!dry) writeFileSync(f, t); }
 }
 console.log(`${dry ? 'PRUEBA' : 'LISTO'}  ${repo} → juice ${nueva}\n  ${cambios.join('\n  ') || 'ya estaba al día'}`);
