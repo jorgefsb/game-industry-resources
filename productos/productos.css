@@ -196,3 +196,6 @@ img{display:block;max-width:100%;height:auto}
   .designer-page .rules-more summary:focus-visible{outline:3px solid var(--brand-accent-warm);outline-offset:4px;border-radius:var(--brand-radius-control)}
   .designer-page .rules-more[open] summary{margin-bottom:8px}
 }
+
+/* juice 1.2.1: en celular el botón Juega queda como ícono de 44 px; la etiqueta se oculta a la vista pero la sigue leyendo el lector de pantalla. */
+@media(max-width:600px){.site-header .jz-feel__label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
