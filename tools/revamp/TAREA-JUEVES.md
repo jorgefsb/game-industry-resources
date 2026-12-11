@@ -17,3 +17,8 @@ Estas páginas no se han mejorado desde antes del 10-nov: tools, marketing, jobs
 ## Medición
 
 Usa Pulso en lugar de los contadores de KV: `curl -s -H "x-pulso-clave: $(cat ~/services/pulso/.clave)" "https://pulso.jorgesuarez.com.mx/api/resumen?dias=7"`. El campo `robots` va aparte, nunca sumado a las visitas.
+
+## Estado (10-dic-2026)
+
+- La tarea estaba **apagada** en el proyecto. Se volvió a prender el 10-dic.
+- El prompt nuevo (pasos de noticias propias, sección vieja por semana, medición con Pulso y «Lo nuevo» que alimenta el boletín de los martes) ya se mandó; queda en espera de que Jorge lo apruebe en una conversación ligada a amber-imac. Mientras tanto corre con el prompt viejo.

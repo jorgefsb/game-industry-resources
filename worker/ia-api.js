@@ -15,13 +15,16 @@
  * /ia/llms.txt and /ia/tools.json run through the Worker first (assets run_worker_first) to add charset=utf-8.
  * If run_worker_first is a list of paths, also add /ia/go/* so the click counter is never skipped.
  *
- * KV binding IA_KV = namespace "ia-newsletter". Nothing is emailed or sent anywhere.
+ * KV binding IA_KV = namespace "ia-newsletter". Emails (welcome, Tuesday letter, unsubscribe) live in ./boletin.js
+ * and only go out when RESEND_API_KEY is set. GET/POST /api/baja = one-click unsubscribe.
  * Click counters: clicks:<slug>:<YYYY-MM-DD> (UTC). Observability: {event:'outbound_click', slug}.
  * Rate limit: 5 form posts per hour. KV key rl:<16 hex SHA-256(IP_HASH_SALT:ip:YYYY-MM-DD)>:<hour>
  * with expirationTtl 3600. The IP is never written to KV or console.log.
  * If env.IP_HASH_SALT is missing, rate limit is skipped (forms still accept, /ia/go still 302).
  * Deploy: create Worker secret IP_HASH_SALT (wrangler secret put IP_HASH_SALT) before relying on the limiter.
  */
+import { sendWelcome, handleBaja, runWeekly, CRON_PREVIEW } from './boletin.js';
+
 const MAX_PER_HOUR = 5;
 const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,24}$/;
 const GO_PATH_RE = /^\/ia\/go\/([a-z0-9]+(?:-[a-z0-9]+)*)$/;
@@ -221,7 +224,7 @@ async function handleOutbound(request, env) {
   });
 }
 
-async function handleForm(kind, request, env) {
+async function handleForm(kind, request, env, ctx) {
   if (request.method !== 'POST') return json({ ok: false, error: 'method' }, 405);
   if (!env.IA_KV) return json({ ok: false, error: 'unavailable' }, 503);
   const data = await readBody(request);
@@ -237,7 +240,14 @@ async function handleForm(kind, request, env) {
   if (kind === 'subscribe') {
     const existing = await env.IA_KV.get(email);
     const src = data.src === 'home' || data.src === 'kit' ? data.src : 'ia';
-    if (!existing) await env.IA_KV.put(email, JSON.stringify({ ts, lang, src }));
+    let prev = null;
+    try { prev = existing ? JSON.parse(existing) : null; } catch (_) { prev = null; }
+    const isNew = !existing || (prev && prev.baja);
+    if (isNew) await env.IA_KV.put(email, JSON.stringify({ ts, lang, src }));
+    if (isNew && env.RESEND_API_KEY) {
+      const job = sendWelcome(env, email, lang).catch(() => 'error');
+      if (ctx && ctx.waitUntil) ctx.waitUntil(job); else await job;
+    }
     return json({ ok: true });
   }
 
@@ -297,10 +307,11 @@ function englishMeta(response, m) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const { pathname } = url;
-    if (pathname === '/ia/api/subscribe') return handleForm('subscribe', request, env);
+    if (pathname === '/ia/api/subscribe') return handleForm('subscribe', request, env, ctx);
+    if (pathname === '/api/baja') return handleBaja(request, env);
     if (pathname === '/ia/api/featured') return handleForm('featured', request, env);
     if (pathname === '/ia/api/submit') return handleForm('submit', request, env);
     if (pathname === '/api/evento') return handleEvento(request, env);
@@ -327,5 +338,13 @@ export default {
       }
     }
     return response;
+  },
+
+  /* Cron: lunes 18:00 MX vista previa a BOLETIN_ADMIN; martes 08:00 MX boletín de la semana. */
+  async scheduled(event, env, ctx) {
+    const mode = event.cron === CRON_PREVIEW ? 'preview' : 'send';
+    ctx.waitUntil(runWeekly(env, mode).catch((err) => {
+      console.log(JSON.stringify({ event: 'boletin_error', mode, error: String(err && err.message || err) }));
+    }));
   }
 };
