@@ -18,9 +18,9 @@ Reglas de cada pieza:
 - 2026-11-23 · Press kit en una página
 - 2026-11-30 · Guion de tráiler de 30 segundos
 - 2026-12-07 · Correo a un publisher o fondo
+- 2026-12-14 · Checklist de demo para festival o Next Fest
 
 ## En cola
-1. Checklist de demo para festival o Next Fest
-2. Postmortem de una página (qué salió, qué no, qué cambia)
-3. Hoja de playtest (qué observar y qué preguntar)
-4. Contrato de trabajo por encargo: puntos que revisar antes de firmar (sin asesoría legal; liga a fuentes)
+1. Postmortem de una página (qué salió, qué no, qué cambia)
+2. Hoja de playtest (qué observar y qué preguntar)
+3. Contrato de trabajo por encargo: puntos que revisar antes de firmar (sin asesoría legal; liga a fuentes)
