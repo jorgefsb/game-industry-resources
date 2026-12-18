@@ -445,7 +445,7 @@ GUIAS.append({
   ],
   "sig_es": "Abre la calculadora y pon tus números: equipo, meses, gastos y precio. En diez minutos tienes tu presupuesto y cuántas copias necesitas vender. Si el número asusta, recorta meses o alcance y vuelve a ver.",
   "sig_en": "Open the calculator and enter your numbers: team, months, costs and price. In ten minutes you have your budget and how many copies you need to sell. If the number is scary, cut months or scope and look again.",
-  "siguiente": [("../presupuesto.html", "Abrir la calculadora", "Open the calculator"), ("../convocatorias.html", "Fondos y convocatorias", "Funds and open calls"), ("../kit.html", "Kit de arranque", "Starter kit"), ("./", "Más guías", "More guides")],
+  "siguiente": [("../presupuesto.html", "Abrir la calculadora", "Open the calculator"), ("../convocatorias.html", "Fondos y convocatorias", "Funds and open calls"), ("../kit.html", "Kit de arranque", "Starter kit"), ("como-presentar-tu-juego-a-un-publisher.html", "Cómo presentar tu juego a un publisher", "How to pitch your game to a publisher"), ("./", "Más guías", "More guides")],
   "fuentes": [
     ("Steamworks: cuota de Steam Direct", "Steamworks: Steam Direct fee", D_FEE),
     ("Steamworks: anuncio de niveles de reparto de ingresos (30 de noviembre de 2018)", "Steamworks: revenue share tiers announcement (November 30, 2018)", D_SHARE),
@@ -573,5 +573,108 @@ GUIAS.append({
     ("Banco de México: tipo de cambio", "Banco de México: exchange rate", BANXICO),
     ("IRS: formulario W-8BEN", "IRS: form W-8BEN", IRS_W8),
     ("IRS: tabla 1 de tratados fiscales (revisión de mayo de 2023)", "IRS: tax treaty table 1 (May 2023 revision)", IRS_T1),
+  ],
+})
+
+# --- Guía 4 (18-dic-2026): cómo presentar tu juego a un publisher ---
+RF_HOW = "https://rawfury.com/how-to-pitch-to-raw-fury/"
+RF_TALK = "https://rawfury.com/talk/"
+TB_HOW = "https://www.tinybuild.com/how-to-pitch-your-game"
+KIN = "https://kineticgames.co.uk/publishing/pitch-to-us"
+ARMOR = "https://armorgamesstudios.com/publishing"
+XSEED = "https://marvelous-usa.com/pitch-us-your-game/"
+JANDU = "https://www.jandusoft.com/pitchusyourgame/"
+KIT_PITCH = "../kit.html#pitch"
+KIT_PUB = "../kit.html#publisher"
+
+GUIAS.append({
+  "slug": "como-presentar-tu-juego-a-un-publisher",
+  "publicada": "2026-12-18", "revisada": "2026-12-18",
+  "title": "Cómo presentar tu juego a un publisher: qué piden y qué mandar | Jorge Suárez",
+  "desc": "Qué piden seis publishers en sus propias páginas de pitch (Raw Fury, tinyBuild, Kinetic Games, Armor Games Studios, XSEED y JanduSoft): build, video, deck, presupuesto y calendario. Pasos, errores comunes y la liga oficial de cada uno.",
+  "h1_es": "Cómo presentar tu juego a un publisher: qué piden y qué mandar",
+  "h1_en": "How to pitch your game to a publisher: what they ask for and what to send",
+  "sub_es": "Leímos las páginas de pitch de seis publishers. Esto es lo que todos piden, lo que cambia entre uno y otro y cómo armarlo desde Latinoamérica.",
+  "sub_en": "We read the pitch pages of six publishers. This is what all of them ask for, what changes from one to the next and how to put it together from Latin America.",
+  "nuevo_es": "Lo que piden Raw Fury, tinyBuild, Kinetic Games, Armor Games Studios, XSEED y JanduSoft en sus propias páginas, con la liga a cada formulario.",
+  "nuevo_en": "What Raw Fury, tinyBuild, Kinetic Games, Armor Games Studios, XSEED and JanduSoft ask for on their own pages, with a link to each form.",
+  "respuesta": [
+    (f"Un publisher te pide casi siempre cuatro cosas: algo jugable, un video, un deck que diga qué es el juego y qué necesitas, y un presupuesto con calendario. Lo confirman las páginas de pitch de [Raw Fury]({RF_HOW}), [Kinetic Games]({KIN}), [Armor Games Studios]({ARMOR}) y [XSEED]({XSEED}). Se manda por el formulario o el correo que cada uno publica, en inglés, y ninguna de esas páginas cobra por recibirlo.",
+     f"A publisher almost always asks for four things: something playable, a video, a deck that says what the game is and what you need, and a budget with a schedule. The pitch pages of [Raw Fury]({RF_HOW}), [Kinetic Games]({KIN}), [Armor Games Studios]({ARMOR}) and [XSEED]({XSEED}) confirm it. You send it through the form or email each one publishes, in English, and none of those pages charges to receive it."),
+    (f"Lo que cambia es el detalle. Raw Fury quiere el presupuesto solo de desarrollo, en dólares. Kinetic Games solo ve juegos a 12 o 18 meses de terminarse y no acepta juegos hechos con IA generativa. tinyBuild pide que lo interesante del video salga en los primeros 5 segundos ([tinyBuild]({TB_HOW})). Por eso no se manda el mismo paquete a todos: se arma una base y se ajusta a lo que pide cada página.",
+     f"What changes is the detail. Raw Fury wants a development-only budget, in US dollars. Kinetic Games only looks at games 12 to 18 months from completion and does not accept games made with generative AI. tinyBuild asks for the interesting part of the video to show up in the first 5 seconds ([tinyBuild]({TB_HOW})). That's why you don't send the same package to everyone: you build a base and adjust it to what each page asks for."),
+  ],
+  "secciones": [
+    ("pasos", "Paso a paso", "Step by step", [
+      ("pasos", [
+        ("Elige a quién y lee su página de pitch completa", "Pick who to pitch and read their whole pitch page",
+         [f"Antes de escribir, revisa que el publisher saque juegos como el tuyo y lee lo que pide. Cada página tiene filtros: Kinetic Games solo ve proyectos de PC y consola sin publicar ([Kinetic Games]({KIN})); XSEED pregunta a qué país se mandarían la inversión y las ganancias ([XSEED]({XSEED})); JanduSoft deja marcar si buscas publicación, porteo o marketing ([JanduSoft]({JANDU})).",
+          "Si tiene formulario, usa el formulario. Raw Fury, Kinetic Games, XSEED y JanduSoft reciben por formulario; tinyBuild y Armor Games Studios, por correo."],
+         [f"Before you write, check that the publisher releases games like yours and read what it asks for. Each page has filters: Kinetic Games only looks at unreleased PC and console projects ([Kinetic Games]({KIN})); XSEED asks which country investment and earnings would be sent to ([XSEED]({XSEED})); JanduSoft lets you tick whether you want publishing, porting or marketing ([JanduSoft]({JANDU})).",
+          "If there is a form, use the form. Raw Fury, Kinetic Games, XSEED and JanduSoft take pitches through a form; tinyBuild and Armor Games Studios, by email."]),
+        ("Prepara un build que se pueda jugar solo", "Prepare a build that can be played on its own",
+         [f"Raw Fury lo dice directo: sin build no pueden jugarlo ni tomar una decisión concreta, y lo más probable es que solo lo jueguen una vez. Pide un build de PC y sugiere cinemáticas que se puedan saltar, puntos de guardado si dura más de 10 minutos, subtítulos en inglés y el esquema de controles ([Raw Fury]({RF_HOW})).",
+          f"Armor Games Studios acepta el demo como archivo para compartir o como 8 llaves del juego ([Armor Games Studios]({ARMOR})). tinyBuild pide un vertical slice que alguien entienda sin que se lo expliquen y recomienda mandarlo por Dropbox ([tinyBuild]({TB_HOW}))."],
+         [f"Raw Fury says it plainly: without a build they can't play it or make a concrete decision, and they will most likely play it only once. It asks for a PC build and suggests skippable cutscenes, checkpoints if it runs longer than 10 minutes, English subtitles and the control scheme ([Raw Fury]({RF_HOW})).",
+          f"Armor Games Studios takes the demo as a shareable file or as 8 game keys ([Armor Games Studios]({ARMOR})). tinyBuild asks for a vertical slice someone can understand without being told how and recommends sending it through Dropbox ([tinyBuild]({TB_HOW}))."]),
+        ("Graba un video que enganche desde el principio", "Record a video that hooks from the start",
+         [f"Kinetic Games y XSEED piden liga a un video de gameplay y aceptan que sea oculto (unlisted) ([Kinetic Games]({KIN}), [XSEED]({XSEED})). XSEED pide además que muestre el build más reciente.",
+          f"tinyBuild pide un GIF de menos de 2 MB dentro del correo y una liga directa de YouTube donde lo interesante se vea en los primeros 5 segundos ([tinyBuild]({TB_HOW}))."],
+         [f"Kinetic Games and XSEED ask for a link to a gameplay video and accept an unlisted one ([Kinetic Games]({KIN}), [XSEED]({XSEED})). XSEED also asks that it show the most recent build.",
+          f"tinyBuild asks for a GIF under 2 MB in the body of the email and a direct YouTube link where the interesting part shows up in the first 5 seconds ([tinyBuild]({TB_HOW}))."]),
+        ("Arma el deck con lo que todos preguntan", "Build the deck around what everyone asks",
+         [f"Raw Fury resume su deck en seis preguntas: qué haces, por qué, quiénes son, a dónde quieren llegar, qué necesitan y cuándo van a terminar. Seis láminas con una respuesta cada una le bastan ([Raw Fury]({RF_HOW})). Kinetic Games exige en el deck presupuesto deseado, calendario de producción, nombre del estudio, título y video ([Kinetic Games]({KIN})).",
+          f"Di qué le pides al publisher: XSEED y Kinetic Games lo piden en el deck y Armor Games Studios lo pone entre lo esencial ([Armor Games Studios]({ARMOR})). Para el orden de las láminas usa el [pitch en 10 láminas del kit]({KIT_PITCH})."],
+         [f"Raw Fury boils its deck down to six questions: what you're making, why, who you are, where you want to go, what you need and when you'll be done. Six slides with one answer each are enough for them ([Raw Fury]({RF_HOW})). Kinetic Games requires the deck to include the desired budget, production schedule, studio name, title and video ([Kinetic Games]({KIN})).",
+          f"Say what you want from the publisher: XSEED and Kinetic Games ask for it in the deck and Armor Games Studios lists it as essential ([Armor Games Studios]({ARMOR})). For the slide order use the [10-slide pitch in the kit]({KIT_PITCH})."]),
+        ("Saca el presupuesto de desarrollo", "Work out the development budget",
+         [f"Raw Fury pide solo el costo de desarrollo de un build de PC, en dólares, sin marketing ni porteos: lo que gastas al mes multiplicado por los meses que te faltan. El marketing y los servicios externos los calculan con ellos después ([Raw Fury]({RF_HOW})).",
+          f"Para sacar ese número usa la [calculadora de presupuesto](../presupuesto.html). Si cobras o gastas en pesos, pásalo a dólares y di qué tipo de cambio usaste."],
+         [f"Raw Fury asks only for the development cost of one PC build, in US dollars, without marketing or ports: what you spend per month times the months you have left. Marketing and external services are worked out with them later ([Raw Fury]({RF_HOW})).",
+          f"To get that number use the [budget calculator](../presupuesto.html). If you earn or spend in pesos, convert to dollars and say which exchange rate you used."]),
+        ("Mándalo corto y a una sola puerta", "Send it short and through one door",
+         [f"tinyBuild pide correos cortos: frase de una línea, GIF, liga al video, viñetas con motor, plataforma y qué necesitas, y el build ([tinyBuild]({TB_HOW})). Ese mismo esqueleto está listo para copiar en el [correo a un publisher del kit]({KIT_PUB}).",
+          "Todo en inglés. Ninguna de las seis páginas publica en cuánto tiempo contesta, así que no cuentes con una fecha de respuesta para planear tu calendario."],
+         [f"tinyBuild asks for short emails: a one-line hook, a GIF, the video link, bullet points with engine, platform and what you need, and the build ([tinyBuild]({TB_HOW})). That same skeleton is ready to copy in the [publisher email in the kit]({KIT_PUB}).",
+          "Everything in English. None of the six pages publishes how long it takes to reply, so don't count on a response date when planning your schedule."]),
+      ]),
+    ]),
+    ("piden", "Qué pide cada publisher, según su página", "What each publisher asks for, per its page", [
+      ("datos", [
+        ("Raw Fury", "Raw Fury", "Formulario. Build de PC, deck con las seis preguntas, ventana de lanzamiento, presupuesto de desarrollo en dólares y video, capturas o GIFs.", "Form. PC build, deck with the six questions, launch window, development budget in US dollars and video, screenshots or GIFs.", "Raw Fury", RF_TALK),
+        ("tinyBuild", "tinyBuild", "Correo a pitches@tinybuild.com. Frase corta, GIF de menos de 2 MB, video de YouTube, viñetas con lo que necesitas y build.", "Email to pitches@tinybuild.com. Short hook, GIF under 2 MB, YouTube video, bullet points with what you need, and a build.", "tinyBuild", TB_HOW),
+        ("Kinetic Games", "Kinetic Games", "Formulario. PC y consola, sin publicar, a 12 o 18 meses de terminar. Deck con presupuesto y calendario; demo opcional. No acepta blockchain, web3 ni juegos hechos con IA generativa.", "Form. PC and console, unreleased, 12 to 18 months from completion. Deck with budget and schedule; demo optional. No blockchain, web3 or generative AI games.", "Kinetic Games", KIN),
+        ("Armor Games Studios", "Armor Games Studios", "Correo. Esencial: resumen, qué buscas de ellos, video, arte y demo (archivo u 8 llaves). Deseable: equipo, plataformas, calendario y presupuesto.", "Email. Essential: summary, what you want from them, footage, art and a demo (file or 8 keys). Nice to have: team, platforms, schedule and budget.", "Armor Games", ARMOR),
+        ("XSEED (Marvelous USA)", "XSEED (Marvelous USA)", "Formulario. Pitch corto, video del build más reciente y deck con hoja de ruta financiera, qué quieres del publisher y demo.", "Form. Quick pitch, video of the latest build and a deck with financial roadmap, what you want from the publisher and a demo.", "XSEED", XSEED),
+        ("JanduSoft", "JanduSoft", "Formulario. Explicación del juego, calendario, cuánto necesitas, arte, capturas, GIFs y tráiler, todo en una liga de Google Drive.", "Form. Game explanation, timeline, how much you need, art, screenshots, GIFs and a trailer, all in one Google Drive link.", "JanduSoft", JANDU),
+        ("Costo de mandar un pitch", "Cost of sending a pitch", "Ninguna de las seis páginas menciona un cobro.", "None of the six pages mentions a fee.", "Raw Fury", RF_TALK),
+        ("Tiempo de respuesta", "Response time", "Ninguna de las seis páginas publica un plazo.", "None of the six pages publishes a timeframe.", "Armor Games", ARMOR),
+      ]),
+    ]),
+    ("errores", "Errores comunes", "Common mistakes", [
+      ("p", "Salen de lo que estas mismas páginas piden o advierten.", "They come from what these same pages ask for or warn about."),
+      ("ul", [
+        ("**Mandar solo la idea.** Sin algo jugable, Raw Fury dice que no puede tomar una decisión.", "**Sending just the idea.** Without something playable, Raw Fury says it can't make a decision."),
+        ("**Un build con intro larga que no se salta** o sin subtítulos en inglés. Puede que lo jueguen una sola vez.", "**A build with a long intro you can't skip** or without English subtitles. They may play it only once."),
+        ("**Meter marketing y porteos en el presupuesto** cuando el publisher pide solo desarrollo.", "**Putting marketing and ports in the budget** when the publisher asks for development only."),
+        ("**Un video que tarda en arrancar.** tinyBuild pide lo interesante en los primeros 5 segundos.", "**A video that takes a while to start.** tinyBuild wants the interesting part in the first 5 seconds."),
+        ("**Un correo largo.** tinyBuild pide frases cortas y viñetas.", "**A long email.** tinyBuild asks for short sentences and bullet points."),
+        ("**No decir qué necesitas:** dinero, marketing, porteo o todo junto. Tres de las seis páginas lo piden explícito.", "**Not saying what you need:** money, marketing, porting or all of it. Three of the six pages ask for it explicitly."),
+        ("**Mandar a quien no encaja:** un juego ya lanzado o hecho con IA generativa a Kinetic Games, por ejemplo.", "**Pitching someone who isn't a fit:** a released game, or one made with generative AI, to Kinetic Games, for example."),
+      ]),
+      ("nota", "Si un publisher te ofrece contrato, léelo con un abogado antes de firmar. Esto no es asesoría legal.", "If a publisher offers you a contract, read it with a lawyer before signing. This is not legal advice."),
+    ]),
+  ],
+  "sig_es": "Arma el paquete con las plantillas del kit: el pitch en 10 láminas y el correo listo para copiar. Si te falta dinero para llegar al build, revisa los fondos abiertos.",
+  "sig_en": "Put the package together with the kit templates: the 10-slide pitch and the ready-to-copy email. If you need money to reach the build, check the open funds.",
+  "siguiente": [(KIT_PITCH, "Abrir el pitch del kit", "Open the kit pitch"), (KIT_PUB, "Correo a un publisher", "Email to a publisher"), ("../convocatorias.html", "Fondos y convocatorias", "Funds and open calls"), ("./", "Más guías", "More guides")],
+  "fuentes": [
+    ("Raw Fury: cómo hacerle un pitch a Raw Fury", "Raw Fury: how to pitch to Raw Fury", RF_HOW),
+    ("Raw Fury: contacto y requisitos del formulario de pitch", "Raw Fury: contact and pitch form requirements", RF_TALK),
+    ("tinyBuild: cómo presentar tu juego", "tinyBuild: how to pitch your game", TB_HOW),
+    ("Kinetic Games: Pitch to Us", "Kinetic Games: Pitch to Us", KIN),
+    ("Armor Games Studios: publicación y pitch", "Armor Games Studios: publishing and pitch", ARMOR),
+    ("XSEED Games (Marvelous USA): Pitch Us Your Game", "XSEED Games (Marvelous USA): Pitch Us Your Game", XSEED),
+    ("JanduSoft: Pitch us your game", "JanduSoft: Pitch us your game", JANDU),
   ],
 })
