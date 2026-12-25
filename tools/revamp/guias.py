@@ -139,10 +139,15 @@ def indice(guias):
         return f"{int(d)} {MESES_ES[int(m)-1][:3]} {y}", f"{MESES_EN[int(m)-1][:3]} {int(d)}, {y}"
     # la más nueva va de portada
     g = orden[0]; de, dn = f(g)
-    o += [f'      <a class="guia-portada" href="{g["slug"]}.html">',
+    pasos = [b for s in g["secciones"] for b in s[3] if b[0] == "pasos"]
+    o += [f'      <a class="guia-portada" href="{g["slug"]}.html">', '        <div class="guia-portada__copy">',
           f'        <p class="guia-portada__meta">{t("span", "La más nueva", "The newest")} · <time datetime="{g["publicada"]}" data-es="{de}" data-en="{dn}">{de}</time></p>',
           '        ' + t("h3", g["h1_es"], g["h1_en"]), '        ' + t("p", g["sub_es"], g["sub_en"]),
-          '        <span class="btn btn--ink">' + t("span", "Leer la guía", "Read the guide") + '</span>', '      </a>',
+          '        <span class="btn btn--ink">' + t("span", "Leer la guía", "Read the guide") + '</span>', '        </div>']
+    if pasos:  # muestra de lo que trae: los pasos de la propia guía
+        o += ['        <div class="guia-portada__pasos">', '          ' + t("p", "Los pasos que trae", "The steps inside"), '          <ol>']
+        o += ['            ' + t("li", p[0], p[1]) for p in pasos[0][1]] + ['          </ol>', '        </div>']
+    o += ['      </a>',
           '      <ul class="rv-new__list guia-index">']
     for g in orden[1:]:
         de, dn = f(g)
@@ -152,7 +157,7 @@ def indice(guias):
           '        ' + t("h2", "Cómo se hace una guía aquí", "How a guide gets made here"),
           '        ' + t("p", "Abrimos la fuente oficial el día que escribimos (la tienda, la autoridad fiscal, el fondo) y ponemos la liga junto a cada dato. Si no hay dato confiable, lo decimos. En temas fiscales y legales solo repetimos lo que dice la fuente: no es asesoría.", "We open the official source the day we write (the store, the tax authority, the fund) and put the link next to each fact. If there is no reliable figure, we say so. On tax and legal topics we only repeat what the source says: it is not advice."),
           '        <div class="inner-actions" style="justify-content:flex-start">',
-          '          <a class="btn btn--primary" href="../kit.html" data-es="Kit de arranque" data-en="Starter kit">Kit de arranque</a>',
+          '          <a class="btn btn--ghost" href="../kit.html" data-es="Kit de arranque" data-en="Starter kit">Kit de arranque</a>',
           '          <a class="btn btn--ghost" href="../presupuesto.html" data-es="Calculadora de presupuesto" data-en="Budget calculator">Calculadora de presupuesto</a>',
           '          <a class="btn btn--ghost" href="../gracias.html" data-es="Fuentes y gracias" data-en="Sources and thanks">Fuentes y gracias</a>',
           '        </div>\n      </div>\n    </section>\n', BOLETIN, '  </main>\n']

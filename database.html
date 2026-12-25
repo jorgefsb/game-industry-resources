@@ -42,7 +42,7 @@
           <a href="guias/"><span data-es="Guías" data-en="Guides">Guías</span><small data-es="Una pregunta, contestada con fuente oficial" data-en="One question, answered with official sources">Una pregunta, contestada con fuente oficial</small></a>
           <a href="ciclo.html"><span data-es="Dónde te metes" data-en="Where you fit">Dónde te metes</span><small data-es="Elige una etapa y ve tu lugar" data-en="Pick a stage and see your place">Elige una etapa y ve tu lugar</small></a>
           <a href="guides/cv.html"><span data-es="El CV perfecto" data-en="The perfect CV">El CV perfecto</span><small data-es="Currículum para la industria" data-en="A résumé for the industry">Currículum para la industria</small></a>
-          <a href="kit.html"><span data-es="Kit de arranque" data-en="Starter kit">Kit de arranque</span><small data-es="Plantillas. Se paga con un post" data-en="Templates. You pay with a post">Plantillas. Se paga con un post</small></a>
+          <a href="kit.html"><span data-es="Kit de arranque" data-en="Starter kit">Kit de arranque</span><small data-es="Plantillas: GDD, tienda, pitch y más" data-en="Templates: GDD, store page, pitch and more">Plantillas: GDD, tienda, pitch y más</small></a>
         </div>
       </div>
       <div class="nav-group" data-group="hacer">
@@ -51,7 +51,7 @@
           <a href="presupuesto.html"><span data-es="Calculadora de presupuesto" data-en="Budget calculator">Calculadora de presupuesto</span><small data-es="Cuánto cuesta tu juego y cuántas copias vender" data-en="What your game costs and how many copies to sell">Cuánto cuesta tu juego y cuántas copias vender</small></a>
           <a href="convocatorias.html"><span data-es="Fondos y convocatorias" data-en="Funds and open calls">Fondos y convocatorias</span><small data-es="Dinero, festivales y jams, con fecha de cierre" data-en="Money, festivals and jams, with closing dates">Dinero, festivales y jams, con fecha de cierre</small></a>
           <a href="tools.html"><span data-es="Plantillas para producir" data-en="Production templates">Plantillas para producir</span><small data-es="GDD, presupuesto y checklist" data-en="GDD, budget and checklist">GDD, presupuesto y checklist</small></a>
-          <a href="ia/"><span data-es="Directorio IA" data-en="AI Directory">Directorio IA</span><small data-es="Herramientas con precio verificado" data-en="Tools with verified pricing">Herramientas con precio verificado</small></a>
+          <a href="ia/"><span data-es="Directorio IA" data-en="AI Directory">Directorio IA</span><small data-es="Herramientas con su liga oficial" data-en="Tools with their official link">Herramientas con su liga oficial</small></a>
         </div>
       </div>
       <div class="nav-group" data-group="vender">
@@ -87,7 +87,7 @@
         <span aria-hidden="true">|</span>
         <a href="?lang=en" class="lang-btn" data-lang="en" lang="en">EN</a>
       </div>
-      <a class="btn btn--primary btn--sm hud__cta" href="https://club.uetc.mx" target="_blank" rel="noopener" data-i18n="nav.cta">🎮 Unirme</a>
+      <a class="btn btn--quiet btn--sm hud__cta" href="https://club.uetc.mx" target="_blank" rel="noopener" data-i18n="nav.cta">🎮 Unirme</a>
       <button type="button" class="juice-sfx" aria-pressed="false" aria-label="Activar sonido"></button>
       <button class="hud__burger" type="button" aria-expanded="false" aria-controls="hud-nav" aria-label="Menú" data-i18n-aria="nav.menu"><span></span><span></span></button>
     </div>
@@ -95,19 +95,19 @@
 
   <main id="main">
     <header class="wrap inner-hero hero--izq st-hero">
-      <div class="hero__content"><span data-moki="arriba" data-moki-id="gamedev-db-hero" style="--moki-r:12%"></span>
+      <div class="hero__content">
         <h1 class="hero__title" data-es="Estudios de videojuegos en Latinoamérica" data-en="Game studios in Latin America">Estudios de videojuegos en Latinoamérica</h1>
-        <p class="hero__subtitle lead" data-es="Busca por nombre, juego, tecnología o país, y ve directo a su sitio." data-en="Search by name, game, technology or country, and go straight to their site.">Busca por nombre, juego, tecnología o país, y ve directo a su sitio.</p>
+        <p class="hero__subtitle lead" data-es="Quién hizo qué juego, en qué país está y la liga a su sitio." data-en="Who made which game, what country they are in and the link to their site.">Quién hizo qué juego, en qué país está y la liga a su sitio.</p>
       </div>
     </header>
 
     <section class="wrap inner-section" id="studios" aria-label="Directorio">
-      <form class="ia-search inner-search" role="search" action="#studios"><span data-moki="arriba" data-moki-id="gamedev-db-buscar" style="--moki-r:10%"></span>
+      <form class="ia-search inner-search" role="search" action="#studios">
         <label class="sr-only" for="studioSearch" data-es="Buscar estudios" data-en="Search studios">Buscar estudios</label>
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
         <input id="studioSearch" type="search" data-ph-es="Nombre, juego, tecnología o país" data-ph-en="Name, game, technology or country" placeholder="Nombre, juego, tecnología o país" autocomplete="off">
       </form>
-      <div class="inner-chips-lugar"><span data-moki="arriba" data-moki-id="gamedev-db-filtros" style="right:auto;left:10%"></span>
+      <div class="inner-chips-lugar">
       <div class="ia-chips inner-chips" role="group" aria-label="Filtros">
         <button type="button" class="ia-chip" data-filter="TODO" aria-pressed="true" data-es="Todos" data-en="All">Todos</button>
         <button type="button" class="ia-chip" data-filter="HIRING" aria-pressed="false" data-es="Contratando" data-en="Hiring">Contratando</button>
@@ -118,13 +118,14 @@
         <button type="button" class="ia-chip" data-filter="UY" aria-pressed="false" data-es="Uruguay" data-en="Uruguay">Uruguay</button>
       </div>
       </div>
-      <p class="st-cuenta" id="studiosCount" role="status"></p>
-      <div class="st-grid" id="studiosGrid">
+      <p class="st-cuenta"><span id="studiosCount" role="status"></span> <span data-es="«Contratando» es una pista sin fecha: confírmalo en su sitio." data-en="“Hiring” is a lead with no date: check their site.">«Contratando» es una pista sin fecha: confírmalo en su sitio.</span></p>
+      <div class="st-lista" id="studiosGrid">
         <p class="section__description" data-i18n="ui.loading">Cargando...</p>
       </div>
     </section>
 
     <section class="wrap inner-section">
+      <div class="st-metodo-lugar"><span data-moki="arriba" data-moki-id="gamedev-db-hero" style="--moki-r:8%"></span>
       <details class="st-metodo">
         <summary data-es="Cómo se arma este directorio" data-en="How this directory is put together">Cómo se arma este directorio</summary>
         <div class="prose">
@@ -141,6 +142,7 @@
           <p data-es="Todavía no publicamos el resultado de esa revisión en las fichas." data-en="We don't publish the result of that check on the cards yet.">Todavía no publicamos el resultado de esa revisión en las fichas.</p>
         </div>
       </details>
+      </div>
       <p class="tl-mas"><span data-es="¿Buscas comunidades, eventos o escuelas de México?" data-en="Looking for communities, events or schools in Mexico?">¿Buscas comunidades, eventos o escuelas de México?</span> <a href="ecosistema.html" data-es="Ve al ecosistema" data-en="Go to the ecosystem">Ve al ecosistema</a></p>
     </section>
   </main>

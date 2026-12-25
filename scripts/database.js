@@ -25,39 +25,48 @@
     return a;
   }
 
+  /* Un renglón por estudio: quién es, qué juegos hizo (lo que más pesa) y a dónde ir. */
   function ficha(s) {
-    var card = el('article', 'st-card' + (s.hiring ? ' is-hiring' : ''));
-    var top = el('div', 'st-card__top');
-    var ini = el('span', 'st-card__ini', s.name.charAt(0));
-    ini.setAttribute('aria-hidden', 'true');
-    var tit = el('div');
-    tit.appendChild(el('h2', '', s.name));
-    var meta = el('p', 'st-card__pais', pais(s));
-    if (s.hiring) meta.appendChild(el('span', 'ia-badge', L('Contratando', 'Hiring')));
-    tit.appendChild(meta);
-    top.appendChild(ini); top.appendChild(tit);
-    card.appendChild(top);
-    card.appendChild(el('p', 'st-card__desc', L(s.description, s.description_en || s.description)));
-    if (s.pulse != null) card.appendChild(el('p', 'st-card__desc', L('Señales de actividad: ', 'Signs of activity: ') + s.pulse + L(' de 4', ' out of 4')));
-    var tags = el('div', 'studio-tags');
-    s.tags.forEach(function (t) { tags.appendChild(el('span', '', en() ? t : (ETIQUETA[t] || t))); });
-    card.appendChild(tags);
+    var fila = el('article', 'st-fila' + (s.hiring ? ' is-hiring' : ''));
+    var quien = el('div', 'st-fila__quien');
+    quien.appendChild(el('h2', '', s.name));
+    var meta = el('p', 'st-fila__pais', pais(s));
+    if (s.hiring) meta.appendChild(el('span', 'st-estado', L('Contratando', 'Hiring')));
+    quien.appendChild(meta);
+    fila.appendChild(quien);
+
+    var obra = el('div', 'st-fila__obra');
+    var juegos = en() ? (s.games_en || s.games) : s.games;
+    if (juegos) {
+      var ul = el('ul', 'st-fila__juegos');
+      ul.setAttribute('aria-label', L('Juegos', 'Games'));
+      juegos.forEach(function (j) { ul.appendChild(el('li', '', j)); });
+      obra.appendChild(ul);
+    } else {
+      obra.appendChild(el('p', 'st-fila__lead', L(s.lead, s.lead_en) || L(s.description, s.description_en)));
+    }
+    var nota = L(s.note, s.note_en);
+    if (nota) obra.appendChild(el('p', 'st-fila__nota', nota));
+    if (s.pulse != null) obra.appendChild(el('p', 'st-fila__nota', L('Señales de actividad: ', 'Signs of activity: ') + s.pulse + L(' de 4', ' out of 4')));
+    obra.appendChild(el('p', 'st-fila__tags', s.tags.map(function (t) { return en() ? t : (ETIQUETA[t] || t); }).join(', ')));
     if (s.revenue) {
-      var d = el('details', 'st-card__cifra');
+      var d = el('details', 'st-fila__cifra');
       d.appendChild(el('summary', '', L('Facturación pública', 'Public revenue')));
       var p = el('p', '', L(s.revenue.es, s.revenue.en) + ' ');
       p.appendChild(liga(s.revenue.source, L('Ver la fuente ↗', 'See the source ↗')));
       d.appendChild(p);
-      card.appendChild(d);
+      obra.appendChild(d);
     }
+    fila.appendChild(obra);
+
     if (s.url) {
-      var a = liga(s.url, L('Ir a su sitio ↗', 'Visit their site ↗'), 'st-card__sitio');
-      a.setAttribute('aria-label', L('Ir al sitio de ', 'Visit ') + s.name + L('', "'s site"));
-      card.appendChild(a);
+      var a = liga(s.url, L('Ir a su sitio ↗', 'Visit their site ↗'), 'st-fila__sitio');
+      a.setAttribute('aria-label', L('Ir a su sitio, ', 'Visit their site, ') + s.name);
+      fila.appendChild(a);
     } else if (s.urlNote) {
-      card.appendChild(el('p', 'st-card__nota', s.urlNote[en() ? 'en' : 'es']));
+      fila.appendChild(el('p', 'st-fila__sin', s.urlNote[en() ? 'en' : 'es']));
     }
-    return card;
+    return fila;
   }
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -82,10 +91,10 @@
         var blob = [s.name, s.description, s.description_en || '', s.tags.join(' '),
           s.tags.map(function (t) { return ETIQUETA[t] || ''; }).join(' '), (PAIS[s.country] || [s.country]).join(' ')].join(' ');
         return plano(blob).indexOf(q) >= 0;
-      }).sort(function (a, b) { return (b.hiring ? 1 : 0) - (a.hiring ? 1 : 0); });
+      }).sort(function (a, b) { return (b.hiring ? 2 : 0) + (b.games ? 1 : 0) - (a.hiring ? 2 : 0) - (a.games ? 1 : 0); });
       grid.textContent = '';
       lista.forEach(function (s) { grid.appendChild(ficha(s)); });
-      if (count) count.textContent = lista.length === 1 ? L('1 estudio', '1 studio') : lista.length + L(' estudios', ' studios');
+      if (count) count.textContent = lista.length === 1 ? L('1 estudio.', '1 studio.') : lista.length + L(' estudios.', ' studios.');
       if (!lista.length) {
         var v = el('div', 'st-vacio');
         v.appendChild(el('p', '', L('No hay estudios con esa búsqueda.', 'No studios match that search.')));

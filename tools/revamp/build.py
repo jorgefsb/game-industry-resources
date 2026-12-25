@@ -13,13 +13,13 @@ GROUPS = [
     ("guias/", "Guías", "Guides", "Una pregunta, contestada con fuente oficial", "One question, answered with official sources"),
     ("ciclo.html", "Dónde te metes", "Where you fit", "Elige una etapa y ve tu lugar", "Pick a stage and see your place"),
     ("guides/cv.html", "El CV perfecto", "The perfect CV", "Currículum para la industria", "A résumé for the industry"),
-    ("kit.html", "Kit de arranque", "Starter kit", "Plantillas. Se paga con un post", "Templates. You pay with a post"),
+    ("kit.html", "Kit de arranque", "Starter kit", "Plantillas: GDD, tienda, pitch y más", "Templates: GDD, store page, pitch and more"),
   ]),
   ("hacer", "Hacer", "Make", [
     ("presupuesto.html", "Calculadora de presupuesto", "Budget calculator", "Cuánto cuesta tu juego y cuántas copias vender", "What your game costs and how many copies to sell"),
     ("convocatorias.html", "Fondos y convocatorias", "Funds and open calls", "Dinero, festivales y jams, con fecha de cierre", "Money, festivals and jams, with closing dates"),
     ("tools.html", "Plantillas para producir", "Production templates", "GDD, presupuesto y checklist", "GDD, budget and checklist"),
-    ("ia/", "Directorio IA", "AI Directory", "Herramientas con precio verificado", "Tools with verified pricing"),
+    ("ia/", "Directorio IA", "AI Directory", "Herramientas con su liga oficial", "Tools with their official link"),
   ]),
   ("vender", "Vender", "Sell", [
     ("marketing.html", "Cómo dar a conocer tu juego", "Marketing playbook", "Visibilidad, tienda y comunidad", "Visibility, store page and community"),
@@ -184,6 +184,8 @@ def patch(path, prefix, current):
     if not NAV_RE.search(s):
         print("SIN NAV:", path); return
     s = NAV_RE.sub(lambda m: nav(prefix, current), s, count=1)
+    # El naranja lleno es para la acción de cada página, no para el club.
+    s = s.replace("btn btn--primary btn--sm hud__cta", "btn btn--quiet btn--sm hud__cta")
     css = f'<link rel="stylesheet" href="{prefix}styles/revamp.css">'
     if css not in s:
         anchor = f'<link rel="stylesheet" href="{prefix}styles/juice-120.css">'
@@ -234,7 +236,7 @@ def page(name, title, desc, body_file, extra_js="", og_type="website"):
         <span aria-hidden="true">|</span>
         <a href="?lang=en" class="lang-btn" data-lang="en" lang="en">EN</a>
       </div>
-      <a class="btn btn--primary btn--sm hud__cta" href="https://club.uetc.mx" target="_blank" rel="noopener" data-i18n="nav.cta">🎮 Unirme</a>
+      <a class="btn btn--quiet btn--sm hud__cta" href="https://club.uetc.mx" target="_blank" rel="noopener" data-i18n="nav.cta">🎮 Unirme</a>
       <button type="button" class="juice-sfx" aria-pressed="false" aria-label="Activar sonido"></button>
       <button class="hud__burger" type="button" aria-expanded="false" aria-controls="hud-nav" aria-label="Menú" data-i18n-aria="nav.menu"><span></span><span></span></button>
     </div>
@@ -291,7 +293,7 @@ def guia_page(rel, title, desc, body, canon, ld="", og_type="article"):
         <span aria-hidden="true">|</span>
         <a href="?lang=en" class="lang-btn" data-lang="en" lang="en">EN</a>
       </div>
-      <a class="btn btn--primary btn--sm hud__cta" href="https://club.uetc.mx" target="_blank" rel="noopener" data-i18n="nav.cta">🎮 Unirme</a>
+      <a class="btn btn--quiet btn--sm hud__cta" href="https://club.uetc.mx" target="_blank" rel="noopener" data-i18n="nav.cta">🎮 Unirme</a>
       <button type="button" class="juice-sfx" aria-pressed="false" aria-label="Activar sonido"></button>
       <button class="hud__burger" type="button" aria-expanded="false" aria-controls="hud-nav" aria-label="Menú" data-i18n-aria="nav.menu"><span></span><span></span></button>
     </div>
@@ -384,15 +386,17 @@ def _nota(it, clase, h, visibles):
     o = [f'        <article class="nota {clase}">',
          f'          <p class="nota__meta">{_t("span", re_, rn)} · {esc(it["source"])} · <time datetime="{it["date"]}" data-es="{de}" data-en="{dn}">{de}</time></p>',
          f'          <{h} class="nota__title"><a {a} data-es="{esc(it["title_es"])}" data-en="{esc(it["title_en"])}">{esc(it["title_es"])}</a></{h}>',
-         "          " + _t("p", " ".join(es[:n]), " ".join(en[:n]))]
+         '          <div class="nota__cuerpo">',
+         "          " + _t("p", " ".join(es[:n]), " ".join(en[:n]), "nota__resumen")]
     res, ren = bloques(es[n:]), bloques(en[n:])
+    o.append('          <div class="nota__pie">')
     if res or ren or fes:
         o += ['          <details class="nota__mas">', "            " + _t("summary", "Leer más", "Read more")]
         o += [f'            <p data-l="es">{esc(x)}</p>' for x in res] + [f'            <p data-l="en" lang="en">{esc(x)}</p>' for x in ren]
         if fes: o.append("            " + _t("p", "Falta confirmar: " + fes + ".", "Still unconfirmed: " + (fen or fes) + ".", "nota__falta"))
         o.append("          </details>")
-    o += [f'          <a class="nota__fuente" {a}><span data-es="Fuente: {esc(it["source"])}" data-en="Source: {esc(it["source"])}">Fuente: {esc(it["source"])}</span> <span aria-hidden="true">↗</span></a>',
-          '        </article>']
+    o += [f'            <a class="nota__fuente" {a}><span data-es="Fuente: {esc(it["source"])}" data-en="Source: {esc(it["source"])}">Fuente: {esc(it["source"])}</span> <span aria-hidden="true">↗</span></a>',
+          '          </div>', '          </div>', '        </article>']
     return "\n".join(o)
 
 def noticias_semana():
@@ -405,7 +409,7 @@ def noticias_semana():
          '        ' + _t("h2", f"Semana {n}", f"Week {n}").replace("<h2", '<h2 id="news-title"'),
          '        ' + _t("p", f"Publicada el {fe}", f"Published {fn}"),
          '      </div>',
-         _nota(it[0], "nota--portada", "h3", 2)]
+         _nota(it[0], "nota--portada", "h3", 1)]
     if it[1:3]: o += ['      <div class="nt-dos">'] + [_nota(x, "nota--media", "h3", 1) for x in it[1:3]] + ['      </div>']
     if it[3:]: o += ['      <div class="nt-lista">'] + [_nota(x, "nota--renglon", "h3", 1) for x in it[3:]] + ['      </div>']
     o.append('    </section>')
@@ -423,7 +427,7 @@ def noticias_archivo():
     for w in weeks:
         fe, fn = fecha(w["published_at"])
         n = w["week"].split("-W")[1]
-        out.append(f'      <details class="news-week"><summary><span data-es="Semana {n} · publicada {fe}" data-en="Week {n} · published {fn}">Semana {n} · publicada {fe}</span></summary>')
+        out.append(f'      <details class="news-week"><summary><span data-es="Semana {n} · {fe}" data-en="Week {n} · {fn}">Semana {n} · {fe}</span></summary>')
         out.append('        <ul class="rv-new__list">')
         for it in w["items"]:
             de, dn = fecha(it["date"])
@@ -606,7 +610,7 @@ HUD_TMPL = """  <a class="ia-skip" href="#main" data-i18n="ui.skip">Ir a recurso
         <span aria-hidden="true">|</span>
         <a href="?lang=en" class="lang-btn" data-lang="en" lang="en">EN</a>
       </div>
-      <a class="btn btn--primary btn--sm hud__cta" href="https://club.uetc.mx" target="_blank" rel="noopener" data-i18n="nav.cta">🎮 Unirme</a>
+      <a class="btn btn--quiet btn--sm hud__cta" href="https://club.uetc.mx" target="_blank" rel="noopener" data-i18n="nav.cta">🎮 Unirme</a>
       <button class="hud__burger" type="button" aria-expanded="false" aria-controls="hud-nav" aria-label="Menú" data-i18n-aria="nav.menu"><span></span><span></span></button>
     </div>
   </header>
@@ -686,4 +690,6 @@ if __name__ == "__main__":
         pulso(path)
     for _path, (_tit, _d, _c) in SEO.items():
         seo(_path, _tit, _d, _c)
-    sitemap()
+    import sys
+    if "--sin-sitemap" not in sys.argv:  # para armar páginas sin mover las fechas del sitemap
+        sitemap()

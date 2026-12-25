@@ -42,7 +42,7 @@
           <a href="guias/"><span data-es="Guías" data-en="Guides">Guías</span><small data-es="Una pregunta, contestada con fuente oficial" data-en="One question, answered with official sources">Una pregunta, contestada con fuente oficial</small></a>
           <a href="ciclo.html"><span data-es="Dónde te metes" data-en="Where you fit">Dónde te metes</span><small data-es="Elige una etapa y ve tu lugar" data-en="Pick a stage and see your place">Elige una etapa y ve tu lugar</small></a>
           <a href="guides/cv.html"><span data-es="El CV perfecto" data-en="The perfect CV">El CV perfecto</span><small data-es="Currículum para la industria" data-en="A résumé for the industry">Currículum para la industria</small></a>
-          <a href="kit.html"><span data-es="Kit de arranque" data-en="Starter kit">Kit de arranque</span><small data-es="Plantillas. Se paga con un post" data-en="Templates. You pay with a post">Plantillas. Se paga con un post</small></a>
+          <a href="kit.html"><span data-es="Kit de arranque" data-en="Starter kit">Kit de arranque</span><small data-es="Plantillas: GDD, tienda, pitch y más" data-en="Templates: GDD, store page, pitch and more">Plantillas: GDD, tienda, pitch y más</small></a>
         </div>
       </div>
       <div class="nav-group" data-group="hacer">
@@ -51,7 +51,7 @@
           <a href="presupuesto.html"><span data-es="Calculadora de presupuesto" data-en="Budget calculator">Calculadora de presupuesto</span><small data-es="Cuánto cuesta tu juego y cuántas copias vender" data-en="What your game costs and how many copies to sell">Cuánto cuesta tu juego y cuántas copias vender</small></a>
           <a href="convocatorias.html"><span data-es="Fondos y convocatorias" data-en="Funds and open calls">Fondos y convocatorias</span><small data-es="Dinero, festivales y jams, con fecha de cierre" data-en="Money, festivals and jams, with closing dates">Dinero, festivales y jams, con fecha de cierre</small></a>
           <a href="tools.html" aria-current="page"><span data-es="Plantillas para producir" data-en="Production templates">Plantillas para producir</span><small data-es="GDD, presupuesto y checklist" data-en="GDD, budget and checklist">GDD, presupuesto y checklist</small></a>
-          <a href="ia/"><span data-es="Directorio IA" data-en="AI Directory">Directorio IA</span><small data-es="Herramientas con precio verificado" data-en="Tools with verified pricing">Herramientas con precio verificado</small></a>
+          <a href="ia/"><span data-es="Directorio IA" data-en="AI Directory">Directorio IA</span><small data-es="Herramientas con su liga oficial" data-en="Tools with their official link">Herramientas con su liga oficial</small></a>
         </div>
       </div>
       <div class="nav-group" data-group="vender">
@@ -87,49 +87,66 @@
         <span aria-hidden="true">|</span>
         <a href="?lang=en" class="lang-btn" data-lang="en" lang="en">EN</a>
       </div>
-      <a class="btn btn--primary btn--sm hud__cta" href="https://club.uetc.mx" target="_blank" rel="noopener" data-i18n="nav.cta">🎮 Unirme</a>
+      <a class="btn btn--quiet btn--sm hud__cta" href="https://club.uetc.mx" target="_blank" rel="noopener" data-i18n="nav.cta">🎮 Unirme</a>
       <button type="button" class="juice-sfx" aria-pressed="false" aria-label="Activar sonido"></button>
       <button class="hud__burger" type="button" aria-expanded="false" aria-controls="hud-nav" aria-label="Menú" data-i18n-aria="nav.menu"><span></span><span></span></button>
     </div>
   </header>
 
   <main id="main">
-    <header class="wrap inner-hero hero--izq">
-      <div class="hero__content"><span data-moki="arriba" data-moki-id="gamedev-tools-hero" style="--moki-r:12%"></span>
+    <header class="wrap tl-hero">
+      <div class="tl-hero__copy">
         <h1 class="hero__title" data-es="Plantillas para producir tu juego" data-en="Templates to produce your game">Plantillas para producir tu juego</h1>
-        <p class="hero__subtitle lead" data-es="Un documento de diseño, un presupuesto y una checklist de tienda. Se llenan aquí mismo, sin bajar archivos." data-en="A design document, a budget and a store checklist. You fill them in right here, no files to download.">Un documento de diseño, un presupuesto y una checklist de tienda. Se llenan aquí mismo, sin bajar archivos.</p>
+        <p class="lead" data-es="Aterriza la idea en una página, saca cuánto cuesta y revisa tu página de tienda antes de publicarla." data-en="Pin the idea down on one page, work out what it costs and check your store page before it goes live.">Aterriza la idea en una página, saca cuánto cuesta y revisa tu página de tienda antes de publicarla.</p>
+        <a class="btn btn--primary" href="kit.html#gdd" data-es="Hacer mi GDD" data-en="Write my GDD">Hacer mi GDD</a>
+        <p class="tl-nota" data-es="El GDD y la calculadora son gratis y sin registro." data-en="The GDD and the calculator are free, no sign-up.">El GDD y la calculadora son gratis y sin registro.</p>
       </div>
+      <article class="gdd-hoja" id="gdd" aria-labelledby="gdd-t">
+        <p class="gdd-hoja__meta"><span data-es="GDD de una página" data-en="One-page GDD">GDD de una página</span><span data-es="Ejemplo inventado" data-en="Made-up example">Ejemplo inventado</span></p>
+        <div class="gdd-hoja__juego">
+          <div>
+            <h2 id="gdd-t" data-es="Última combi" data-en="Last Bus Home">Última combi</h2>
+            <p data-es="Manejas la última combi de la noche y tienes que dejar a todos en su casa antes de quedarte sin gasolina." data-en="You drive the last bus of the night and have to get everyone home before you run out of gas.">Manejas la última combi de la noche y tienes que dejar a todos en su casa antes de quedarte sin gasolina.</p>
+          </div>
+          <svg class="gdd-hoja__dibujo" viewBox="0 0 120 72" aria-hidden="true" fill="none" stroke="#22211F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M8 40h12v8H8z" fill="#FF6B35" stroke="none"/><path d="M8 54V30c0-9 5-16 15-17l70-3c11 0 19 6 19 17v27H8Z"/><path d="M8 34h104M34 14v20M60 12v22M86 11v23"/><circle cx="32" cy="55" r="9" fill="#F4E8D5"/><circle cx="90" cy="55" r="9" fill="#F4E8D5"/></svg>
+        </div>
+        <dl>
+          <div><dt data-es="El verbo" data-en="The verb">El verbo</dt><dd data-es="Manejar." data-en="Drive.">Manejar.</dd></div>
+          <div><dt data-es="Los primeros 30 segundos" data-en="The first 30 seconds">Los primeros 30 segundos</dt><dd data-es="Arrancas, alguien te hace la parada y se sube." data-en="You pull out, someone flags you down and gets on.">Arrancas, alguien te hace la parada y se sube.</dd></div>
+          <div><dt data-es="Por qué jugaría otra vez" data-en="Why they'd play again">Por qué jugaría otra vez</dt><dd data-es="Cada noche cambian las calles y los pasajeros." data-en="Streets and passengers change every night.">Cada noche cambian las calles y los pasajeros.</dd></div>
+          <div><dt data-es="Dos referencias" data-en="Two references">Dos referencias</dt><dd data-es="Crazy Taxi, por la prisa. Papers, Please, por decidir a quién subes." data-en="Crazy Taxi, for the rush. Papers, Please, for choosing who gets on.">Crazy Taxi, por la prisa. Papers, Please, por decidir a quién subes.</dd></div>
+          <div><dt data-es="Qué entra en la primera versión" data-en="What goes into the first version">Qué entra en la primera versión</dt><dd data-es="Una colonia, seis pasajeros y un final." data-en="One neighborhood, six passengers and one ending.">Una colonia, seis pasajeros y un final.</dd></div>
+          <div><dt data-es="Qué no entra" data-en="What stays out">Qué no entra</dt><dd data-es="Multijugador. Tienda de refacciones." data-en="Multiplayer. A parts shop.">Multijugador. Tienda de refacciones.</dd></div>
+          <div><dt data-es="Plataforma y motor" data-en="Platform and engine">Plataforma y motor</dt><dd data-es="PC, en Godot." data-en="PC, in Godot.">PC, en Godot.</dd></div>
+          <div><dt data-es="Equipo y horas por semana" data-en="Team and hours per week">Equipo y horas por semana</dt><dd data-es="Dos personas, 12 horas cada una." data-en="Two people, 12 hours each.">Dos personas, 12 horas cada una.</dd></div>
+          <div><dt data-es="Primer jugable" data-en="First playable">Primer jugable</dt><dd data-es="15 de marzo." data-en="March 15.">15 de marzo.</dd></div>
+          <div><dt data-es="El riesgo más grande" data-en="The biggest risk">El riesgo más grande</dt><dd data-es="Que manejar no dé gusto. Se prueba primero, con cajas grises." data-en="That driving isn't fun. We test it first, with grey boxes.">Que manejar no dé gusto. Se prueba primero, con cajas grises.</dd></div>
+        </dl>
+      </article>
     </header>
 
     <section class="wrap inner-section" id="templates" aria-labelledby="templates-title">
-      <h2 class="sr-only" id="templates-title" data-es="Las tres plantillas" data-en="The three templates">Las tres plantillas</h2>
-      <div class="tl-grid">
-        <article class="tl-hoja" id="gdd"><span data-moki="arriba" data-moki-id="gamedev-tools-gdd" style="--moki-r:10%"></span>
-          <div class="tl-hoja__top">
-            <h3 data-es="Documento de diseño (GDD) de una página" data-en="One-page game design document (GDD)">Documento de diseño (GDD) de una página</h3>
-            <p data-es="12 puntos para dejar claro qué juego haces, qué entra en la primera versión y qué no. Gratis: se copia o se imprime." data-en="12 points to pin down what game you're making, what goes into the first version and what stays out. Free: copy it or print it.">12 puntos para dejar claro qué juego haces, qué entra en la primera versión y qué no. Gratis: se copia o se imprime.</p>
+      <h2 id="templates-title" data-es="Lo que sigue" data-en="What comes next">Lo que sigue</h2>
+      <div class="tl-dos">
+        <article class="tl-pieza">
+          <div class="tl-muestra">
+            <p class="tl-muestra__total">USD 31,200</p>
+            <p><span data-es="5,572 copias para recuperarlo" data-en="5,572 copies to earn it back">5,572 copias para recuperarlo</span></p>
+            <div class="calc__mix" aria-hidden="true"><i style="flex-grow:24"></i><i style="flex-grow:2"></i><i style="flex-grow:5.2"></i></div>
+            <small data-es="Ejemplo con números inventados" data-en="Example with made-up numbers">Ejemplo con números inventados</small>
           </div>
-          <ol>
-            <li><b data-es="Nombre de trabajo." data-en="Working title.">Nombre de trabajo.</b> <span data-es="El que usas hoy. Se puede cambiar." data-en="The one you use today. It can change.">El que usas hoy. Se puede cambiar.</span></li>
-            <li><b data-es="El juego en una frase." data-en="The game in one sentence.">El juego en una frase.</b> <span data-es="Quién eres, qué haces y qué te lo impide." data-en="Who you are, what you do and what stands in the way.">Quién eres, qué haces y qué te lo impide.</span></li>
-            <li><b data-es="El verbo." data-en="The verb.">El verbo.</b> <span data-es="Lo que el jugador hace casi todo el tiempo: saltar, construir, negociar." data-en="What the player does most of the time: jump, build, negotiate.">Lo que el jugador hace casi todo el tiempo: saltar, construir, negociar.</span></li>
-            <li><b data-es="Los primeros 30 segundos." data-en="The first 30 seconds.">Los primeros 30 segundos.</b> <span data-es="Qué ve, qué toca y qué pasa cuando lo toca." data-en="What they see, what they touch and what happens when they do.">Qué ve, qué toca y qué pasa cuando lo toca.</span></li>
-            <li><b data-es="Por qué jugaría otra vez." data-en="Why they'd play again.">Por qué jugaría otra vez.</b> <span data-es="Una razón concreta, no «porque es divertido»." data-en="One concrete reason, not “because it's fun”.">Una razón concreta, no «porque es divertido».</span></li>
-          </ol>
-          <a class="btn btn--ink" href="kit.html#gdd" data-es="Abrir los 12 puntos" data-en="Open all 12 points">Abrir los 12 puntos</a>
-        </article>
-
-        <article class="ia-card tl-card"><span class="moki-ancho" data-moki="arriba" data-moki-id="gamedev-tools-budget" style="--moki-r:8%"></span>
-          <svg class="tl-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg>
           <h3 data-es="Presupuesto del proyecto" data-en="Project budget">Presupuesto del proyecto</h3>
-          <p data-es="Calculadora con equipo, meses, gastos y colchón. Te da el total y cuántas copias necesitas vender para recuperarlo. Gratis y sin registro." data-en="A calculator for team, months, expenses and buffer. It gives you the total and how many copies you need to sell to earn it back. Free, no sign-up.">Calculadora con equipo, meses, gastos y colchón. Te da el total y cuántas copias necesitas vender para recuperarlo. Gratis y sin registro.</p>
+          <p data-es="Pones equipo, meses, gastos y colchón. Te da el total y cuántas copias necesitas vender para recuperarlo." data-en="Enter team, months, expenses and buffer. It gives you the total and how many copies you need to sell to earn it back.">Pones equipo, meses, gastos y colchón. Te da el total y cuántas copias necesitas vender para recuperarlo.</p>
           <a class="btn btn--ghost" href="presupuesto.html" data-es="Calcular mi presupuesto" data-en="Work out my budget">Calcular mi presupuesto</a>
         </article>
-
-        <article class="ia-card tl-card"><span class="moki-ancho" data-moki="asoma" data-moki-id="gamedev-tools-checklist" style="--moki:60px;--moki-y:calc(100% - 68px)"></span>
-          <svg class="tl-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5 5.5 8 8.5 5M4 12.5 5.5 14l3-3M4 18.5 5.5 20l3-3M12 6.5h8M12 12.5h8M12 18.5h8"/></svg>
+        <article class="tl-pieza"><span class="moki-ancho" data-moki="arriba" data-moki-id="gamedev-tools-checklist" style="--moki-r:8%"></span>
+          <ul class="tl-muestra tl-muestra--lista">
+            <li class="is-ok" data-es="Se entiende sin sonido." data-en="It makes sense with the sound off.">Se entiende sin sonido.</li>
+            <li class="is-ok" data-es="Cada captura enseña algo distinto del juego." data-en="Each screenshot shows something different about the game.">Cada captura enseña algo distinto del juego.</li>
+            <li data-es="Abriste la página en el celular y se ve bien." data-en="You opened the page on a phone and it looks right.">Abriste la página en el celular y se ve bien.</li>
+          </ul>
           <h3 data-es="Checklist de tu página de tienda" data-en="Store page checklist">Checklist de tu página de tienda</h3>
-          <p data-es="18 puntos antes de publicar en Steam: primera impresión, tráiler, texto, ficha y revisión final. Se abre al compartir el kit o con tu correo." data-en="18 points to check before you publish on Steam: first impression, trailer, copy, listing and final review. It opens when you share the kit or with your email.">18 puntos antes de publicar en Steam: primera impresión, tráiler, texto, ficha y revisión final. Se abre al compartir el kit o con tu correo.</p>
+          <p data-es="18 puntos antes de publicar en Steam. Se abre al compartir el kit o con tu correo." data-en="18 points to check before you publish on Steam. It opens when you share the kit or with your email.">18 puntos antes de publicar en Steam. Se abre al compartir el kit o con tu correo.</p>
           <a class="btn btn--ghost" href="kit.html#tienda" data-es="Abrir la checklist" data-en="Open the checklist">Abrir la checklist</a>
         </article>
       </div>
@@ -150,7 +167,7 @@
     </section>
 
     <section class="wrap inner-section" id="gamestory" aria-labelledby="gamestory-title">
-      <div class="tl-franja">
+      <div class="tl-franja"><span data-moki="arriba" data-moki-id="gamedev-tools-hero" style="--moki-r:12%"></span>
         <div>
           <h2 id="gamestory-title" data-es="GameStory: un video de 20 segundos de tu juego" data-en="GameStory: a 20-second video of your game">GameStory: un video de 20 segundos de tu juego</h2>
           <p data-es="Producto de Jorge Suárez. Sale de tu página en Steam, App Store o Play. 19 USD, con un retoque. Si no hay video, no hay cobro." data-en="A Jorge Suárez product. Made from your Steam, App Store or Play page. 19 USD, one revision included. No video, no charge.">Producto de Jorge Suárez. Sale de tu página en Steam, App Store o Play. 19 USD, con un retoque. Si no hay video, no hay cobro.</p>

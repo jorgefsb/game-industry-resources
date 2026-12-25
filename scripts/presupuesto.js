@@ -161,7 +161,10 @@
   form.querySelectorAll('[data-calc-reset]').forEach(function (b) {
     b.addEventListener('click', function () {
       vacio();
-      var i = rowsBox.querySelector('[data-k="cost"]'); if (i) i.focus();
+      var bloque = document.getElementById('numeros');
+      var quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (bloque && bloque.scrollIntoView) bloque.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'start' });
+      var i = rowsBox.querySelector('[data-k="cost"]'); if (i) i.focus({ preventScroll: true });
     });
   });
   var copyBtn = form.querySelector('[data-calc-copy]');
@@ -183,15 +186,18 @@
   });
   load();
 
-  /* Tira fija con el total mientras llenas; se quita cuando el resultado ya está en pantalla. */
+  /* Tira fija con el total mientras llenas: sale después del primer scroll y se quita cuando el resultado está en pantalla. */
   var tira = document.querySelector('[data-calc-tira]');
   var salida = form.querySelector('.calc__out');
-  if (tira && salida && 'IntersectionObserver' in window) {
-    var ve = { form: false, out: false };
+  var bloques = form.querySelector('.calc__main');
+  if (tira && salida && bloques && 'IntersectionObserver' in window) {
+    var ve = { main: false, out: true }, bajo = false;
+    var pinta = function () { tira.classList.toggle('is-on', bajo && ve.main && !ve.out); };
     var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { ve[e.target === form ? 'form' : 'out'] = e.isIntersecting; });
-      tira.classList.toggle('is-on', ve.form && !ve.out);
+      es.forEach(function (e) { ve[e.target === bloques ? 'main' : 'out'] = e.isIntersecting; });
+      pinta();
     });
-    io.observe(form); io.observe(salida);
+    io.observe(bloques); io.observe(salida);
+    window.addEventListener('scroll', function () { if (!bajo) { bajo = true; pinta(); } }, { passive: true });
   }
 })();

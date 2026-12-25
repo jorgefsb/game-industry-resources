@@ -93,3 +93,15 @@
   .hud__nav { gap: 6px; }
   .hud__nav .nav__link { font-size: 15px; }
 }
+
+/* Celular: 6 px entre Juega y el menú. Salen del aire que ya había junto a ES | EN, así la marca cabe hasta 320 px:
+   116 (marca a 12 px) + 4 + 88 (ES y EN) + 44 + 6 + 44 = 302 de 304 px. */
+@media (max-width: 480px) {
+  .hud .hud__right { gap: 0; }
+  .hud .hud__burger { margin-left: 6px; }
+}
+
+/* La invitación de Juega se queda, en kraft: el naranja es para la acción de la página. */
+.hud .jz-invite { --jz-c1: #8A7E70; --jz-c2: #B99168; --jz-c3: #F4E8D5; border-color: var(--border); }
+.hud .jz-invite::before, .hud .jz-invite::after { animation-iteration-count: 2; }
+.hud .juice-sfx, .hud .jz-lvl:not([aria-expanded="true"]), .hud .jz-feel:not([aria-expanded="true"]) { border-color: var(--border); }
