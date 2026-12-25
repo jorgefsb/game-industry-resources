@@ -1,15 +1,15 @@
   <main id="main">
-    <header class="wrap inner-hero">
+    <header class="wrap inner-hero hero--izq">
       <div class="hero__content">
-        <span class="hero__badge" data-es="Herramienta · gratis y sin registro" data-en="Tool · free, no sign-up">Herramienta · gratis y sin registro</span>
         <h1 class="hero__title" data-es="¿Cuánto cuesta tu juego?" data-en="What does your game cost?">¿Cuánto cuesta tu juego?</h1>
-        <p class="hero__subtitle lead" data-es="Pon a tu equipo, los meses y tus gastos. Te decimos el total y cuántas copias necesitas vender para recuperarlo." data-en="Enter your team, the months and your expenses. We give you the total and how many copies you need to sell to earn it back.">Pon a tu equipo, los meses y tus gastos. Te decimos el total y cuántas copias necesitas vender para recuperarlo.</p>
+        <p class="hero__subtitle lead" data-es="Pon a tu equipo, los meses y tus gastos. Te decimos el total y cuántas copias necesitas vender para recuperarlo. Gratis y sin registro." data-en="Enter your team, the months and your expenses. We give you the total and how many copies you need to sell to earn it back. Free, no sign-up.">Pon a tu equipo, los meses y tus gastos. Te decimos el total y cuántas copias necesitas vender para recuperarlo. Gratis y sin registro.</p>
       </div>
     </header>
 
     <section class="wrap inner-section">
       <form class="calc" data-calc novalidate>
         <div class="calc__main">
+          <p class="calc__aviso" data-solo-ejemplo><span data-es="Estás viendo un ejemplo con números inventados. Cambia cualquier casilla o" data-en="You are looking at an example with made-up numbers. Change any box or">Estás viendo un ejemplo con números inventados. Cambia cualquier casilla o</span> <button type="button" data-calc-reset data-es="empieza en blanco" data-en="start blank">empieza en blanco</button>.</p>
 
           <fieldset class="calc__block"><span class="moki-ancho" data-moki="arriba" data-moki-id="gamedev-presupuesto-equipo" style="--moki-r:6%"></span>
             <legend data-es="1. Equipo" data-en="1. Team">1. Equipo</legend>
@@ -51,25 +51,28 @@
           </fieldset>
         </div>
 
-        <aside class="calc__out" aria-live="polite">
-          <p class="rv-ticket__kicker" data-es="Tu presupuesto" data-en="Your budget">Tu presupuesto</p>
+        <aside class="calc__out" id="resultado" aria-live="polite">
+          <p class="calc__kicker" data-out="kicker">Ejemplo con números inventados</p>
           <p class="calc__total" data-out="total">0</p>
+          <p class="calc__be"><b data-out="copies">0</b> <span data-es="copias para recuperarlo" data-en="copies to earn it back">copias para recuperarlo</span></p>
+          <div class="calc__mix" data-mix aria-hidden="true"><i data-mix-k="team"></i><i data-mix-k="other"></i><i data-mix-k="buffer"></i></div>
           <dl class="calc__dl">
             <div><dt data-es="Equipo" data-en="Team">Equipo</dt><dd data-out="team">0</dd></div>
             <div><dt data-es="Otros gastos" data-en="Other expenses">Otros gastos</dt><dd data-out="other">0</dd></div>
             <div><dt data-es="Colchón" data-en="Buffer">Colchón</dt><dd data-out="buffer">0</dd></div>
             <div><dt data-es="Te queda por copia" data-en="You keep per copy">Te queda por copia</dt><dd data-out="net">0</dd></div>
           </dl>
-          <p class="calc__be"><span data-es="Copias para recuperarlo" data-en="Copies to earn it back">Copias para recuperarlo</span><b data-out="copies">0</b></p>
           <p class="calc__msg" data-out="msg"></p>
           <div class="calc__actions">
-            <button type="button" class="btn btn--ink" data-calc-copy data-es="Copiar resumen" data-en="Copy summary">Copiar resumen</button>
-            <button type="button" class="btn btn--paper-ghost" data-print data-es="Imprimir" data-en="Print">Imprimir</button>
-            <button type="button" class="btn btn--paper-ghost" data-calc-reset data-es="Empezar de cero" data-en="Start over">Empezar de cero</button>
+            <button class="btn btn--ink" type="button" data-calc-reset data-solo-ejemplo data-es="Poner mis números" data-en="Use my own numbers">Poner mis números</button>
+            <button type="button" class="btn btn--ink" data-solo-propio data-calc-copy data-es="Copiar resumen" data-en="Copy summary">Copiar resumen</button>
+            <button type="button" class="btn btn--paper-ghost" data-solo-propio data-print data-es="Imprimir" data-en="Print">Imprimir</button>
+            <button type="button" class="btn btn--paper-ghost" data-solo-propio data-calc-reset data-es="Empezar de cero" data-en="Start over">Empezar de cero</button>
           </div>
           <p class="rv-ticket__note" data-es="Se guarda solo en este navegador. Nadie más ve tus números." data-en="Saved only in this browser. Nobody else sees your numbers.">Se guarda solo en este navegador. Nadie más ve tus números.</p>
         </aside>
       </form>
+      <a class="calc__tira" href="#resultado" data-calc-tira><span><small data-out="kicker">Ejemplo con números inventados</small><b data-out="total">0</b></span><span><small data-es="Copias" data-en="Copies">Copias</small><b data-out="copies">0</b></span></a>
     </section>
 
     <section class="wrap inner-section">

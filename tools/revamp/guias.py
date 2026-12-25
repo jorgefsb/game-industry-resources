@@ -105,8 +105,7 @@ def cuerpo(g):
 BOLETIN = '''    <section class="wrap rv-section" id="boletin" aria-labelledby="boletin-title">
       <article class="rv-mail">
         <div class="rv-mail__copy">
-          <p class="rv-mail__kicker" data-es="Boletín" data-en="Newsletter">Boletín</p>
-          <h2 id="boletin-title" data-es="Una guía como esta cada semana, en tu correo" data-en="A guide like this every week, in your inbox">Una guía como esta cada semana, en tu correo</h2>
+          <h2 id="boletin-title" data-es="La próxima guía, en tu correo" data-en="The next guide, in your inbox">La próxima guía, en tu correo</h2>
           <ul>
             <li data-es="La guía nueva, con sus fuentes" data-en="The new guide, with its sources">La guía nueva, con sus fuentes</li>
             <li data-es="Una herramienta de IA para hacer juegos" data-en="One AI tool for making games">Una herramienta de IA para hacer juegos</li>
@@ -127,17 +126,26 @@ BOLETIN = '''    <section class="wrap rv-section" id="boletin" aria-labelledby="
     </section>'''
 
 def indice(guias):
-    o = ['  <main id="main">', '    <header class="wrap inner-hero">\n      <div class="hero__content">',
-         '        ' + t("span", "Guías", "Guides", ' class="hero__badge"'),
+    o = ['  <main id="main">', '    <header class="wrap inner-hero hero--izq">\n      <div class="hero__content">',
          '        ' + t("h1", "Guías para hacer y vender tu juego desde Latinoamérica", "Guides to make and sell your game from Latin America", ' class="hero__title"'),
-         '        ' + t("p", "Una pregunta por guía, contestada completa: pasos, costos y tiempos, cada dato con su fuente oficial y la fecha en que la revisamos. Sale una nueva cada viernes.", "One question per guide, answered in full: steps, costs and timelines, every fact with its official source and the date we checked it. A new one lands every Friday.", ' class="hero__subtitle lead"'),
+         '        ' + t("p", "Una pregunta por guía, contestada completa: pasos, costos y tiempos, cada dato con su fuente oficial y la fecha en que la revisamos.", "One question per guide, answered in full: steps, costs and timelines, every fact with its official source and the date we checked it.", ' class="hero__subtitle lead"'),
          '      </div>\n    </header>\n',
          '    <section class="wrap inner-section" aria-labelledby="lista-title">',
          '      ' + t("h2", "Todas las guías", "All guides", ' id="lista-title" class="sr-only"'),
-         '      <ul class="rv-new__list guia-index">']
-    for g in sorted(guias, key=lambda x: x["publicada"], reverse=True):
+         ]
+    orden = sorted(guias, key=lambda x: x["publicada"], reverse=True)
+    def f(g):
         y, m, d = g["publicada"].split("-")
-        de = f"{int(d)} {MESES_ES[int(m)-1][:3]} {y}"; dn = f"{MESES_EN[int(m)-1][:3]} {int(d)}, {y}"
+        return f"{int(d)} {MESES_ES[int(m)-1][:3]} {y}", f"{MESES_EN[int(m)-1][:3]} {int(d)}, {y}"
+    # la más nueva va de portada
+    g = orden[0]; de, dn = f(g)
+    o += [f'      <a class="guia-portada" href="{g["slug"]}.html">',
+          f'        <p class="guia-portada__meta">{t("span", "La más nueva", "The newest")} · <time datetime="{g["publicada"]}" data-es="{de}" data-en="{dn}">{de}</time></p>',
+          '        ' + t("h3", g["h1_es"], g["h1_en"]), '        ' + t("p", g["sub_es"], g["sub_en"]),
+          '        <span class="btn btn--ink">' + t("span", "Leer la guía", "Read the guide") + '</span>', '      </a>',
+          '      <ul class="rv-new__list guia-index">']
+    for g in orden[1:]:
+        de, dn = f(g)
         o.append(f'        <li><a href="{g["slug"]}.html"><time datetime="{g["publicada"]}" data-es="{de}" data-en="{dn}">{de}</time><span>{t("b", g["h1_es"], g["h1_en"])}{t("small", g["sub_es"], g["sub_en"])}</span><span aria-hidden="true">→</span></a></li>')
     o += ['      </ul>', '    </section>\n',
           '    <section class="wrap inner-section">\n      <div class="prose">',

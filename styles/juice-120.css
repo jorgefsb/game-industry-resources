@@ -1,14 +1,6 @@
 /* gamedev · juice 1.2.0 en home, /ia, /tools, /jobs y /database. Solo formato: no cambia textos.
    Tokens: brand/0.3/tokens.css. Nunca editar juice/1.2.0: los ajustes del sitio viven aquí. */
 
-/* Registro del build en el footer: secundario sobre oscuro (#B7B3AD, 8.6:1 sobre #0A0A0A). */
-.papacito-footer__log {
-  margin: 8px 0 0;
-  font: 400 12px/1.5 var(--brand-font-body, Inter, sans-serif);
-  color: var(--brand-text-muted, #B7B3AD);
-  overflow-wrap: anywhere;
-}
-
 /* Panel de Juega: el papel nunca es texto. */
 .jz-dock .jz-panel { color: var(--brand-text-on-dark, #FFFFFF); }
 

@@ -18,22 +18,22 @@ GROUPS = [
   ("hacer", "Hacer", "Make", [
     ("presupuesto.html", "Calculadora de presupuesto", "Budget calculator", "Cuánto cuesta tu juego y cuántas copias vender", "What your game costs and how many copies to sell"),
     ("convocatorias.html", "Fondos y convocatorias", "Funds and open calls", "Dinero, festivales y jams, con fecha de cierre", "Money, festivals and jams, with closing dates"),
-    ("tools.html", "Production Tools", "Production Tools", "GDD, presupuestos y checklists", "GDD, budgets and checklists"),
+    ("tools.html", "Plantillas para producir", "Production templates", "GDD, presupuesto y checklist", "GDD, budget and checklist"),
     ("ia/", "Directorio IA", "AI Directory", "Herramientas con precio verificado", "Tools with verified pricing"),
   ]),
   ("vender", "Vender", "Sell", [
-    ("marketing.html", "Marketing Playbook", "Marketing Playbook", "Cómo vender tu juego", "How to sell your game"),
+    ("marketing.html", "Cómo dar a conocer tu juego", "Marketing playbook", "Visibilidad, tienda y comunidad", "Visibility, store page and community"),
     ("https://gamestory.jorgesuarez.com.mx/", "GameStory", "GameStory", "Video de 20 segundos de tu juego", "A 20-second video of your game"),
   ]),
   ("chamba", "Chamba", "Work", [
-    ("jobs.html", "Jobs & Career", "Jobs & Career", "Vacantes, portafolio y carrera", "Openings, portfolio and career"),
-    ("database.html", "Studios DB", "Studios DB", "Estudios de Latinoamérica", "Studios across Latin America"),
+    ("jobs.html", "Empleo y carrera", "Jobs and career", "Vacantes, portafolio y carrera", "Openings, portfolio and career"),
+    ("database.html", "Estudios", "Studios", "Quién hace juegos en Latinoamérica", "Who makes games in Latin America"),
     ("ecosistema.html", "Ecosistema MX", "Mexico Ecosystem", "Comunidades, eventos y escuelas", "Communities, events and schools"),
     ("mexico-indie.html", "INDI-ES", "INDI-ES", "Pista de estudios indie en México", "Leads on indie studios in Mexico"),
   ]),
   ("industria", "Industria", "Industry", [
     ("industria.html", "Radar de la industria", "Industry radar", "Qué informes hay y qué dicen", "Which reports exist and what they say"),
-    ("noticias/", "Noticias", "News", "Digest semanal de la región", "Weekly digest of the region"),
+    ("noticias/", "Noticias", "News", "Resumen semanal de la región", "Weekly roundup of the region"),
     ("actividad.html", "Actividad", "Activity", "Lanzamientos de referencia", "Reference launches"),
     ("gracias.html", "Fuentes y gracias", "Sources and thanks", "A quién le debemos este mapa", "Who we owe this map to"),
   ]),
@@ -88,6 +88,27 @@ SEO = {
     "guides/cv.html": ("Cómo hacer tu CV para trabajar en videojuegos | Jorge Suárez",
                        "Cómo armar un currículum para la industria de videojuegos: qué poner, qué quitar y cómo enseñar tu trabajo.", "/guides/cv"),
 }
+# Título de la pestaña en inglés: i18n.js cambia todo lo que traiga data-es y data-en, también <title>.
+SEO_EN = {
+    "index.html": "Make video games in Latin America: guides, templates and jobs | Jorge Suárez",
+    "kit.html": "Free templates for your video game: GDD, store page and pitch | Jorge Suárez",
+    "presupuesto.html": "How much does a video game cost to make? Budget calculator | Jorge Suárez",
+    "convocatorias.html": "Funds and open calls for game developers in Latin America | Jorge Suárez",
+    "gracias.html": "Sources and thanks | Jorge Suárez",
+    "entrar.html": "How to get into the game industry in Latin America | Jorge Suárez",
+    "ciclo.html": "How a video game gets made: from concept to launch | Jorge Suárez",
+    "tools.html": "Templates and tools to produce your video game | Jorge Suárez",
+    "marketing.html": "Marketing for indie games: how to get your game known | Jorge Suárez",
+    "jobs.html": "Game industry jobs in Latin America: openings, CV and career | Jorge Suárez",
+    "database.html": "Game studios in Latin America | Jorge Suárez",
+    "ecosistema.html": "Video games in Mexico: communities, events and schools | Jorge Suárez",
+    "mexico-indie.html": "Indie studios in Mexico: leads from INDI-ES | Jorge Suárez",
+    "industria.html": "The game industry in Mexico and Latin America: which reports exist and what they say | Jorge Suárez",
+    "actividad.html": "Games and studios in Spanish: recent activity | Jorge Suárez",
+    "noticias/index.html": "Game dev news from Mexico and Latin America, every week | Jorge Suárez",
+    "guides/cv.html": "How to write your CV for the game industry | Jorge Suárez",
+    "guias/index.html": "Guides to make and sell your game from Latin America | Jorge Suárez",
+}
 LD_HOME = """  <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[
     {"@type":"WebSite","@id":"https://gamedev.jorgesuarez.com.mx/#sitio","url":"https://gamedev.jorgesuarez.com.mx/","name":"Game Industry Resources","alternateName":"Mapa gamedev LATAM de Jorge Suárez","inLanguage":["es-MX","en"],"description":"Guías, plantillas, estudios, chamba y herramientas de IA para hacer videojuegos en Latinoamérica.","publisher":{"@id":"https://jorgesuarez.com.mx/#person"}},
@@ -103,7 +124,9 @@ def seo(path, title, desc, canon):
     p = ROOT / path
     s = p.read_text(encoding="utf-8")
     url = BASE + canon
-    s = re.sub(r"<title([^>]*)>.*?</title>", lambda m: f"<title{m.group(1)}>{title}</title>", s, count=1, flags=re.S)
+    en = SEO_EN.get(path)
+    attrs = f' data-es="{_attr(title)}" data-en="{_attr(en)}"' if en else ""
+    s = re.sub(r"<title[^>]*>.*?</title>", lambda m: f"<title{attrs}>{title}</title>", s, count=1, flags=re.S)
     if desc:
         s = re.sub(r'(<meta name="description"\s+content=")[^"]*(")', lambda m: m.group(1) + _attr(desc) + m.group(2), s, count=1, flags=re.S)
     if 'rel="canonical"' in s:
@@ -191,7 +214,6 @@ def page(name, title, desc, body_file, extra_js="", og_type="website"):
         if name == "kit.html":
             head = head.replace("assets/og/gamedev-home.jpg", "assets/og/gamedev-kit.jpg")
             head = re.sub(r'<meta property="og:image:alt" content=".*?">', '<meta property="og:image:alt" content="Boleto de papel: Paga con un post. Kit de arranque para tu juego, con Moki.">', head, count=1)
-        foot = foot.replace("gamedev / ·", f"gamedev /{name.replace('.html','')} ·")
         foot = foot.replace('gamedev-home-footer', f'gamedev-{name[:-5]}-footer').replace('gamedev-home-firma', f'gamedev-{name[:-5]}-firma')
         foot = foot.replace('  <script src="scripts/novedades.js" defer></script>\n', '')
     if extra_js:
@@ -219,9 +241,18 @@ def page(name, title, desc, body_file, extra_js="", og_type="website"):
   </header>
 
 '''
-    body = (HERE / body_file).read_text(encoding="utf-8").replace(' data-es-aria="Rutas"', '')
+    body = kit_datos((HERE / body_file).read_text(encoding="utf-8").replace(' data-es-aria="Rutas"', ''))
     (ROOT / name).write_text(head + hud + body + foot, encoding="utf-8")
     print("page", name)
+
+def kit_datos(body):
+    """Llena {{KIT_N}} y {{KIT_FECHA_ES}} / {{KIT_FECHA_EN}} con lo publicado en KIT-COLA.md, para no prometer una frecuencia que no se cumple."""
+    if "{{KIT_" not in body:
+        return body
+    cola = (HERE / "KIT-COLA.md").read_text(encoding="utf-8").split("## Publicadas")[1].split("\n## ")[0]
+    fechas = re.findall(r"^- (\d{4}-\d\d-\d\d) · ", cola, re.M)
+    fe, fn = fecha(max(fechas))
+    return body.replace("{{KIT_N}}", str(len(fechas))).replace("{{KIT_FECHA_ES}}", fe).replace("{{KIT_FECHA_EN}}", fn)
 
 def _prefijo(h, prefix):
     """Vuelve relativas a la carpeta de la guía las rutas del cascarón (que están escritas desde la raíz)."""
@@ -244,7 +275,6 @@ def guia_page(rel, title, desc, body, canon, ld="", og_type="article"):
     head = head.replace('<link rel="stylesheet" href="styles/home.css">', '<link rel="stylesheet" href="styles/home.css">\n  <link rel="stylesheet" href="styles/inner.css">\n  <link rel="stylesheet" href="styles/revamp.css">')
     head = head.replace("</head>", ld + "</head>", 1)
     nombre = canon.strip("/").replace("/", "-")
-    foot = foot.replace("gamedev / ·", f"gamedev {canon} ·").replace("build 10 nov 2026", "build 13 nov 2026").replace("build Nov 10 2026", "build Nov 13 2026")
     foot = foot.replace('gamedev-home-footer', f'gamedev-{nombre}-footer').replace('gamedev-home-firma', f'gamedev-{nombre}-firma')
     foot = foot.replace('  <script src="scripts/novedades.js" defer></script>\n', '')
     hud = '''<body class="ia-page home-page inner-page guia-page">
@@ -283,7 +313,6 @@ def radar():
     p = ROOT / "industria.html"
     s = p.read_text(encoding="utf-8")
     s = s.replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">', 1)
-    s = s.replace("build 10 nov 2026", "build 4 dic 2026").replace("build Nov 10 2026", "build Dec 4 2026")
     p.write_text(s.replace("</head>", R.ld() + "</head>", 1), encoding="utf-8")
 
 def guias():
@@ -298,7 +327,7 @@ def guias():
         out.append((rel, g["title"], f'/guias/{g["slug"]}'))
     t = "Guías para hacer y vender tu videojuego desde Latinoamérica | Jorge Suárez"
     guia_page("guias/index.html", t,
-              "Guías en español para gamedevs de Latinoamérica: una pregunta por guía, con pasos, costos, tiempos y la fuente oficial de cada dato. Una nueva cada viernes.",
+              "Guías en español para gamedevs de Latinoamérica: una pregunta por guía, con pasos, costos, tiempos y la fuente oficial de cada dato.",
               G.indice(G.GUIAS), "/guias/", og_type="website")
     out.append(("guias/index.html", t, "/guias/"))
     return out
@@ -322,6 +351,65 @@ def block(path, marker, html, before="  </main>"):
         s = s[:i] + "    " + chunk + s[i:]
     p.write_text(s, encoding="utf-8")
     print("bloque", marker, path)
+
+# ---------------------------------------------------------------------------
+# Noticias de la semana (25-dic-2026). Sale del JSON más reciente de data/noticias; no se escribe a mano en noticias/index.html ni en i18n.js.
+NT_REGION = {"MX": ("México", "Mexico"), "LATAM": ("Latinoamérica", "Latin America"), "GLOBAL": ("Global", "Global")}
+NT_PREFIJO = re.compile(r"^(Pendiente de la edición pasada, ya resuelto|Pending from last edition, now resolved|"
+                        r"Noticia global [^:.]{0,40}|Global news [^:.]{0,40}): ")
+
+def _frases(t):
+    """Parte en frases sin cortar abreviaturas como «S.A.» o «D.C.»."""
+    return re.split(r"(?<=[.?!])(?<!\b[A-Z]\.) (?=[A-ZÁÉÍÓÚÑ¿¡])", t)
+
+def nota_limpia(t):
+    """Devuelve (texto, lo que falta confirmar). La marca [SIN DATO] y los avisos de redacción se quedan en el JSON."""
+    t = NT_PREFIJO.sub("", t.strip())
+    t = t[0].upper() + t[1:]
+    texto, falta = [], []
+    for f in _frases(t):
+        if "[SIN DATO]" in f:
+            f = f.split("[SIN DATO]")[0].rstrip(" :.")
+            if f: falta.append(f if f.split()[0] in ("Latin",) else f[0].lower() + f[1:])
+        else:
+            texto.append(f)
+    return texto, "; ".join(falta)
+
+def _nota(it, clase, h, visibles):
+    es, fes = nota_limpia(it["summary_es"]); en, fen = nota_limpia(it["summary_en"])
+    de, dn = fecha(it["date"]); re_, rn = NT_REGION[it["region"]]
+    n = max(1, min(visibles, len(es), len(en)))
+    bloques = lambda fr: [" ".join(fr[i:i + 2]) for i in range(0, len(fr), 2)]
+    a = f'href="{esc(it["url"])}" target="_blank" rel="noopener"'
+    o = [f'        <article class="nota {clase}">',
+         f'          <p class="nota__meta">{_t("span", re_, rn)} · {esc(it["source"])} · <time datetime="{it["date"]}" data-es="{de}" data-en="{dn}">{de}</time></p>',
+         f'          <{h} class="nota__title"><a {a} data-es="{esc(it["title_es"])}" data-en="{esc(it["title_en"])}">{esc(it["title_es"])}</a></{h}>',
+         "          " + _t("p", " ".join(es[:n]), " ".join(en[:n]))]
+    res, ren = bloques(es[n:]), bloques(en[n:])
+    if res or ren or fes:
+        o += ['          <details class="nota__mas">', "            " + _t("summary", "Leer más", "Read more")]
+        o += [f'            <p data-l="es">{esc(x)}</p>' for x in res] + [f'            <p data-l="en" lang="en">{esc(x)}</p>' for x in ren]
+        if fes: o.append("            " + _t("p", "Falta confirmar: " + fes + ".", "Still unconfirmed: " + (fen or fes) + ".", "nota__falta"))
+        o.append("          </details>")
+    o += [f'          <a class="nota__fuente" {a}><span data-es="Fuente: {esc(it["source"])}" data-en="Source: {esc(it["source"])}">Fuente: {esc(it["source"])}</span> <span aria-hidden="true">↗</span></a>',
+          '        </article>']
+    return "\n".join(o)
+
+def noticias_semana():
+    import json
+    f = sorted((ROOT / "data" / "noticias").glob("20*-W*.json"))[-1]
+    w = json.loads(f.read_text(encoding="utf-8"))
+    n = int(w["week"].split("-W")[1]); fe, fn = fecha(w["published_at"]); it = w["items"]
+    o = ['<section class="wrap inner-section nt-semana" id="news" aria-labelledby="news-title">',
+         '      <div class="nt-cabeza">',
+         '        ' + _t("h2", f"Semana {n}", f"Week {n}").replace("<h2", '<h2 id="news-title"'),
+         '        ' + _t("p", f"Publicada el {fe}", f"Published {fn}"),
+         '      </div>',
+         _nota(it[0], "nota--portada", "h3", 2)]
+    if it[1:3]: o += ['      <div class="nt-dos">'] + [_nota(x, "nota--media", "h3", 1) for x in it[1:3]] + ['      </div>']
+    if it[3:]: o += ['      <div class="nt-lista">'] + [_nota(x, "nota--renglon", "h3", 1) for x in it[3:]] + ['      </div>']
+    o.append('    </section>')
+    block("noticias/index.html", "noticias-semana", "\n".join(o))
 
 def noticias_archivo():
     import json
@@ -499,7 +587,6 @@ def convocatorias():
             "organizer": {"@type": "Organization", "name": e["quien"]}, "url": e["liga"], "description": e["que_da"]}
            for e in viva if e["tipo"] == "evento" and e.get("fecha_evento") and e.get("lugar")]
     f = ROOT / "convocatorias.html"; s = f.read_text(encoding="utf-8")
-    s = s.replace("build 10 nov 2026", "build " + ae).replace("build Nov 10 2026", "build " + an)
     if evs:
         s = s.replace("</head>", '  <script type="application/ld+json">\n  ' + json.dumps({"@context": "https://schema.org", "@graph": evs}, ensure_ascii=False) + '\n  </script>\n</head>', 1)
     f.write_text(s, encoding="utf-8")
@@ -531,7 +618,7 @@ FOOT_TMPL = """  </main>
       <a class="js-wordmark" href="https://jorgesuarez.com.mx/">JorgeSuarez<span>.com.mx</span></a>
       <p data-es="Kaizen y Juego" data-en="Kaizen &amp; Play">Kaizen y Juego</p>
     </div>
-    <p class="papacito-footer__signature"><span data-es="Hecho con amor ❤️🎮 por" data-en="Made with love ❤️🎮 by">Hecho con amor ❤️🎮 por</span> <a href="https://jorgesuarez.com.mx/">JorgeSuarez.com.mx</a> <a class="foot-back" href="https://jorgesuarez.com.mx/" data-i18n="nav.home">← JorgeSuarez<span>.com.mx</span></a></p>
+    <p class="papacito-footer__signature"><span data-es="Hecho con amor ❤️🎮 por" data-en="Made with love ❤️🎮 by">Hecho con amor ❤️🎮 por</span> <a href="https://jorgesuarez.com.mx/">JorgeSuarez.com.mx</a></p>
     <div class="papacito-footer__meta">
       <p><a href="gracias.html" data-es="Fuentes y gracias" data-en="Sources and thanks">Fuentes y gracias</a></p>
     </div>
@@ -570,8 +657,11 @@ if __name__ == "__main__":
     convocatorias()
     radar()
     GUIAS_PAGS = guias()
-    for _rel, _t, _c in GUIAS_PAGS:
-        SEO[_rel] = (_t, None, _c)
+    for _rel, _tit, _c in GUIAS_PAGS:
+        SEO[_rel] = (_tit, None, _c)
+    import guias as _G
+    for _g in _G.GUIAS:
+        SEO_EN[f'guias/{_g["slug"]}.html'] = _g["h1_en"] + " | Jorge Suárez"
     for path, prefix, current in [(r, "../", "guias/") for r, _, _ in GUIAS_PAGS] + [
         ("index.html", "", ""), ("kit.html", "", "kit.html"), ("gracias.html", "", "gracias.html"), ("presupuesto.html", "", "presupuesto.html"), ("convocatorias.html", "", "convocatorias.html"),
         ("entrar.html", "", "entrar.html"), ("ciclo.html", "", "ciclo.html"), ("tools.html", "", "tools.html"),
@@ -582,6 +672,7 @@ if __name__ == "__main__":
         ("guides/cv.html", "../", "guides/cv.html"),
     ]:
         patch(path, prefix, current)
+    noticias_semana()
     noticias_archivo()
     for path, prefix in [("ecosistema.html", ""), ("ciclo.html", ""), ("actividad.html", ""), ("mexico-indie.html", ""), ("historico/2024-2025/index.html", "../../")]:
         if "  </main>" in (ROOT / path).read_text(encoding="utf-8"):
@@ -593,6 +684,6 @@ if __name__ == "__main__":
                  "actividad.html", "noticias/index.html", "historico/2024-2025/index.html", "guides/cv.html",
                  "ia/index.html", "ia/patrocina/index.html", "ia/destacado-grok-bot/index.html"] + [r for r, _, _ in GUIAS_PAGS]:
         pulso(path)
-    for _path, (_t, _d, _c) in SEO.items():
-        seo(_path, _t, _d, _c)
+    for _path, (_tit, _d, _c) in SEO.items():
+        seo(_path, _tit, _d, _c)
     sitemap()

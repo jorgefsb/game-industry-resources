@@ -1,10 +1,26 @@
   <main id="main" data-kit>
-    <header class="wrap inner-hero">
-      <div class="hero__content">
-        <span class="hero__badge" data-es="Kit de arranque · pieza nueva cada semana" data-en="Starter kit · a new piece every week">Kit de arranque · pieza nueva cada semana</span>
-        <h1 class="hero__title" data-es="Paga con un post" data-en="Pay with a post">Paga con un post</h1>
-        <p class="hero__subtitle lead" data-es="Plantillas para avanzar tu juego hoy. La primera es libre. Las demás se abren cuando compartes el mapa." data-en="Templates to move your game forward today. The first one is open. The rest unlock when you share the map.">Plantillas para avanzar tu juego hoy. La primera es libre. Las demás se abren cuando compartes el mapa.</p>
+    <header class="wrap kit-hero">
+      <div class="kit-hero__copy">
+        <h1 class="hero__title" data-es="Plantillas gratis para tu videojuego" data-en="Free templates for your video game">Plantillas gratis para tu videojuego</h1>
+        <p class="lead" data-es="Paga con un post. El GDD de una página es libre y las demás se abren cuando compartes el mapa." data-en="Pay with a post. The one-page GDD is open and the rest unlock when you share the map.">Paga con un post. El GDD de una página es libre y las demás se abren cuando compartes el mapa.</p>
+        <div class="rv-links">
+          <a class="btn btn--primary" href="#gdd" data-es="Ver el GDD libre" data-en="See the open GDD">Ver el GDD libre</a>
+          <a class="btn btn--ghost" href="#abrir" data-es="Abrir las demás" data-en="Unlock the rest">Abrir las demás</a>
+        </div>
       </div>
+      <nav class="kit-indice" aria-labelledby="kit-indice-t">
+        <h2 id="kit-indice-t" data-es="Lo que trae el kit" data-en="What's in the kit">Lo que trae el kit</h2>
+        <ol>
+          <li><a href="#gdd"><span data-es="GDD de una página" data-en="One-page GDD">GDD de una página</span><small data-es="libre" data-en="open">libre</small></a></li>
+          <li><a href="#tienda"><span data-es="Checklist de tu página de tienda" data-en="Store page checklist">Checklist de tu página de tienda</span></a></li>
+          <li><a href="#pitch"><span data-es="Pitch en 10 láminas" data-en="Pitch in 10 slides">Pitch en 10 láminas</span></a></li>
+          <li><a href="#plan12"><span data-es="Plan de 12 semanas antes del lanzamiento" data-en="12-week plan before launch">Plan de 12 semanas antes del lanzamiento</span></a></li>
+          <li><a href="#presskit"><span data-es="Press kit en una página" data-en="One-page press kit">Press kit en una página</span></a></li>
+          <li><a href="#trailer"><span data-es="Guion de tráiler de 30 segundos" data-en="30-second trailer script">Guion de tráiler de 30 segundos</span></a></li>
+          <li><a href="#publisher"><span data-es="Correo a un publisher o fondo" data-en="Email to a publisher or fund">Correo a un publisher o fondo</span></a></li>
+        </ol>
+        <p data-es="{{KIT_N}} plantillas. La más nueva es del {{KIT_FECHA_ES}}." data-en="{{KIT_N}} templates. The newest is from {{KIT_FECHA_EN}}.">{{KIT_N}} plantillas. La más nueva es del {{KIT_FECHA_ES}}.</p>
+      </nav>
     </header>
 
     <section class="wrap inner-section">
@@ -43,22 +59,22 @@
           <div class="kit-piece__top">
             <h2 data-es="Abre el resto con un post" data-en="Unlock the rest with a post">Abre el resto con un post</h2>
           </div>
-          <p data-es="Comparte el mapa donde tengas gente que hace juegos. Al volver, las plantillas quedan abiertas en este navegador, y también las que salgan cada semana." data-en="Share the map wherever you have people who make games. When you come back, the templates stay open in this browser, along with the ones that land each week.">Comparte el mapa donde tengas gente que hace juegos. Al volver, las plantillas quedan abiertas en este navegador, y también las que salgan cada semana.</p>
+          <p data-es="Comparte el mapa donde tengas gente que hace juegos. Al volver, las plantillas quedan abiertas en este navegador, y también las que vayamos sumando." data-en="Share the map wherever you have people who make games. When you come back, the templates stay open in this browser, along with the ones we add later.">Comparte el mapa donde tengas gente que hace juegos. Al volver, las plantillas quedan abiertas en este navegador, y también las que vayamos sumando.</p>
           <div class="share-row" data-share-row>
-            <a class="btn btn--primary" data-share="x" href="https://x.com/intent/post" target="_blank" rel="noopener">X</a>
-            <a class="btn btn--primary" data-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/" target="_blank" rel="noopener">LinkedIn</a>
-            <a class="btn btn--primary" data-share="whatsapp" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a>
-            <a class="btn btn--primary" data-share="facebook" href="https://www.facebook.com/sharer/sharer.php" target="_blank" rel="noopener">Facebook</a>
-            <button type="button" class="btn btn--ghost" data-share="copy" data-es="Copiar la liga" data-en="Copy the link">Copiar la liga</button>
+            <button type="button" class="btn btn--primary" data-share="copy" data-es="Copiar la liga y abrir el kit" data-en="Copy the link and unlock">Copiar la liga y abrir el kit</button>
+            <a class="btn btn--ghost" data-share="x" href="https://x.com/intent/post" target="_blank" rel="noopener">X</a>
+            <a class="btn btn--ghost" data-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn btn--ghost" data-share="whatsapp" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn btn--ghost" data-share="facebook" href="https://www.facebook.com/sharer/sharer.php" target="_blank" rel="noopener">Facebook</a>
           </div>
           <p class="kit-status" role="status" aria-live="polite" data-kit-status></p>
           <p data-es="No revisamos tu post. Confiamos en ti. Si ya lo compartiste por otro lado, también cuenta. Solo contamos cuántas veces se abre el kit, sin ningún dato tuyo." data-en="We don't check your post. We trust you. If you already shared it somewhere else, that counts too. We only count how many times the kit is unlocked, with no data about you.">No revisamos tu post. Confiamos en ti. Si ya lo compartiste por otro lado, también cuenta. Solo contamos cuántas veces se abre el kit, sin ningún dato tuyo.</p>
           <div class="kit-actions">
             <button type="button" class="btn btn--ghost" data-unlock-manual data-es="Ya lo compartí" data-en="I already shared it">Ya lo compartí</button>
           </div>
-          <div class="kit-mail">
-            <h3 data-es="¿Prefieres no publicar? Ábrelo con tu correo" data-en="Rather not post? Unlock it with your email">¿Prefieres no publicar? Ábrelo con tu correo</h3>
-            <p data-es="Te apuntas al boletín semanal y el kit queda abierto en este navegador. Te das de baja cuando quieras." data-en="You join the weekly newsletter and the kit stays unlocked in this browser. Unsubscribe anytime.">Te apuntas al boletín semanal y el kit queda abierto en este navegador. Te das de baja cuando quieras.</p>
+          <details class="kit-mail">
+            <summary data-es="¿Prefieres no publicar? Ábrelo con tu correo" data-en="Rather not post? Unlock it with your email">¿Prefieres no publicar? Ábrelo con tu correo</summary>
+            <p data-es="Te apuntas al boletín y el kit queda abierto en este navegador. Te das de baja cuando quieras." data-en="You join the newsletter and the kit stays unlocked in this browser. Unsubscribe anytime.">Te apuntas al boletín y el kit queda abierto en este navegador. Te das de baja cuando quieras.</p>
             <form class="ia-form ia-form--inline" data-boletin="kit" novalidate>
               <label class="sr-only" for="kit-email" data-es="Tu correo" data-en="Your email">Tu correo</label>
               <input id="kit-email" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" placeholder="tu@correo.com">
@@ -66,7 +82,7 @@
               <button class="btn btn--primary" type="submit" data-es="Abrir con mi correo" data-en="Unlock with my email">Abrir con mi correo</button>
               <p class="ia-form__status" role="status" aria-live="polite" data-status></p>
             </form>
-          </div>
+          </details>
         </article>
 
         <article class="kit-piece" id="tienda"><span data-moki="arriba" data-moki-id="gamedev-kit-tienda" style="--moki-r:8%"></span>
@@ -77,7 +93,7 @@
           <p data-es="Lo que revisas antes de enseñarle tu página a alguien. Pensada para Steam; casi todo aplica igual en otras tiendas." data-en="What to check before showing your page to anyone. Written for Steam; most of it applies to other stores too.">Lo que revisas antes de enseñarle tu página a alguien. Pensada para Steam; casi todo aplica igual en otras tiendas.</p>
           <div class="kit-lock">
             <p data-es="18 puntos en cinco bloques: primera impresión, tráiler, texto, ficha y antes de publicar." data-en="18 points in five blocks: first impression, trailer, copy, listing and before you publish.">18 puntos en cinco bloques: primera impresión, tráiler, texto, ficha y antes de publicar.</p>
-            <a class="btn btn--primary" href="#abrir" data-es="Abrir con un post" data-en="Unlock with a post">Abrir con un post</a>
+            <a class="btn btn--paper-ghost" href="#abrir" data-es="Abrir con un post" data-en="Unlock with a post">Abrir con un post</a>
           </div>
           <div class="kit-locked-body" data-locked hidden>
             <div class="kit-sheet" data-copy-source="tienda">
@@ -131,7 +147,7 @@
           <p data-es="El orden que le ahorra tiempo a quien te va a escuchar: un publisher, un fondo o un estudio con el que quieres trabajar." data-en="The order that saves time for whoever is listening: a publisher, a fund or a studio you want to work with.">El orden que le ahorra tiempo a quien te va a escuchar: un publisher, un fondo o un estudio con el que quieres trabajar.</p>
           <div class="kit-lock">
             <p data-es="Diez láminas, qué va en cada una y qué quitar." data-en="Ten slides, what goes on each and what to cut.">Diez láminas, qué va en cada una y qué quitar.</p>
-            <a class="btn btn--primary" href="#abrir" data-es="Abrir con un post" data-en="Unlock with a post">Abrir con un post</a>
+            <a class="btn btn--paper-ghost" href="#abrir" data-es="Abrir con un post" data-en="Unlock with a post">Abrir con un post</a>
           </div>
           <div class="kit-locked-body" data-locked hidden>
             <div class="kit-sheet" data-copy-source="pitch">
@@ -170,7 +186,7 @@
           <p data-es="Una tarea grande por semana, contando hacia atrás desde tu fecha de salida. Si tu fecha está más cerca, no aprietes las doce: quita alcance." data-en="One big task per week, counting back from your release date. If your date is closer, don&#x27;t squeeze all twelve in: cut scope.">Una tarea grande por semana, contando hacia atrás desde tu fecha de salida. Si tu fecha está más cerca, no aprietes las doce: quita alcance.</p>
           <div class="kit-lock">
             <p data-es="12 semanas en cuatro bloques: cerrar el alcance, probar con gente, enseñar el juego y lanzar. Más la lista del día de salida." data-en="12 weeks in four blocks: lock the scope, test with people, show the game and launch. Plus the launch day list.">12 semanas en cuatro bloques: cerrar el alcance, probar con gente, enseñar el juego y lanzar. Más la lista del día de salida.</p>
-            <a class="btn btn--primary" href="#abrir" data-es="Abrir con un post" data-en="Unlock with a post">Abrir con un post</a>
+            <a class="btn btn--paper-ghost" href="#abrir" data-es="Abrir con un post" data-en="Unlock with a post">Abrir con un post</a>
           </div>
           <div class="kit-locked-body" data-locked hidden>
             <div class="kit-sheet" data-copy-source="plan12">
@@ -224,7 +240,7 @@
           <p data-es="Lo que abre alguien de prensa o un creador cuando tu juego le interesa y tiene diez minutos. Si todo está en una liga, puede escribir hoy. Si te lo tiene que pedir, le dejaste tarea." data-en="What a journalist or a creator opens when your game catches their eye and they have ten minutes. If it&#x27;s all behind one link, they can write today. If they have to ask you for it, you&#x27;ve given them homework.">Lo que abre alguien de prensa o un creador cuando tu juego le interesa y tiene diez minutos. Si todo está en una liga, puede escribir hoy. Si te lo tiene que pedir, le dejaste tarea.</p>
           <div class="kit-lock">
             <p data-es="Diez bloques en el orden en que los busca quien va a hablar de tu juego, y siete puntos para revisar antes de mandar la liga." data-en="Ten blocks in the order people covering your game look for them, and seven points to check before you send the link.">Diez bloques en el orden en que los busca quien va a hablar de tu juego, y siete puntos para revisar antes de mandar la liga.</p>
-            <a class="btn btn--primary" href="#abrir" data-es="Abrir con un post" data-en="Unlock with a post">Abrir con un post</a>
+            <a class="btn btn--paper-ghost" href="#abrir" data-es="Abrir con un post" data-en="Unlock with a post">Abrir con un post</a>
           </div>
           <div class="kit-locked-body" data-locked hidden>
             <div class="kit-sheet" data-copy-source="presskit">
@@ -268,7 +284,7 @@
           <p data-es="En la tienda y en redes tu tráiler compite con el botón de saltar. Este guion pone gameplay desde el primer segundo y te dice qué va en cada plano, para que grabes solo lo que vas a usar." data-en="On the store and on social, your trailer competes with the skip button. This script puts gameplay in the very first second and tells you what goes in each shot, so you only record what you&#x27;ll use.">En la tienda y en redes tu tráiler compite con el botón de saltar. Este guion pone gameplay desde el primer segundo y te dice qué va en cada plano, para que grabes solo lo que vas a usar.</p>
           <div class="kit-lock">
             <p data-es="Seis planos con sus segundos, la hoja para llenar cada uno y ocho puntos para revisar antes de exportar." data-en="Six shots with their timing, the sheet to fill in for each one and eight points to check before you export.">Seis planos con sus segundos, la hoja para llenar cada uno y ocho puntos para revisar antes de exportar.</p>
-            <a class="btn btn--primary" href="#abrir" data-es="Abrir con un post" data-en="Unlock with a post">Abrir con un post</a>
+            <a class="btn btn--paper-ghost" href="#abrir" data-es="Abrir con un post" data-en="Unlock with a post">Abrir con un post</a>
           </div>
           <div class="kit-locked-body" data-locked hidden>
             <div class="kit-sheet" data-copy-source="trailer">
@@ -318,7 +334,7 @@
           <p data-es="Antes de escribir el correo, revisa lo que cada publisher pide en su página: lo juntamos en la guía de cómo presentar tu juego a un publisher." data-en="Before you write the email, check what each publisher asks for on its own page: we gathered it in the guide on how to pitch your game to a publisher."><a href="guias/como-presentar-tu-juego-a-un-publisher.html">Antes de escribir el correo, revisa lo que cada publisher pide en su página: lo juntamos en la guía de cómo presentar tu juego a un publisher.</a></p>
           <div class="kit-lock">
             <p data-es="La plantilla del correo para copiar y llenar, qué adjuntar y qué no, ocho puntos para revisar antes de enviar y el mensaje de seguimiento." data-en="The email template to copy and fill in, what to attach and what to leave out, eight points to check before you send and the follow-up message.">La plantilla del correo para copiar y llenar, qué adjuntar y qué no, ocho puntos para revisar antes de enviar y el mensaje de seguimiento.</p>
-            <a class="btn btn--primary" href="#abrir" data-es="Abrir con un post" data-en="Unlock with a post">Abrir con un post</a>
+            <a class="btn btn--paper-ghost" href="#abrir" data-es="Abrir con un post" data-en="Unlock with a post">Abrir con un post</a>
           </div>
           <div class="kit-locked-body" data-locked hidden>
             <div class="kit-sheet" data-copy-source="publisher">
@@ -378,7 +394,7 @@
     <section class="wrap inner-section">
       <div class="prose">
         <h2 data-es="Qué sigue en el kit" data-en="What's next in the kit">Qué sigue en el kit</h2>
-        <p data-es="Cada semana entra una pieza nueva y la anunciamos en «Lo nuevo» de la portada. Si hay una plantilla que te urge, dinos cuál." data-en="A new piece lands every week and we announce it under “What's new” on the home page. If there's a template you need badly, tell us which.">Cada semana entra una pieza nueva y la anunciamos en «Lo nuevo» de la portada. Si hay una plantilla que te urge, dinos cuál.</p>
+        <p data-es="Cuando entra una plantilla nueva la anunciamos en «Lo nuevo» de la portada. Si hay una que te urge, dinos cuál." data-en="When a new template goes in we announce it under “What's new” on the home page. If there's one you need badly, tell us which.">Cuando entra una plantilla nueva la anunciamos en «Lo nuevo» de la portada. Si hay una que te urge, dinos cuál.</p>
         <div class="inner-actions" style="justify-content:flex-start">
           <a class="btn btn--ghost" href="https://club.uetc.mx" target="_blank" rel="noopener" data-es="Pedirla en el club" data-en="Ask for it in the club">Pedirla en el club</a>
           <a class="btn btn--ghost" href="index.html#rutas" data-es="Volver a las rutas" data-en="Back to the routes">Volver a las rutas</a>

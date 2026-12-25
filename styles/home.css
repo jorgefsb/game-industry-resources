@@ -26,20 +26,6 @@
   gap: 4px 16px;
 }
 
-.foot-back {
-  color: var(--text-secondary);
-  white-space: nowrap;
-}
-
-.foot-back span {
-  color: var(--accent);
-}
-
-.foot-back:hover,
-.foot-back:focus-visible {
-  color: var(--accent);
-}
-
 .home-hero {
   padding-top: var(--sp-8);
   padding-bottom: var(--sp-7);
