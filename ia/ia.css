@@ -398,3 +398,12 @@ footer.foot { margin-top: var(--sp-7); padding-top: var(--sp-7); padding-bottom:
 .ia-thanks__title { margin: 0; font-family: Outfit, var(--display); font-weight: 700; font-size: 24px; line-height: 1.2; color: var(--text-strong); }
 .ia-thanks__body { margin: 4px 0 0; font-family: Inter, var(--body); font-weight: 400; font-size: 16px; line-height: 1.5; color: var(--text); }
 @media (max-width: 640px) { .ia-thanks { padding: var(--sp-4); gap: var(--sp-3); } .ia-thanks__moki { width: 52px; } .ia-thanks__title { font-size: 20px; } }
+
+/* Botón «Laboratorio» de la barra común (#js-eco): fijo abajo a la izquierda, mide 138 px y tapaba contenido.
+   Con menos de 1540 px de ancho no cabe en el margen, así que sólo se ve al final de la página, donde
+   scripts/eco-lugar.js le reserva esta franja. El recorte deja que el teclado llegue al botón. */
+.eco-lugar { display: none; }
+@media (max-width: 1539px) {
+  .eco-cuida .eco-lugar { display: block; height: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  .eco-cuida:not(.eco-visible) #js-eco:not(:focus-within) { clip-path: inset(50%); }
+}
