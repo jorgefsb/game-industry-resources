@@ -12,7 +12,7 @@
 }
 
 .home-page .papacito-footer {
-  margin-top: var(--sp-7);
+  margin-top: calc(var(--sp-7)*var(--tema-espacio,1));
 }
 
 .home-accent {
@@ -23,7 +23,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 16px;
+  gap: calc(4px*var(--tema-espacio,1)) calc(16px*var(--tema-espacio,1));
 }
 
 .foot-back {
@@ -41,8 +41,8 @@
 }
 
 .home-hero {
-  padding-top: var(--sp-8);
-  padding-bottom: var(--sp-7);
+  padding-top: calc(var(--sp-8)*var(--tema-espacio,1));
+  padding-bottom: calc(var(--sp-7)*var(--tema-espacio,1));
   text-align: center;
 }
 
@@ -50,7 +50,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--sp-5);
+  gap: calc(var(--sp-5)*var(--tema-espacio,1));
   max-width: 720px;
   margin-inline: auto;
 }
@@ -82,13 +82,13 @@
   top: auto;
   width: auto;
   max-width: 180px;
-  margin-top: 8px;
+  margin-top: calc(8px*var(--tema-espacio,1));
   box-sizing: border-box;
   white-space: normal;
   overflow-wrap: normal;
   word-break: normal;
   text-align: left;
-  border-radius: 16px 16px 16px 4px;
+  border-radius: calc(16px*var(--tema-esquinas,1)) calc(16px*var(--tema-esquinas,1)) calc(16px*var(--tema-esquinas,1)) calc(4px*var(--tema-esquinas,1));
 }
 
 .home-actions {
@@ -96,14 +96,14 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: var(--sp-4);
+  gap: calc(var(--sp-4)*var(--tema-espacio,1));
   position: relative;
   z-index: 2;
   isolation: isolate;
 }
 
 .home-ia {
-  padding-bottom: var(--sp-7);
+  padding-bottom: calc(var(--sp-7)*var(--tema-espacio,1));
 }
 
 .home-ia .ia-featured__card {
@@ -140,27 +140,27 @@
   align-items: center;
   justify-content: center;
   min-height: 32px;
-  padding: 6px 14px;
-  border-radius: var(--r-chip);
+  padding: calc(6px*var(--tema-espacio,1)) calc(14px*var(--tema-espacio,1));
+  border-radius: calc(var(--r-chip)*var(--tema-esquinas,1));
   border: 1px solid var(--border-strong);
   background: var(--surface);
   color: var(--accent);
-  font-size: 13px;
+  font-size: calc(13px*var(--tema-texto,1));
   line-height: 1.3;
 }
 
 .home-section {
-  padding-bottom: var(--sp-8);
+  padding-bottom: calc(var(--sp-8)*var(--tema-espacio,1));
 }
 
 .section__header {
   text-align: center;
-  margin-bottom: var(--sp-6);
+  margin-bottom: calc(var(--sp-6)*var(--tema-espacio,1));
 }
 
 .home-page .section__description {
   color: var(--text-secondary);
-  margin-top: var(--sp-3);
+  margin-top: calc(var(--sp-3)*var(--tema-espacio,1));
   max-width: 42rem;
   margin-inline: auto;
 }
@@ -168,34 +168,34 @@
 .home-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--sp-4);
+  gap: calc(var(--sp-4)*var(--tema-espacio,1));
 }
 
 .home-pulse {
-  padding-bottom: var(--sp-7);
+  padding-bottom: calc(var(--sp-7)*var(--tema-espacio,1));
 }
 
 .home-pulse .pulse-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--sp-4);
+  gap: calc(var(--sp-4)*var(--tema-espacio,1));
 }
 
 .home-pulse .pulse-stat {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: calc(6px*var(--tema-espacio,1));
   min-height: 44px;
-  padding: var(--sp-4);
+  padding: calc(var(--sp-4)*var(--tema-espacio,1));
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--r-card);
+  border-radius: calc(var(--r-card)*var(--tema-esquinas,1));
 }
 
 .home-pulse .pulse-stat__n {
   font-family: var(--display);
   font-weight: 700;
-  font-size: clamp(28px, 3vw, 36px);
+  font-size: calc(clamp(28px, 3vw, 36px)*var(--tema-texto,1));
   line-height: 1.1;
   color: var(--accent);
 }
@@ -203,20 +203,20 @@
 .home-pulse .pulse-stat__l {
   font-family: var(--display);
   font-weight: 700;
-  font-size: 15px;
+  font-size: calc(15px*var(--tema-texto,1));
 }
 
 .home-pulse .pulse-stat__d {
   color: var(--text-secondary);
-  font-size: 14px;
+  font-size: calc(14px*var(--tema-texto,1));
   line-height: 1.45;
 }
 
 .home-prose {
   max-width: 42rem;
-  margin: var(--sp-6) auto 0;
+  margin: calc(var(--sp-6)*var(--tema-espacio,1)) auto 0;
   display: grid;
-  gap: var(--sp-4);
+  gap: calc(var(--sp-4)*var(--tema-espacio,1));
   text-align: left;
 }
 
@@ -227,7 +227,7 @@ a.home-card {
 }
 
 .home-card .card__icon {
-  font-size: 2rem;
+  font-size: calc(2rem*var(--tema-texto,1));
   line-height: 1;
 }
 
@@ -253,8 +253,8 @@ a.home-card {
   .home-pulse .pulse-grid { grid-template-columns: minmax(0, 1fr); }
 
   .home-hero {
-    padding-top: var(--sp-6);
-    padding-bottom: var(--sp-6);
+    padding-top: calc(var(--sp-6)*var(--tema-espacio,1));
+    padding-bottom: calc(var(--sp-6)*var(--tema-espacio,1));
   }
 
   .home-hero__moki {
@@ -276,7 +276,7 @@ a.home-card {
     top: auto;
     width: auto;
     max-width: 200px;
-    font-size: 15px;
+    font-size: calc(15px*var(--tema-texto,1));
   }
 
   .home-actions .btn {
@@ -286,7 +286,7 @@ a.home-card {
 
 @media (max-width: 480px) {
   .home-page .hud {
-    gap: var(--sp-2);
+    gap: calc(var(--sp-2)*var(--tema-espacio,1));
   }
 
   .home-page .hud__right {
@@ -304,7 +304,7 @@ a.home-card {
   }
 
   .home-page .hud .js-wordmark {
-    font-size: 13px;
+    font-size: calc(13px*var(--tema-texto,1));
   }
 
   .home-page .hud__right {
@@ -323,13 +323,13 @@ a.home-card {
   }
 
   .home-page .ia-socials {
-    gap: 0 4px;
+    gap: 0 calc(4px*var(--tema-espacio,1));
   }
 
   .home-page .ia-socials a {
     min-width: 44px;
     min-height: 44px;
-    padding: 10px 8px;
+    padding: calc(10px*var(--tema-espacio,1)) calc(8px*var(--tema-espacio,1));
     flex: none;
   }
 }
@@ -339,10 +339,10 @@ a.home-card {
   max-width: 720px;
   margin-inline: auto;
   display: grid;
-  gap: var(--sp-3);
+  gap: calc(var(--sp-3)*var(--tema-espacio,1));
   justify-items: start;
   text-align: left;
-  padding: var(--sp-6);
+  padding: calc(var(--sp-6)*var(--tema-espacio,1));
 }
 
 .next-pulse__card .card__description { color: var(--text-secondary); }
@@ -350,6 +350,6 @@ a.home-card {
 .next-pulse__card .card__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--sp-3);
-  margin-top: var(--sp-2);
+  gap: calc(var(--sp-3)*var(--tema-espacio,1));
+  margin-top: calc(var(--sp-2)*var(--tema-espacio,1));
 }

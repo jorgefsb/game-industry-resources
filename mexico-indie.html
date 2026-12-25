@@ -13,10 +13,10 @@
 <link rel="stylesheet" href="styles/inner.css" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <style>
-  .lane { max-width: 880px; margin: 0 auto; padding: 28px 22px 72px; }
-  h1 { font-family: Outfit, system-ui, sans-serif; font-size: clamp(36px, 6vw, 60px); line-height: .95; letter-spacing: -.04em; }
+  .lane { max-width: 880px; margin: 0 auto; padding: calc(28px*var(--tema-espacio,1)) calc(22px*var(--tema-espacio,1)) calc(72px*var(--tema-espacio,1)); }
+  h1 { font-family: Outfit, system-ui, sans-serif; font-size: calc(clamp(36px, 6vw, 60px)*var(--tema-texto,1)); line-height: .95; letter-spacing: -.04em; }
   .muted { color: #B7B3AD; }
-  .card { background: #161616; border: 1px solid #22211F; border-radius: 16px; padding: 16px; margin: 12px 0; }
+  .card { background: #161616; border: 1px solid #22211F; border-radius: calc(16px*var(--tema-esquinas,1)); padding: calc(16px*var(--tema-espacio,1)); margin: calc(12px*var(--tema-espacio,1)) 0; }
   a { color: #F5B51D; }
 </style>
   <link rel="stylesheet" href="styles/revamp.css">
