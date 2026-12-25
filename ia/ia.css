@@ -56,7 +56,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 /* Header (jorgesuarez.com.mx HUD) */
 /* La barra de arriba ya va justa: con otro tema cambia de color y esquinas, y conserva su tamaño. */
 .hud { --tema-texto:1; --tema-espacio:1; }
-.hud { position: sticky; top: 0; z-index: 40; height: var(--nav-h); display: flex; align-items: center; gap: calc(var(--sp-6)*var(--tema-espacio,1)); padding-inline: var(--gutter); background: rgba(10,10,10,.86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+.hud { position: sticky; top: 0; z-index: 40; height: var(--nav-h); display: flex; align-items: center; gap: calc(var(--sp-6)*var(--tema-espacio,1)); padding-inline: var(--gutter); background: color-mix(in srgb,var(--brand-background,#0A0A0A) 86%,transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
 .hud__brand { display: inline-flex; align-items: center; min-height: var(--tap); flex: none; text-decoration: none; }
 .js-wordmark { display: inline-flex; align-items: center; min-height: var(--tap); font-family: var(--display); font-weight: 700; font-size: calc(19px*var(--tema-texto,1)); letter-spacing: -0.01em; color: var(--text-strong); text-decoration: none; }
 .js-wordmark span { color: var(--accent); }
@@ -84,7 +84,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 @media (max-width: 980px) {
   .hud { gap: calc(var(--sp-3)*var(--tema-espacio,1)); min-width: 0; }
-  .hud__nav { display: none; position: absolute; top: var(--nav-h); left: 0; right: 0; flex-direction: column; gap: 0; margin: 0; padding: calc(8px*var(--tema-espacio,1)) var(--gutter) calc(16px*var(--tema-espacio,1)); background: rgba(10,10,10,.97); border-bottom: 1px solid var(--border); }
+  .hud__nav { display: none; position: absolute; top: var(--nav-h); left: 0; right: 0; flex-direction: column; gap: 0; margin: 0; padding: calc(8px*var(--tema-espacio,1)) var(--gutter) calc(16px*var(--tema-espacio,1)); background: color-mix(in srgb,var(--brand-background,#0A0A0A) 97%,transparent); border-bottom: 1px solid var(--border); }
   .hud__nav.is-open { display: flex; }
   .hud__nav a { border-bottom: 1px solid var(--border); font-size: calc(16px*var(--tema-texto,1)); }
   .hud__nav .hud__nav-cta { display: inline-flex; color: var(--accent); opacity: 1; border-bottom: 0; }
@@ -150,7 +150,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .ia-hero__moki { position: relative; justify-self: center; width: min(100%, 280px); z-index: 0; }
 .ia-hero__moki .ia-moki-live { display: block; width: 100%; max-width: 280px; aspect-ratio: 720 / 767; }
 .ia-moki { width: 100%; max-width: 100%; height: auto; transform-origin: 50% 90%; }
-.ia-bubble { position: absolute; top: 2%; right: -4%; z-index: 2; background: var(--paper); color: var(--ink); font-family: var(--display); font-weight: 700; font-size: calc(16px*var(--tema-texto,1)); line-height: 1.25; padding: calc(10px*var(--tema-espacio,1)) calc(16px*var(--tema-espacio,1)); border-radius: calc(16px*var(--tema-esquinas,1)) calc(16px*var(--tema-esquinas,1)) calc(4px*var(--tema-esquinas,1)) calc(16px*var(--tema-esquinas,1)); max-width: 180px; box-shadow: 0 6px 0 rgba(0,0,0,.35); }
+.ia-bubble { position: absolute; top: 2%; right: -4%; z-index: 2; background: var(--paper); color: var(--ink); font-family: var(--display); font-weight: 700; font-size: calc(16px*var(--tema-texto,1)); line-height: 1.25; padding: calc(10px*var(--tema-espacio,1)) calc(16px*var(--tema-espacio,1)); border-radius: calc(16px*var(--tema-esquinas,1)) calc(16px*var(--tema-esquinas,1)) calc(4px*var(--tema-esquinas,1)) calc(16px*var(--tema-esquinas,1)); max-width: 180px; box-shadow: 0 calc(6px*var(--tema-sombra,1)) 0 rgba(0,0,0,.35); }
 @media (max-width: 760px) {
   .ia-hero { grid-template-columns: 1fr; gap: calc(var(--sp-4)*var(--tema-espacio,1)); padding-top: calc(var(--sp-6)*var(--tema-espacio,1)); padding-bottom: calc(var(--sp-6)*var(--tema-espacio,1)); }
   .ia-hero__moki { order: -1; width: 120px; max-width: 120px; justify-self: start; margin-left: calc(4px*var(--tema-espacio,1)); }
@@ -392,7 +392,7 @@ footer.foot { margin-top: calc(var(--sp-7)*var(--tema-espacio,1)); padding-top: 
 @media (max-width: 640px) { .ia-pay .btn { width: 100%; } }
 
 /* Thank-you banner (?gracias=1) */
-.ia-thanks { grid-column: 1 / -1; display: flex; align-items: center; gap: calc(var(--sp-4)*var(--tema-espacio,1)); padding: calc(var(--sp-5)*var(--tema-espacio,1)); background: #161616; border: 2px solid #FF6B35; border-radius: calc(var(--r-panel)*var(--tema-esquinas,1)); overflow: hidden; }
+.ia-thanks { grid-column: 1 / -1; display: flex; align-items: center; gap: calc(var(--sp-4)*var(--tema-espacio,1)); padding: calc(var(--sp-5)*var(--tema-espacio,1)); background: var(--brand-surface,#161616); border: 2px solid #FF6B35; border-radius: calc(var(--r-panel)*var(--tema-esquinas,1)); overflow: hidden; }
 .ia-thanks[hidden] { display: none; }
 .ia-thanks > * { position: relative; z-index: 1; }
 .ia-thanks__moki { width: 64px; height: auto; flex: none; }
