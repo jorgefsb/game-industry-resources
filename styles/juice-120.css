@@ -3,20 +3,20 @@
 
 /* Registro del build en el footer: secundario sobre oscuro (#B7B3AD, 8.6:1 sobre #0A0A0A). */
 .papacito-footer__log {
-  margin: 8px 0 0;
-  font: 400 12px/1.5 var(--brand-font-body, Inter, sans-serif);
+  margin: calc(8px*var(--tema-espacio,1)) 0 0;
+  font: 400 calc(12px*var(--tema-texto,1))/1.5 var(--brand-font-body, Inter, sans-serif);
   color: var(--brand-text-muted, #B7B3AD);
   overflow-wrap: anywhere;
 }
 
 /* Panel de Juega: el papel nunca es texto. */
-.jz-dock .jz-panel { color: var(--brand-text-on-dark, #FFFFFF); }
+.jz-dock .jz-panel { background: var(--brand-surface, #161616); color: var(--brand-text-on-dark, #FFFFFF); }
 
 /* Espacio para los escondites de Moki: arriba mide ~48 px (36 en celular) y saluda ~96 px (72).
    Así se asoma en hueco, nunca encima de un texto o botón. */
-.inner-page .inner-section .section__header { margin-bottom: var(--sp-8); }
-.inner-page #studios { padding-top: var(--sp-5); }
-.inner-page #studios .inner-search { margin-bottom: var(--sp-8); }
+.inner-page .inner-section .section__header { margin-bottom: calc(var(--sp-8)*var(--tema-espacio,1)); }
+.inner-page #studios { padding-top: calc(var(--sp-5)*var(--tema-espacio,1)); }
+.inner-page #studios .inner-search { margin-bottom: calc(var(--sp-8)*var(--tema-espacio,1)); }
 .home-page .home-hero,
 .home-page .hero__content,
 .home-page .ia-featured__card,
@@ -45,7 +45,7 @@
 @media (max-width: 768px) {
   .inner-hero { padding-top: calc(var(--sp-6) + 12px); }
   .home-page .home-hero { padding-top: calc(var(--sp-6) + 12px); }
-  .inner-page #studios .inner-search { margin-bottom: var(--sp-7); }
+  .inner-page #studios .inner-search { margin-bottom: calc(var(--sp-7)*var(--tema-espacio,1)); }
 }
 
 /* Taps de 44 px en el selector ES/EN (antes 36 px de ancho en celular). */
@@ -66,13 +66,13 @@
   .hud .jz-dock > .jz-lvl .jz-lvl__label { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 }
 @media (min-width: 981px) and (max-width: 1099px) {
-  .hud { gap: 10px; }
-  .hud__nav { gap: 10px; }
-  .hud__right { gap: 8px; }
-  .hud__cta { padding-inline: 14px; }
+  .hud { gap: calc(10px*var(--tema-espacio,1)); }
+  .hud__nav { gap: calc(10px*var(--tema-espacio,1)); }
+  .hud__right { gap: calc(8px*var(--tema-espacio,1)); }
+  .hud__cta { padding-inline: calc(14px*var(--tema-espacio,1)); }
 }
 @media (min-width: 981px) and (max-width: 1023px) {
-  .hud { padding-inline: 16px; gap: 6px; }
-  .hud__nav { gap: 6px; }
-  .hud__nav .nav__link { font-size: 15px; }
+  .hud { padding-inline: calc(16px*var(--tema-espacio,1)); gap: calc(6px*var(--tema-espacio,1)); }
+  .hud__nav { gap: calc(6px*var(--tema-espacio,1)); }
+  .hud__nav .nav__link { font-size: calc(15px*var(--tema-texto,1)); }
 }

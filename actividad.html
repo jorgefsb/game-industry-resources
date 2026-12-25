@@ -17,23 +17,23 @@
   h1 { font-family: Outfit, system-ui, sans-serif; font-size: clamp(40px, 6vw, 68px); line-height: .92; letter-spacing: -.04em; margin: 8px 0 12px; }
   .lede { max-width: 38rem; color: var(--mut, #B7B3AD); font-size: 18px; }
   .nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 28px 0; }
-  .num { background: #161616; border: 1px solid #22211F; border-radius: 16px; padding: 16px; }
+  .num { background: var(--brand-surface,#161616); border: 1px solid var(--brand-ink,#22211F); border-radius: 16px; padding: 16px; }
   .num b { display: block; font-family: Outfit, system-ui, sans-serif; font-size: 40px; letter-spacing: -.04em; }
-  .num span { color: #B7B3AD; font-size: 14px; }
+  .num span { color: var(--brand-text-muted,#B7B3AD); font-size: 14px; }
   .rail { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
   .shot { display: block; text-decoration: none; color: inherit; }
   .shot img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 14px; background: #111; }
   .shot span { display: block; margin-top: 6px; font-size: 14px; }
   .split { display: grid; grid-template-columns: 1.1fr .9fr; gap: 22px; margin-top: 32px; }
   .feed { list-style: none; margin: 0; padding: 0; }
-  .feed__item { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid #22211F; }
+  .feed__item { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--brand-ink,#22211F); }
   .feed__item img { width: 92px; height: 58px; object-fit: cover; border-radius: 8px; }
-  .feed__kicker, .feed__meta { margin: 0; color: #B7B3AD; font-size: 12px; }
+  .feed__kicker, .feed__meta { margin: 0; color: var(--brand-text-muted,#B7B3AD); font-size: 12px; }
   .feed a { color: #F4E8D5; font-family: Outfit, system-ui, sans-serif; font-size: 18px; text-decoration: none; }
   .bar { display: grid; grid-template-columns: 92px 1fr 36px; gap: 8px; align-items: center; margin: 8px 0; font-size: 14px; }
   .bar i { display: block; height: 8px; background: #FF6B35; border-radius: 99px; }
-  .note { margin-top: 28px; color: #B7B3AD; font-size: 14px; }
-  .note a { color: #F5B51D; }
+  .note { margin-top: 28px; color: var(--brand-text-muted,#B7B3AD); font-size: 14px; }
+  .note a { color: var(--tema-enlace,#F5B51D); }
   @media (max-width: 800px) {
     .nums, .rail, .split { grid-template-columns: 1fr 1fr; }
     .split { grid-template-columns: 1fr; }
