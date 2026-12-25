@@ -170,7 +170,7 @@ a.inner-card,
 }
 
 .inner-chips {
-  justify-content: center;
+  justify-content: safe center; /* sin «safe», en celular los primeros filtros quedaban fuera y no se alcanzaban */
   margin-bottom: var(--sp-6);
 }
 
