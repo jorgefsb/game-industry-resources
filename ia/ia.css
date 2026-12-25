@@ -246,11 +246,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .ia-news__moki { width: 200px; }
 .ia-form--inline { display: flex; flex-wrap: wrap; gap: calc(var(--sp-3)*var(--tema-espacio,1)); margin-top: calc(var(--sp-5)*var(--tema-espacio,1)); max-width: 560px; }
 .ia-form--inline input[type="email"] { flex: 1 1 240px; }
-.ia-news .ia-form input[type="email"] { background: #fff; color: var(--ink); border: 1px solid rgba(34,33,31,.24); }
+.ia-news .ia-form input[type="email"] { background: #fff; color: #22211F; border: 1px solid color-mix(in srgb,var(--brand-ink,#22211F) 24%,transparent); }
 .ia-news input::placeholder { color: #625c53; }
 .ia-news .ia-form__status { flex-basis: 100%; }
 .ia-news .ia-form__status.is-ok { color: var(--ink); }
-.ia-news .ia-form__status.is-error { color: #8c3515; }
+.ia-news .ia-form__status.is-error { color: var(--tema-otro-mal, #8c3515); }
 .ia-news :focus-visible { outline-color: var(--ink); }
 @media (max-width: 760px) {
   .ia-news { grid-template-columns: 1fr; padding: calc(var(--sp-5)*var(--tema-espacio,1)); margin-inline: var(--gutter); width: auto; gap: calc(var(--sp-3)*var(--tema-espacio,1)); }
@@ -378,7 +378,7 @@ footer.foot { margin-top: calc(var(--sp-7)*var(--tema-espacio,1)); padding-top: 
 }
 
 /* juice/1.0.1/juice-menu.css:1 .jz-panel{color:#F4E8D5} (paper as text). Override: cream is background only. #FFFFFF on #161616 is 16.6:1 AA. */
-.jz-dock .jz-panel { color: var(--brand-text-on-dark, #FFFFFF); }
+.jz-dock .jz-panel { background: var(--brand-surface, #161616); color: var(--brand-text-on-dark, #FFFFFF); }
 
 /* Legacy arcade HUD must never cover CTAs if a page still injects it. */
 .xp-container,
