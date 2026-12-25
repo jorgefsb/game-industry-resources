@@ -73,7 +73,9 @@ const studios = [
         description: "Creadores de 'Cris Tales'. Famosos por su arte 2D espectacular.",
         tags: ["Indie", "RPG", "Unity"],
         hiring: false,
-        url: "https://www.dreamsuncorporated.com/"
+        // Sin liga: https://www.dreamsuncorporated.com/ no respondió el 25-dic-2026
+        url: null,
+        urlNote: { es: "Su sitio no respondió el 25 dic 2026.", en: "Their site did not respond on Dec 25, 2026." }
     },
     {
         name: "Cocodrilo Dog",
@@ -113,7 +115,9 @@ const studios = [
         description: "Gigante tecnológico con división de gaming fuerte. Trabajan con EA, Ubisoft.",
         tags: ["Tech", "AAA", "Engineering"],
         hiring: true,
-        url: "https://www.globant.com/studio/gaming-esports",
+        // Sin liga: https://www.globant.com/studio/gaming-esports dio 404 el 25-dic-2026
+        url: null,
+        urlNote: { es: "Su página de videojuegos no abrió el 25 dic 2026.", en: "Their gaming page did not open on Dec 25, 2026." },
         revenue: {
           kind: "filing",
           es: "Globant S.A. (NYSE: GLOB), reporte anual 2025: 2.454,9 millones USD de toda la empresa. No es la facturación del estudio de juegos.",
@@ -175,7 +179,7 @@ function renderStudios(filter = "TODO", searchQuery = "") {
 
     filtered.forEach((studio, index) => {
         const card = document.createElement("a");
-        card.href = studio.url;
+        if (studio.url) card.href = studio.url;
         card.target = "_blank";
         card.className = `card studio-card ${studio.hiring ? 'hiring' : ''}`;
         card.style.animationDelay = `${index * 100}ms`; // Staggered animation

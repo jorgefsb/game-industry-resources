@@ -285,10 +285,6 @@ a.home-card {
 }
 
 @media (max-width: 480px) {
-  .home-page .hud {
-    gap: var(--sp-2);
-  }
-
   .home-page .hud__right {
     gap: 0;
   }
@@ -301,10 +297,6 @@ a.home-card {
   .home-grid,
   .home-card {
     max-width: 100%;
-  }
-
-  .home-page .hud .js-wordmark {
-    font-size: 13px;
   }
 
   .home-page .hud__right {

@@ -25,10 +25,13 @@
     });
     grid.innerHTML = '';
     filtered.forEach(function (s) {
-      var card = document.createElement('a');
-      card.href = s.url;
-      card.target = '_blank';
-      card.rel = 'noopener';
+      /* Sin url la ficha se queda, pero como texto: no manda a una liga rota. */
+      var card = document.createElement(s.url ? 'a' : 'article');
+      if (s.url) {
+        card.href = s.url;
+        card.target = '_blank';
+        card.rel = 'noopener';
+      }
       card.className = 'ia-card inner-card';
       var lang = document.documentElement.lang === 'en' ? 'en' : 'es';
       var pulse = lang === 'en'
@@ -44,6 +47,7 @@
         '<p class="card__description">' + s.description + '</p>' +
         '<p class="card__description">' + pulse + '</p>' +
         money +
+        (s.urlNote ? '<p class="card__description">' + s.urlNote[lang] + '</p>' : '') +
         '<div class="studio-tags">' + s.tags.map(function (t) {
           return '<span>' + t + '</span>';
         }).join('') + '</div>';

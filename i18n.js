@@ -85,22 +85,22 @@ const translations = {
         'hero.title.cycle': 'Dónde te metes',
         'hero.subtitle.cycle': 'Elige una etapa del ciclo. Te digo qué se hace, qué se contrata y qué pedirle a un estudio de esta región.',
 
-        'hero.title.jobs': 'LEVEL UP YOUR CAREER',
+        'hero.title.jobs': 'Encuentra chamba en videojuegos',
         'hero.subtitle.jobs': 'Cómo entrar a un estudio de esta región: CV, dónde postular y en qué se concentra la chamba.',
 
-        'hero.title.tools': 'PRODUCTION TOOLS',
+        'hero.title.tools': 'Herramientas para producir tu juego',
         'hero.subtitle.tools': 'Templates probados en estudios AA/AAA. No reinventes la rueda, usa lo que ya funciona profesionalmente.',
 
-        'hero.title.database': 'LATAM STUDIOS DB',
+        'hero.title.database': 'Estudios de videojuegos en Latinoamérica',
         'hero.subtitle.database': 'Busca estudio por país, tech o si están contratando. El mapa de comunidades y eventos está en Ecosistema.',
 
-        'hero.title.marketing': 'MARKETING PLAYBOOK',
+        'hero.title.marketing': 'Cómo dar a conocer tu juego',
         'hero.subtitle.marketing': 'Tu juego no se vende solo. Aprende a crear comunidades, llamar la atención de publishers y dominar Steam.',
 
         // Sections
         'section.guides.title': 'Guías de Carrera',
         'section.guides.desc': 'Inspirado en los recursos de Amir Satvat, adaptados a nuestra realidad en LATAM.',
-        'section.jobs_where.title': 'DÓNDE BUSCAR CHAMBA',
+        'section.jobs_where.title': 'Dónde buscar chamba',
         'section.jobs_where.desc': 'Los mejores lugares para encontrar vacantes reales y filtradas.',
         'jobs.amber_talent': 'Talento LatAm',
         'jobs.amber_talent.d': 'Amber en Game Developer: cómo retener gente en estudios de la región.',
@@ -422,22 +422,22 @@ const translations = {
         'hero.title.cycle': 'Where you fit',
         'hero.subtitle.cycle': 'Pick a stage of the cycle. I will tell you what gets done, who gets hired, and what to ask a studio here.',
 
-        'hero.title.jobs': 'LEVEL UP YOUR CAREER',
+        'hero.title.jobs': 'Level up your career',
         'hero.subtitle.jobs': 'How to get into a studio in this region: CV, where to apply, and where the jobs actually sit.',
 
-        'hero.title.tools': 'PRODUCTION TOOLS',
+        'hero.title.tools': 'Production tools',
         'hero.subtitle.tools': 'Tested templates from AA/AAA studios. Don\'t reinvent the wheel, use what works professionally.',
 
-        'hero.title.database': 'LATAM STUDIOS DB',
+        'hero.title.database': 'LATAM studios database',
         'hero.subtitle.database': 'Find a studio by country, tech, or hiring status. Communities and events live on Ecosystem.',
 
-        'hero.title.marketing': 'MARKETING PLAYBOOK',
+        'hero.title.marketing': 'Marketing playbook',
         'hero.subtitle.marketing': 'Your game won\'t sell itself. Learn to build communities, get publishers\' attention, and master Steam.',
 
         // Sections
         'section.guides.title': 'Career Guides',
         'section.guides.desc': 'Inspired by Amir Satvat\'s world-class resources, adapted to our LATAM reality.',
-        'section.jobs_where.title': 'WHERE TO FIND JOBS',
+        'section.jobs_where.title': 'Where to find jobs',
         'section.jobs_where.desc': 'The best places to find real, filtered job openings.',
         'jobs.amber_talent': 'LatAm talent',
         'jobs.amber_talent.d': 'Amber in Game Developer: how LatAm studios keep their people.',
@@ -731,6 +731,11 @@ function switchLanguage(lang) {
     }
 
     document.dispatchEvent(new CustomEvent('gamedev:lang', { detail: lang }));
+}
+
+// Escondites de Moki sólo para pantallas anchas: se quitan aquí, antes de moki.js, para que el conteo del día cuadre
+if (window.matchMedia && window.matchMedia('(max-width: 980px)').matches) {
+    document.querySelectorAll('.moki-ancho[data-moki]').forEach(el => el.remove());
 }
 
 // Initialize on page load

@@ -119,12 +119,16 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .lang-switcher > span[aria-hidden="true"] { display: none; }
   .lang-switcher a, .hud__burger { width: 44px; min-width: 44px; height: 44px; flex: none; }
 }
-@media (max-width: 360px) {
-  .hud { gap: 4px; padding-inline: 10px; }
-  .hud__brand { min-width: 0; max-width: 34vw; }
-  .js-wordmark { font-size: 12px; max-width: 100%; overflow: hidden; }
-  .hud__right { gap: 4px; }
-  .lang-switcher a { width: 36px; min-width: 36px; height: 44px; }
+/* La marca nunca se recorta. A la derecha van ES, EN, Juega y menú: 4 × 44 = 176 px sin separación.
+   «JorgeSuarez.com.mx» en Outfit 700 mide 125 px a 13 px y 116 px a 12 px, así que cabe hasta 320. */
+@media (max-width: 375px) {
+  .hud { padding-inline: 12px; }
+  .js-wordmark { font-size: 13px; }
+  .hud__right, .lang-switcher { gap: 0; }
+}
+@media (max-width: 340px) {
+  .hud { gap: 4px; padding-inline: 8px; }
+  .js-wordmark { font-size: 12px; }
 }
 
 /* Hero */

@@ -97,7 +97,7 @@
     <header class="wrap inner-hero">
       <div class="hero__content"><span data-moki="arriba" data-moki-id="gamedev-db-hero" style="--moki-r:12%"></span>
         <span class="hero__badge" data-i18n="hero.badge.studios">🌎 LATAM Power</span>
-        <h1 class="hero__title" data-i18n="hero.title.database">LATAM STUDIOS DB</h1>
+        <h1 class="hero__title" data-i18n="hero.title.database">Estudios de videojuegos en Latinoamérica</h1>
         <p class="hero__subtitle lead" data-i18n="hero.subtitle.database">Busca estudio por país, tech o si están contratando.</p>
         <div class="hero__actions inner-actions">
           <a href="ecosistema.html" class="btn btn--ghost" data-i18n="database.cta.eco">Ver el ecosistema</a>
@@ -128,13 +128,15 @@
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
         <input id="studioSearch" type="search" placeholder="Search by name, tech or country..." autocomplete="off">
       </form>
-      <div class="ia-chips inner-chips" role="group" aria-label="Filters"><span data-moki="arriba" data-moki-id="gamedev-db-filtros" style="right:auto;left:10%"></span>
+      <div class="inner-chips-lugar"><span data-moki="arriba" data-moki-id="gamedev-db-filtros" style="right:auto;left:10%"></span>
+      <div class="ia-chips inner-chips" role="group" aria-label="Filters">
         <button type="button" class="ia-chip" data-filter="TODO" aria-pressed="true"><span data-es="Todas" data-en="All">Todas</span></button>
         <button type="button" class="ia-chip" data-filter="HIRING" aria-pressed="false">Hiring</button>
         <button type="button" class="ia-chip" data-filter="MX" aria-pressed="false">México</button>
         <button type="button" class="ia-chip" data-filter="CO" aria-pressed="false">Colombia</button>
         <button type="button" class="ia-chip" data-filter="AR" aria-pressed="false">Argentina</button>
         <button type="button" class="ia-chip" data-filter="BR" aria-pressed="false">Brasil</button>
+      </div>
       </div>
       <div class="ia-grid" id="studiosGrid">
         <p class="section__description" data-i18n="ui.loading">Cargando...</p>

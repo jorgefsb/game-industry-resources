@@ -54,6 +54,31 @@
 /* El escondite vacío no ocupa lugar antes de que moki.js lo convierta en botón (CLS 0). */
 [data-moki]:not(.moki) { position: absolute; width: 0; height: 0; overflow: hidden; }
 
+/* Escondites sólo para pantallas anchas: en celular y tableta no hay hueco libre y taparían un texto
+   o un botón. i18n.js los quita antes de que moki.js cuente los Mokis del día; esto cubre el giro de pantalla. */
+@media (max-width: 980px) {
+  .moki.moki-ancho { display: none; }
+}
+
+/* «asoma» se escondía corriéndose 102 % a la derecha y su imagen quedaba fuera del ancho de la página.
+   Ahora se queda en su lugar y se descubre desde la orilla. */
+.moki.moki--asoma .moki__img { transform: translate(1%); clip-path: inset(0 0 0 100%); transition: clip-path .42s cubic-bezier(.2, .9, .25, 1); }
+.moki.moki--asoma.is-out .moki__img { transform: translate(1%); clip-path: inset(0); }
+
+/* Aire extra para que Moki no pise el renglón de arriba. */
+.ia-sponsor__copy > .ia-pay { margin-top: var(--sp-7); }
+@media (min-width: 981px) {
+  .guide-article > section:first-of-type { margin-top: var(--sp-5); }
+  .calc { margin-top: var(--sp-4); }
+}
+
+/* Escondites pegados a la izquierda: el globo abre hacia la derecha para no salirse de la pantalla. */
+.papacito-footer__identity > .moki .moki__bubble,
+.inner-chips-lugar > .moki .moki__bubble { right: auto; left: 0; transform-origin: 20% 100%; }
+.papacito-footer__identity > .moki .moki__bubble::after,
+.inner-chips-lugar > .moki .moki__bubble::after { right: auto; left: 22px; }
+.inner-chips-lugar { position: relative; }
+
 /* Studios DB: mientras dice «Cargando...», la rejilla aparta su lugar para que el footer no brinque. */
 .inner-page #studiosGrid:has(> [data-i18n="ui.loading"]) { min-height: 100vh; }
 
