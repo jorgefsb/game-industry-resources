@@ -119,12 +119,16 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .lang-switcher > span[aria-hidden="true"] { display: none; }
   .lang-switcher a, .hud__burger { width: 44px; min-width: 44px; height: 44px; flex: none; }
 }
-@media (max-width: 360px) {
-  .hud { gap: 4px; padding-inline: 10px; }
-  .hud__brand { min-width: 0; max-width: 34vw; }
-  .js-wordmark { font-size: 12px; max-width: 100%; overflow: hidden; }
-  .hud__right { gap: 4px; }
-  .lang-switcher a { width: 36px; min-width: 36px; height: 44px; }
+/* La marca nunca se recorta. A la derecha van ES, EN, Juega y menú: 4 × 44 = 176 px sin separación.
+   «JorgeSuarez.com.mx» en Outfit 700 mide 125 px a 13 px y 116 px a 12 px, así que cabe hasta 320. */
+@media (max-width: 375px) {
+  .hud { padding-inline: 12px; }
+  .js-wordmark { font-size: 13px; }
+  .hud__right, .lang-switcher { gap: 0; }
+}
+@media (max-width: 340px) {
+  .hud { gap: 4px; padding-inline: 8px; }
+  .js-wordmark { font-size: 12px; }
 }
 
 /* Hero */
@@ -398,3 +402,12 @@ footer.foot { margin-top: var(--sp-7); padding-top: var(--sp-7); padding-bottom:
 .ia-thanks__title { margin: 0; font-family: Outfit, var(--display); font-weight: 700; font-size: 24px; line-height: 1.2; color: var(--text-strong); }
 .ia-thanks__body { margin: 4px 0 0; font-family: Inter, var(--body); font-weight: 400; font-size: 16px; line-height: 1.5; color: var(--text); }
 @media (max-width: 640px) { .ia-thanks { padding: var(--sp-4); gap: var(--sp-3); } .ia-thanks__moki { width: 52px; } .ia-thanks__title { font-size: 20px; } }
+
+/* Botón «Laboratorio» de la barra común (#js-eco): fijo abajo a la izquierda, mide 138 px y tapaba contenido.
+   Con menos de 1540 px de ancho no cabe en el margen, así que sólo se ve al final de la página, donde
+   scripts/eco-lugar.js le reserva esta franja. El recorte deja que el teclado llegue al botón. */
+.eco-lugar { display: none; }
+@media (max-width: 1539px) {
+  .eco-cuida .eco-lugar { display: block; height: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  .eco-cuida:not(.eco-visible) #js-eco:not(:focus-within) { clip-path: inset(50%); }
+}

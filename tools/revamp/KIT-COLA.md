@@ -4,6 +4,9 @@ Una pieza nueva cada semana (lunes). La tarea programada «Gamedev: pieza semana
 de la lista que no esté publicada, la escribe en `tools/revamp/kit_body.html`, corre `python3 tools/revamp/build.py`,
 agrega la línea a «Lo nuevo» en `tools/revamp/home_body.html` y publica.
 
+La portada de `/kit` cuenta las piezas y pone la fecha de la última desde la lista «Publicadas» de abajo. Agrega ahí cada pieza nueva
+y su renglón en el índice de `kit_body.html`. No escribas una frecuencia en la página: sólo la fecha real de la última.
+
 Reglas de cada pieza:
 1. Sirve hoy, sin leer nada más. Plantilla, checklist o guion que se copia y se llena.
 2. Español mexicano directo (skill escritura-humana). Sin cifras de mercado inventadas. Dato de terceros solo con liga a la fuente oficial.

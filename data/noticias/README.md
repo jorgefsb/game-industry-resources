@@ -30,10 +30,18 @@ Un archivo JSON por semana: `YYYY-Www.json` (ejemplo `2026-W52.json`).
 }
 ```
 
+## Cómo llega a la página (25-dic-2026)
+
+`python3 tools/revamp/build.py` arma el bloque «Semana N» de `noticias/index.html` con el JSON más reciente. Ya no se escriben las notas a mano en `noticias/index.html` ni en `i18n.js`.
+
+- El primer item es la nota de portada: pon ahí la más importante de la semana.
+- Las dos primeras frases quedan a la vista en la portada y una en las demás; el resto se abre con «Leer más».
+- La bitácora de la edición (ventana, descartados, huecos) se queda en este README, no en la página.
+
 ## Reglas
 
 - Cada item necesita `url` y `source` verificables. Sin fuente no se publica.
-- Si falta un dato, se marca `[SIN DATO]`. No se inventa.
+- Si falta un dato, se marca `[SIN DATO]` al final del `summary`, en su propia frase («Plataformas del juego: [SIN DATO].»). No se inventa. En la página sale como «Falta confirmar: plataformas del juego.»; la marca nunca se publica.
 - Copy bilingüe ES + EN siempre, igual que el resto del sitio.
 - Sin em dash en el copy de UI. Guion normal o punto.
 
