@@ -1,14 +1,6 @@
 /* gamedev · juice 1.2.0 en home, /ia, /tools, /jobs y /database. Solo formato: no cambia textos.
    Tokens: brand/0.3/tokens.css. Nunca editar juice/1.2.0: los ajustes del sitio viven aquí. */
 
-/* Registro del build en el footer: secundario sobre oscuro (#B7B3AD, 8.6:1 sobre #0A0A0A). */
-.papacito-footer__log {
-  margin: 8px 0 0;
-  font: 400 12px/1.5 var(--brand-font-body, Inter, sans-serif);
-  color: var(--brand-text-muted, #B7B3AD);
-  overflow-wrap: anywhere;
-}
-
 /* Panel de Juega: el papel nunca es texto. */
 .jz-dock .jz-panel { color: var(--brand-text-on-dark, #FFFFFF); }
 
@@ -54,6 +46,31 @@
 /* El escondite vacío no ocupa lugar antes de que moki.js lo convierta en botón (CLS 0). */
 [data-moki]:not(.moki) { position: absolute; width: 0; height: 0; overflow: hidden; }
 
+/* Escondites sólo para pantallas anchas: en celular y tableta no hay hueco libre y taparían un texto
+   o un botón. i18n.js los quita antes de que moki.js cuente los Mokis del día; esto cubre el giro de pantalla. */
+@media (max-width: 980px) {
+  .moki.moki-ancho { display: none; }
+}
+
+/* «asoma» se escondía corriéndose 102 % a la derecha y su imagen quedaba fuera del ancho de la página.
+   Ahora se queda en su lugar y se descubre desde la orilla. */
+.moki.moki--asoma .moki__img { transform: translate(1%); clip-path: inset(0 0 0 100%); transition: clip-path .42s cubic-bezier(.2, .9, .25, 1); }
+.moki.moki--asoma.is-out .moki__img { transform: translate(1%); clip-path: inset(0); }
+
+/* Aire extra para que Moki no pise el renglón de arriba. */
+.ia-sponsor__copy > .ia-pay { margin-top: var(--sp-7); }
+@media (min-width: 981px) {
+  .guide-article > section:first-of-type { margin-top: var(--sp-5); }
+  .calc { margin-top: var(--sp-4); }
+}
+
+/* Escondites pegados a la izquierda: el globo abre hacia la derecha para no salirse de la pantalla. */
+.papacito-footer__identity > .moki .moki__bubble,
+.inner-chips-lugar > .moki .moki__bubble { right: auto; left: 0; transform-origin: 20% 100%; }
+.papacito-footer__identity > .moki .moki__bubble::after,
+.inner-chips-lugar > .moki .moki__bubble::after { right: auto; left: 22px; }
+.inner-chips-lugar { position: relative; }
+
 /* Studios DB: mientras dice «Cargando...», la rejilla aparta su lugar para que el footer no brinque. */
 .inner-page #studiosGrid:has(> [data-i18n="ui.loading"]) { min-height: 100vh; }
 
@@ -76,3 +93,15 @@
   .hud__nav { gap: 6px; }
   .hud__nav .nav__link { font-size: 15px; }
 }
+
+/* Celular: 6 px entre Juega y el menú. Salen del aire que ya había junto a ES | EN, así la marca cabe hasta 320 px:
+   116 (marca a 12 px) + 4 + 88 (ES y EN) + 44 + 6 + 44 = 302 de 304 px. */
+@media (max-width: 480px) {
+  .hud .hud__right { gap: 0; }
+  .hud .hud__burger { margin-left: 6px; }
+}
+
+/* La invitación de Juega se queda, en kraft: el naranja es para la acción de la página. */
+.hud .jz-invite { --jz-c1: #8A7E70; --jz-c2: #B99168; --jz-c3: #F4E8D5; border-color: var(--border); }
+.hud .jz-invite::before, .hud .jz-invite::after { animation-iteration-count: 2; }
+.hud .juice-sfx, .hud .jz-lvl:not([aria-expanded="true"]), .hud .jz-feel:not([aria-expanded="true"]) { border-color: var(--border); }

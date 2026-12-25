@@ -373,7 +373,7 @@ def cuerpo():
           '      </div>\n      <div class="inner-actions">']
     for i, (u, le, ln) in enumerate(SIGUIENTE[1]):
         o.append(f'        <a href="{u}" class="btn btn--{"primary" if i == 0 else "ghost"}" data-es="{attr(le)}" data-en="{attr(ln)}">{html.escape(le)}</a>')
-    o += ['      </div>\n    </section>\n', BOLETIN.replace("Una guía como esta cada semana, en tu correo", "Lo nuevo del gamedev de Latinoamérica, cada semana en tu correo").replace("A guide like this every week, in your inbox", "What is new in Latin American gamedev, every week in your inbox"), '  </main>\n']
+    o += ['      </div>\n    </section>\n', BOLETIN.replace("La próxima guía, en tu correo", "Lo nuevo del gamedev de Latinoamérica, en tu correo").replace("The next guide, in your inbox", "What is new in Latin American gamedev, in your inbox"), '  </main>\n']
     return "\n".join(o)
 
 def ld():

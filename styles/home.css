@@ -26,20 +26,6 @@
   gap: 4px 16px;
 }
 
-.foot-back {
-  color: var(--text-secondary);
-  white-space: nowrap;
-}
-
-.foot-back span {
-  color: var(--accent);
-}
-
-.foot-back:hover,
-.foot-back:focus-visible {
-  color: var(--accent);
-}
-
 .home-hero {
   padding-top: var(--sp-8);
   padding-bottom: var(--sp-7);
@@ -285,10 +271,6 @@ a.home-card {
 }
 
 @media (max-width: 480px) {
-  .home-page .hud {
-    gap: var(--sp-2);
-  }
-
   .home-page .hud__right {
     gap: 0;
   }
@@ -301,10 +283,6 @@ a.home-card {
   .home-grid,
   .home-card {
     max-width: 100%;
-  }
-
-  .home-page .hud .js-wordmark {
-    font-size: 13px;
   }
 
   .home-page .hud__right {

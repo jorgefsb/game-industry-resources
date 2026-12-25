@@ -8,14 +8,14 @@
         body: 'Aquí se decide si el juego existe. Pitch, GDD, alcance, presupuesto y un vertical slice que se pueda jugar. Poca gente. Cada sí o no cuesta meses después.',
         roles: 'Game designer, productor, art director, tech lead, un QA temprano.',
         latam: 'LATAM entra bien en concept, prototipo y documentos. Un estudio chico puede vender el slice. Un estudio de servicios puede armar el pitch pack para alguien más.',
-        next: 'Si esto es lo tuyo, arma un GDD corto y un build de 5 minutos. Luego ve Production Tools.'
+        next: 'Si esto es lo tuyo, arma un GDD corto y un build de 5 minutos. Luego abre las plantillas.'
       },
       prod: {
         title: 'Producción',
         body: 'Aquí se come el headcount. Arte, código, diseño, audio y QA en volumen, semana a semana. Es la etapa que explica por qué el sector de servicios mueve la mayor parte de la chamba.',
         roles: 'Programación, arte 2D/3D, animación, diseño de niveles, audio, QA, producción de línea.',
         latam: 'Esta es la puerta ancha: co-dev, arte, engineering y QA para AAA, AA y Triple-I. También es donde un indie se ahoga si no corta alcance.',
-        next: 'Si buscas chamba, ve Jobs. Si buscas a quién mandar el brief, ve Studios DB.'
+        next: 'Si buscas chamba, ve a Empleo y carrera. Si buscas a quién mandar el brief, ve a Estudios.'
       },
       post: {
         title: 'Postproducción',
@@ -31,14 +31,14 @@
         body: 'This is where you decide if the game exists. Pitch, GDD, scope, budget, and a playable vertical slice. Small team. Every yes or no costs months later.',
         roles: 'Game designer, producer, art director, tech lead, early QA.',
         latam: 'LATAM is a good fit for concept, prototype, and docs. A small studio can sell the slice. A services studio can build the pitch pack for someone else.',
-        next: 'If this is you, write a short GDD and a 5-minute build. Then open Production Tools.'
+        next: 'If this is you, write a short GDD and a 5-minute build. Then open the templates.'
       },
       prod: {
         title: 'Production',
         body: 'This is where headcount goes. Art, code, design, audio, and QA at volume, week after week. It is why services work moves most of the jobs.',
         roles: 'Engineering, 2D/3D art, animation, level design, audio, QA, line production.',
         latam: 'This is the wide door: co-dev, art, engineering, and QA for AAA, AA, and Triple-I. It is also where an indie drowns if they do not cut scope.',
-        next: 'Looking for work? Open Jobs. Looking for a studio to brief? Open Studios DB.'
+        next: 'Looking for work? Open Jobs and career. Looking for a studio to brief? Open Studios.'
       },
       post: {
         title: 'Post-production',

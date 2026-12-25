@@ -17,3 +17,7 @@ Estas páginas no se han mejorado desde antes del 10-nov: tools, marketing, jobs
 ## Medición
 
 Usa Pulso en lugar de los contadores de KV: `curl -s -H "x-pulso-clave: $(cat ~/services/pulso/.clave)" "https://pulso.jorgesuarez.com.mx/api/resumen?dias=7"`. El campo `robots` va aparte, nunca sumado a las visitas.
+
+## Nota del 25-dic-2026
+
+Las notas se arman solas desde el JSON (ver `data/noticias/README.md`). En «Lo nuevo» de la portada, la fecha de un resumen de noticias es su `published_at`, la misma que sale en `/noticias/`.
