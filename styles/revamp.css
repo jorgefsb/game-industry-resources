@@ -230,7 +230,7 @@
   .share-row .btn, .kit-actions .btn { flex: 1 1 100%; white-space: normal; }
 }
 @media print {
-  .hud, .papacito-footer, .kit-lock, .kit-actions, .rv-ticket, .jz-dock, [data-moki], .moki, #eco-barra, .eco-barra { display: none !important; }
+  .hud, .papacito-footer, .kit-lock, .kit-actions, .rv-ticket, .jz-dock, [data-moki], .moki, #eco-barra, .eco-barra, #js-eco, .eco-lugar { display: none !important; }
   body.ia-page { background: #fff; color: #000; }
   .kit-piece { border: 0; padding: 0; break-inside: avoid; }
   .kit-piece h2, .kit-piece > p { color: #000; }
