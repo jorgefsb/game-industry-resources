@@ -48,6 +48,7 @@
           <li><a href="#publisher" data-es="Correo a un publisher o fondo" data-en="Email to a publisher or fund">Correo a un publisher o fondo</a></li>
           <li><a href="#festival" data-es="Checklist de demo para festival o Next Fest" data-en="Demo checklist for a festival or Next Fest">Checklist de demo para festival o Next Fest</a></li>
           <li><a href="#postmortem" data-es="Postmortem de una página" data-en="One-page postmortem">Postmortem de una página</a></li>
+          <li><a href="#playtest" data-es="Hoja de playtest" data-en="Playtest sheet">Hoja de playtest</a></li>
         </ul>
         <p data-es="{{KIT_N}} plantillas. La más nueva es del {{KIT_FECHA_ES}}." data-en="{{KIT_N}} templates. The newest is from {{KIT_FECHA_EN}}.">{{KIT_N}} plantillas. La más nueva es del {{KIT_FECHA_ES}}.</p>
       </nav>
@@ -545,6 +546,73 @@
             </div>
             <div class="kit-actions">
               <button type="button" class="btn btn--primary" data-copy="postmortem" data-es="Copiar la hoja" data-en="Copy the sheet">Copiar la hoja</button>
+              <button type="button" class="btn btn--ghost" data-print data-es="Imprimir" data-en="Print">Imprimir</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="kit-piece" id="playtest">
+          <div class="kit-piece__top">
+            <span class="ia-badge" data-lock-badge data-es="Con un post" data-en="With a post">Con un post</span>
+            <h2 data-es="Hoja de playtest" data-en="Playtest sheet">Hoja de playtest</h2>
+          </div>
+          <p data-es="Ver jugar a alguien que no conoce tu juego te enseña lo que tú ya no ves. Imprime una hoja por persona, anota lo que hace y guarda las preguntas para el final." data-en="Watching someone who doesn’t know your game play it shows you what you can’t see anymore. Print one sheet per person, write down what they do and save the questions for the end.">Ver jugar a alguien que no conoce tu juego te enseña lo que tú ya no ves. Imprime una hoja por persona, anota lo que hace y guarda las preguntas para el final.</p>
+          <div class="kit-lock">
+            <p data-es="Qué decir al empezar, siete cosas que observar, seis preguntas para el final y cómo decidir qué arreglar primero." data-en="What to say at the start, seven things to watch, six questions for the end and how to decide what to fix first.">Qué decir al empezar, siete cosas que observar, seis preguntas para el final y cómo decidir qué arreglar primero.</p>
+            <a class="btn btn--primary" href="#abrir" data-es="Abrir con un post" data-en="Unlock with a post">Abrir con un post</a>
+          </div>
+          <div class="kit-locked-body" data-locked hidden>
+            <div class="kit-sheet" data-copy-source="playtest">
+              <h3 data-es="Antes de la sesión" data-en="Before the session">Antes de la sesión</h3>
+              <ul>
+                <li><b data-es="La pregunta de hoy:" data-en="Today’s question:">La pregunta de hoy:</b> <span data-es="una sola, por ejemplo «¿se entiende cómo se salta sin que yo lo explique?». [__]" data-en="just one, for example “do people work out how to jump without me explaining?”. [__]">una sola, por ejemplo «¿se entiende cómo se salta sin que yo lo explique?». [__]</span></li>
+                <li><b data-es="Build:" data-en="Build:">Build:</b> <span data-es="[versión y fecha], en [equipo y control]. Es la misma para todas las personas de esta ronda." data-en="[version and date], on [device and controller]. Everyone in this round plays the same one.">[versión y fecha], en [equipo y control]. Es la misma para todas las personas de esta ronda.</span></li>
+                <li><b data-es="Quién juega:" data-en="Who plays:">Quién juega:</b> <span data-es="[__] personas que jueguen [género] y que no hayan visto el juego." data-en="[__] people who play [genre] and haven’t seen the game.">[__] personas que jueguen [género] y que no hayan visto el juego.</span></li>
+                <li><b data-es="Tiempo:" data-en="Time:">Tiempo:</b> <span data-es="[__] minutos de juego y [__] de preguntas." data-en="[__] minutes of play and [__] of questions.">[__] minutos de juego y [__] de preguntas.</span></li>
+                <li><b data-es="Permiso:" data-en="Permission:">Permiso:</b> <span data-es="si vas a grabar pantalla, voz o cara, pídelo antes y di para qué lo vas a usar." data-en="if you’ll record the screen, voice or face, ask first and say what you’ll use it for.">si vas a grabar pantalla, voz o cara, pídelo antes y di para qué lo vas a usar.</span></li>
+              </ul>
+              <h3 data-es="Qué decir al empezar" data-en="What to say at the start">Qué decir al empezar</h3>
+              <p data-es="«Gracias por venir. Estamos probando el juego, a ti no te estamos evaluando. Di en voz alta lo que vas pensando. Si te atoras, voy a guardar silencio un rato para ver qué pasa. Puedes parar cuando quieras»." data-en="“Thanks for coming. We’re testing the game, you’re not being graded. Say what you’re thinking out loud. If you get stuck, I’ll stay quiet for a while to see what happens. You can stop whenever you want.”">«Gracias por venir. Estamos probando el juego, a ti no te estamos evaluando. Di en voz alta lo que vas pensando. Si te atoras, voy a guardar silencio un rato para ver qué pasa. Puedes parar cuando quieras».</p>
+              <h3 data-es="Qué observar mientras juega" data-en="What to watch while they play">Qué observar mientras juega</h3>
+              <ul>
+                <li><b data-es="Primera acción:" data-en="First action:">Primera acción:</b> <span data-es="qué hizo al tomar el control y en qué minuto entendió qué tenía que hacer. [__]" data-en="what they did when they picked up the controller, and the minute they understood what to do. [__]">qué hizo al tomar el control y en qué minuto entendió qué tenía que hacer. [__]</span></li>
+                <li><b data-es="Dónde se atoró:" data-en="Where they got stuck:">Dónde se atoró:</b> <span data-es="[lugar], minuto [__], cuánto tardó y cómo salió." data-en="[place], minute [__], how long it took and how they got out.">[lugar], minuto [__], cuánto tardó y cómo salió.</span></li>
+                <li><b data-es="Qué intentó y el juego no lo dejó:" data-en="What they tried and the game didn’t allow:">Qué intentó y el juego no lo dejó:</b> <span data-es="[__]" data-en="[__]">[__]</span></li>
+                <li><b data-es="Qué no vio:" data-en="What they missed:">Qué no vio:</b> <span data-es="botones, textos o caminos que pasó de largo. [__]" data-en="buttons, text or paths they went right past. [__]">botones, textos o caminos que pasó de largo. [__]</span></li>
+                <li><b data-es="Cuándo reaccionó:" data-en="When they reacted:">Cuándo reaccionó:</b> <span data-es="risa, susto, queja o silencio, con el minuto. [__]" data-en="a laugh, a jump, a complaint or silence, with the minute. [__]">risa, susto, queja o silencio, con el minuto. [__]</span></li>
+                <li><b data-es="Cuándo tuviste que ayudar:" data-en="When you had to step in:">Cuándo tuviste que ayudar:</b> <span data-es="[minuto y qué le dijiste]. Cada ayuda es algo que el juego todavía no explica." data-en="[minute and what you said]. Each time you help is something the game doesn’t explain yet.">[minuto y qué le dijiste]. Cada ayuda es algo que el juego todavía no explica.</span></li>
+                <li><b data-es="Cómo terminó:" data-en="How it ended:">Cómo terminó:</b> <span data-es="acabó, se rindió en [__] o quiso seguir." data-en="finished, gave up at [__] or wanted to keep going.">acabó, se rindió en [__] o quiso seguir.</span></li>
+              </ul>
+              <h3 data-es="Qué preguntar al terminar" data-en="What to ask at the end">Qué preguntar al terminar</h3>
+              <ul>
+                <li><b data-es="1." data-en="1.">1.</b> <span data-es="Cuéntame de qué trata el juego, como si se lo platicaras a un amigo." data-en="Tell me what the game is about, the way you’d tell a friend.">Cuéntame de qué trata el juego, como si se lo platicaras a un amigo.</span></li>
+                <li><b data-es="2." data-en="2.">2.</b> <span data-es="¿Qué estabas tratando de hacer cuando [momento en que se atoró]?" data-en="What were you trying to do when [the moment they got stuck]?">¿Qué estabas tratando de hacer cuando [momento en que se atoró]?</span></li>
+                <li><b data-es="3." data-en="3.">3.</b> <span data-es="¿Qué parte se te hizo más larga?" data-en="Which part felt longest?">¿Qué parte se te hizo más larga?</span></li>
+                <li><b data-es="4." data-en="4.">4.</b> <span data-es="¿Qué momento le enseñarías a alguien más?" data-en="Which moment would you show someone else?">¿Qué momento le enseñarías a alguien más?</span></li>
+                <li><b data-es="5." data-en="5.">5.</b> <span data-es="¿Qué esperabas que pasara y no pasó?" data-en="What did you expect to happen that didn’t?">¿Qué esperabas que pasara y no pasó?</span></li>
+                <li><b data-es="6." data-en="6.">6.</b> <span data-es="¿A qué otro juego te recordó?" data-en="What other game did it remind you of?">¿A qué otro juego te recordó?</span></li>
+              </ul>
+              <p data-es="Deja fuera «¿te gustó?»: casi todos dicen que sí por amabilidad. Tampoco expliques ni defiendas el juego mientras contestan." data-en="Leave out “did you like it?”: most people say yes to be nice. Don’t explain or defend the game while they answer, either.">Deja fuera «¿te gustó?»: casi todos dicen que sí por amabilidad. Tampoco expliques ni defiendas el juego mientras contestan.</p>
+              <h3 data-es="Al cerrar la ronda" data-en="When the round is over">Al cerrar la ronda</h3>
+              <ul>
+                <li><b data-es="Se repitió:" data-en="It repeated:">Se repitió:</b> <span data-es="[problema], le pasó a [__] de [__] personas." data-en="[problem], it happened to [__] out of [__] people.">[problema], le pasó a [__] de [__] personas.</span></li>
+                <li><b data-es="Respuesta a la pregunta de hoy:" data-en="Answer to today’s question:">Respuesta a la pregunta de hoy:</b> <span data-es="sí, no o todavía no sabemos, y qué lo demuestra. [__]" data-en="yes, no or we don’t know yet, and what shows it. [__]">sí, no o todavía no sabemos, y qué lo demuestra. [__]</span></li>
+                <li><b data-es="Qué arreglamos primero:" data-en="What we fix first:">Qué arreglamos primero:</b> <span data-es="[un cambio], dueño: [nombre], para el [fecha]." data-en="[one change], owner: [name], by [date].">[un cambio], dueño: [nombre], para el [fecha].</span></li>
+                <li><b data-es="Qué dejamos igual por ahora:" data-en="What we leave alone for now:">Qué dejamos igual por ahora:</b> <span data-es="[lo que pidió una sola persona], y lo volvemos a ver en la siguiente ronda." data-en="[what only one person asked for], and we look at it again next round.">[lo que pidió una sola persona], y lo volvemos a ver en la siguiente ronda.</span></li>
+              </ul>
+              <h3 data-es="Antes de sentar a la primera persona" data-en="Before you sit the first person down">Antes de sentar a la primera persona</h3>
+              <ul class="kit-check">
+                <li><label><input type="checkbox"><span data-es="La hoja tiene una sola pregunta por contestar." data-en="The sheet has one question to answer.">La hoja tiene una sola pregunta por contestar.</span></label></li>
+                <li><label><input type="checkbox"><span data-es="Jugaste el build completo hoy, en el mismo equipo de la prueba." data-en="You played the whole build today, on the same device as the test.">Jugaste el build completo hoy, en el mismo equipo de la prueba.</span></label></li>
+                <li><label><input type="checkbox"><span data-es="Sabes cómo reiniciar la partida entre una persona y otra." data-en="You know how to reset the game between one person and the next.">Sabes cómo reiniciar la partida entre una persona y otra.</span></label></li>
+                <li><label><input type="checkbox"><span data-es="Hay una persona que observa y anota. Si no tienes ayuda, grabas la pantalla con permiso." data-en="Someone watches and takes notes. If you’re on your own, you record the screen with permission.">Hay una persona que observa y anota. Si no tienes ayuda, grabas la pantalla con permiso.</span></label></li>
+                <li><label><input type="checkbox"><span data-es="Las notas dicen qué hizo la persona. Tu interpretación va aparte." data-en="The notes say what the person did. Your interpretation goes separately.">Las notas dicen qué hizo la persona. Tu interpretación va aparte.</span></label></li>
+                <li><label><input type="checkbox"><span data-es="Hay fecha para juntar las hojas y decidir el arreglo." data-en="There’s a date to go over the sheets and pick the fix.">Hay fecha para juntar las hojas y decidir el arreglo.</span></label></li>
+              </ul>
+              <p><a href="#gdd" data-es="GDD de una página" data-en="One-page GDD">GDD de una página</a> · <a href="#festival" data-es="Checklist de demo para festival o Next Fest" data-en="Demo checklist for a festival or Next Fest">Checklist de demo para festival o Next Fest</a> · <a href="#postmortem" data-es="Postmortem de una página" data-en="One-page postmortem">Postmortem de una página</a></p>
+            </div>
+            <div class="kit-actions">
+              <button type="button" class="btn btn--primary" data-copy="playtest" data-es="Copiar la hoja" data-en="Copy the sheet">Copiar la hoja</button>
               <button type="button" class="btn btn--ghost" data-print data-es="Imprimir" data-en="Print">Imprimir</button>
             </div>
           </div>
