@@ -15,14 +15,13 @@ Una guía por semana (tarea de los viernes). La meta: que cada búsqueda en espa
 
 ## En cola
 
-1. Cómo conseguir tu primer trabajo en videojuegos desde Latinoamérica.
-2. Cuántas wishlists necesita tu juego antes de lanzar en Steam (con la fuente del dato y su fecha).
-3. Cómo publicar tu juego en Steam desde Argentina.
-4. Cómo publicar tu juego en Steam desde Colombia.
-5. Cómo abrir un estudio de videojuegos en México: figuras legales y facturación, según fuentes oficiales.
-6. Game jams en Latinoamérica: cuáles hay y cómo sacarles provecho.
-7. Qué motor usar para tu primer juego: Unity, Unreal, Godot o GameMaker.
-8. Cómo usar IA en tu juego sin meterte en problemas con las tiendas (reglas de Steam y otras, con liga).
+1. Cuántas wishlists necesita tu juego antes de lanzar en Steam (con la fuente del dato y su fecha).
+2. Cómo publicar tu juego en Steam desde Argentina.
+3. Cómo publicar tu juego en Steam desde Colombia.
+4. Cómo abrir un estudio de videojuegos en México: figuras legales y facturación, según fuentes oficiales.
+5. Game jams en Latinoamérica: cuáles hay y cómo sacarles provecho.
+6. Qué motor usar para tu primer juego: Unity, Unreal, Godot o GameMaker.
+7. Cómo usar IA en tu juego sin meterte en problemas con las tiendas (reglas de Steam y otras, con liga).
 
 ## Reescrituras pendientes (una al mes, en lugar de la guía de esa semana)
 
@@ -37,6 +36,7 @@ Estas secciones nacieron de la estructura de otra fuente. Se rehacen con formato
    - Fuentes: documentación de Steamworks (incorporación, cuota, impuestos, pagos, precios), tabla 1 de tratados del IRS (rev. mayo 2023), W-8BEN del IRS y trámites del RFC del SAT. Todas en 200 el 13-nov-2026.
    - Ojo al revisar: la espera entre cuota y lanzamiento hoy es de 21 días (antes eran 30). El porcentaje de Steam no está en la documentación abierta; no se publicó cifra.
    - Sin «Lo que hemos visto»: EXPERIENCIA-JORGE.md no tiene nada sobre publicar en tienda todavía.
+   - Visitas (Pulso, 28 días al 31-dic): 10 vistas. Gamedev tuvo 38 visitas de google.com en total. Pulso sigue sin dar orígenes por página.
    - Visitas (Pulso, 28 días al 18-dic): 6 vistas. Gamedev tuvo 20 visitas de google.com en total. Lleva 5 semanas; sigue sin poder evaluarse «revisar título» porque Pulso no da orígenes por página.
    - Visitas (Pulso, 28 días al 11-dic): 8 vistas. Gamedev tuvo 19 visitas de google.com en total. Cumple 4 semanas: no se puede saber si alguna vino de buscador porque Pulso no da orígenes por página. No se marca «revisar título» sin ese dato; pedir orígenes por ruta en Pulso.
    - Visitas (Pulso, 28 días al 4-dic): 5 vistas. Gamedev tuvo 7 visitas de google.com en total (Pulso sigue sin dar orígenes por página). Lleva 3 semanas.
@@ -46,6 +46,7 @@ Estas secciones nacieron de la estructura de otra fuente. Se rehacen con formato
    - Ojo al revisar: Unity Pro «desde 2,310 dólares al año» y el tope de 200,000 de Personal cambian seguido. El precio de GameMaker Enterprise no se publicó porque la página no deja claro si es mensual o anual. La comisión base de Steam sigue sin estar en documentación abierta.
    - Sin cifras de sueldos ni rangos de presupuesto: no hay fuente pública con fecha y método para LATAM. El ejemplo de la cuenta usa números inventados y lo dice.
    - Sin «Lo que hemos visto»: EXPERIENCIA-JORGE.md no tiene nada sobre presupuestos todavía (la pregunta abierta 2 lo resolvería).
+   - Visitas (Pulso, 28 días al 31-dic): no aparece entre las 12 rutas más vistas (la última tiene 1 vista).
    - Visitas (Pulso, 28 días al 18-dic): no aparece entre las 12 rutas más vistas (la última tiene 1 vista). Lleva 3 semanas.
    - Visitas (Pulso, 28 días al 11-dic): no aparece entre las 12 rutas más vistas (la última tiene 1 vista). Lleva 2 semanas.
    - Visitas (Pulso, 28 días al 4-dic): no aparece entre las 12 rutas más vistas del sitio (la última de esa lista tiene 3 vistas), así que lleva menos de 3 en su primera semana.
@@ -58,6 +59,7 @@ Estas secciones nacieron de la estructura de otra fuente. Se rehacen con formato
    - Ojo al revisar (marzo de 2027): el IFT 1S2025 vivía en somosaudiencias.ift.org.mx, dominio que ya no resuelve; Abragames presentó un avance 2026 que al 4-dic solo estaba en prensa; GDC ahora saca informe en noviembre; el Steam Year in Review 2026 debe salir en marzo.
    - Corrección de paso: el archivo 2024-2025 decía «79% en desarrollo». La fuente dice que 79% de los empleos está en empresas de servicios. Corregido en `historico/2024-2025/`, `i18n.js` y `data/pulsos/2025.json`, ya con liga a Motor de Juegos.
    - Sin «Lo que hemos visto»: EXPERIENCIA-JORGE.md no tiene nada sobre leer informes o cifras del sector.
+   - Visitas (Pulso, 28 días al 31-dic): 2 vistas en /industria.
    - Visitas (Pulso, 28 días al 18-dic): 3 vistas en /industria.
    - Visitas (Pulso, 28 días al 11-dic): 2 vistas en /industria.
    - Visitas: se mide desde el 11-dic. /industria no estaba entre las 12 rutas más vistas en los 28 días previos.
@@ -69,6 +71,7 @@ Estas secciones nacieron de la estructura de otra fuente. Se rehacen con formato
    - Sin cifras de comisiones bancarias ni de PayPal, Payoneer o Wise: no hay fuente oficial única. No se interpreta si el IVA a 0% aplica: solo se dice qué lista el artículo 29.
    - Sin «Lo que hemos visto»: EXPERIENCIA-JORGE.md no tiene nada sobre cobrar del extranjero.
    - Enlaces que entran: guía de Steam desde México (paso 2 y siguiente paso) y la calculadora de presupuesto.
+   - Visitas (Pulso, 28 días al 31-dic): no aparece entre las 12 rutas más vistas (la última tiene 1 vista).
    - Visitas (Pulso, 28 días al 18-dic): no aparece entre las 12 rutas más vistas (la última tiene 1 vista). Lleva 1 semana.
 
 5. 2026-12-18 · Cómo presentar tu juego a un publisher: qué piden y qué mandar · `guias/como-presentar-tu-juego-a-un-publisher.html` · https://gamedev.jorgesuarez.com.mx/guias/como-presentar-tu-juego-a-un-publisher
@@ -77,6 +80,15 @@ Estas secciones nacieron de la estructura de otra fuente. Se rehacen con formato
    - Ojo al revisar: las páginas de pitch cambian sin aviso (formularios, correos, filtros como el de Kinetic sobre IA generativa). Ninguna publica costo ni plazo de respuesta; la guía lo dice así.
    - Sin «Lo que hemos visto»: EXPERIENCIA-JORGE.md no tiene nada sobre pitch a publishers (la pregunta abierta 3 ayudaría).
    - Enlaces que salen: kit (#pitch y #publisher), convocatorias. Enlaces que entran: guía de cuánto cuesta (siguiente paso) y kit #publisher.
+   - Visitas (Pulso, 28 días al 31-dic): no aparece entre las 12 rutas más vistas (la última tiene 1 vista).
+
+6. 2026-12-31 · Cómo conseguir tu primer trabajo en videojuegos desde Latinoamérica · `guias/primer-trabajo-en-videojuegos-latinoamerica.html` · https://gamedev.jorgesuarez.com.mx/guias/primer-trabajo-en-videojuegos-latinoamerica
+   - Tocaba el 25-dic; la tarea se cortó ese día y salió el 31. El 1-ene toca la reescritura mensual (`ecosistema.html`).
+   - Fuentes: Riot Games (pasantías, portafolio, entrevistas), Massive, Auroch Digital, Wildlife (pasantías y aviso de fraude), etermax, Hitmarker, Remote Game Jobs, itch.io y las reglas de Jóvenes Construyendo el Futuro (DOF, 31-dic-2025). Todas en 200 el 31-dic-2026 desde la Mac.
+   - Ojo al revisar (enero 2027): el monto de Jóvenes Construyendo el Futuro ($9,582.47) es de las reglas publicadas el 31-dic-2025; en 2027 puede cambiar. La página oficial carga con JavaScript y no se pudo confirmar si el registro está abierto; la guía manda a revisarlo.
+   - Sin sueldos junior ni plazos: no hay fuente pública con fecha y método para la región.
+   - Sin «Lo que hemos visto»: EXPERIENCIA-JORGE.md no tiene nada sobre contratar o empezar en la industria.
+   - Enlaces que entran: `jobs.html` (Guías de carrera) y `guides/cv.html`, la página más vista del sitio.
 
 ## Cómo se arma una guía (técnico)
 
