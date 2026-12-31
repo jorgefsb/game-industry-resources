@@ -691,3 +691,129 @@ GUIAS.append({
     ("JanduSoft: Pitch us your game", "JanduSoft: Pitch us your game", JANDU),
   ],
 })
+
+
+# --- Guía 5: primer trabajo en videojuegos desde Latinoamérica ---
+RIOT_PAS = "https://www.riotgames.com/es-419/student-internships"
+RIOT_TIPS = "https://www.riotgames.com/en/news/art-portfolio-tips-internships-study-guide-riot-vol-3"
+RIOT_PORT = "https://www.riotgames.com/en/portfolio-and-reel-suggestions"
+RIOT_INT = "https://www.riotgames.com/en/work-with-us/interviewing-at-riot"
+MASSIVE = "https://www.massive.se/blog/news/massive/how-to-get-into-the-games-industry-your-top-questions-answered/"
+AUROCH = "https://aurochdigital.com/blog/2020/2/28/how-to-get-a-job-in-video-games"
+WILD_INT = "https://careers.wildlifestudios.com/internship/"
+WILD_FAKE = "https://wildlifestudios.com/careers/fake-recruitment-alert/"
+ETERMAX = "https://www.etermax.com/careers"
+HITM = "https://hitmarker.net/career-advice/how-to-get-a-job-in-the-video-game-industry-in-2024"
+RGJ = "https://remotegamejobs.com/"
+ITCH_JAMS = "https://itch.io/jams"
+JCF_ROP = "https://sidof.segob.gob.mx/notas/docFuente/5777674"
+JCF = "https://jovenesconstruyendoelfuturo.stps.gob.mx/"
+
+GUIAS.append({
+  "slug": "primer-trabajo-en-videojuegos-latinoamerica",
+  "publicada": "2026-12-31", "revisada": "2026-12-31",
+  "title": "Cómo conseguir tu primer trabajo en videojuegos desde Latinoamérica | Jorge Suárez",
+  "desc": "Qué piden los estudios a quien empieza, según sus propias páginas de empleo: portafolio, game jams, entrevistas y pasantías en México y Brasil. Pasos, errores comunes y cómo reconocer una oferta falsa.",
+  "h1_es": "Cómo conseguir tu primer trabajo en videojuegos desde Latinoamérica",
+  "h1_en": "How to get your first job in video games from Latin America",
+  "sub_es": "Leímos lo que Riot Games, Massive, Auroch Digital, Wildlife y etermax publican para quien quiere entrar. Aquí está junto, con lo que cambia si vives en Latinoamérica.",
+  "sub_en": "We read what Riot Games, Massive, Auroch Digital, Wildlife and etermax publish for people who want in. Here it is in one place, with what changes if you live in Latin America.",
+  "nuevo_es": "Qué revisan los estudios en un portafolio, dónde hay pasantías en México y Brasil, qué filtro aplicar a las vacantes remotas y cómo reconocer una oferta falsa.",
+  "nuevo_en": "What studios check in a portfolio, where the internships in Mexico and Brazil are, how to filter remote openings and how to spot a fake offer.",
+  "respuesta": [
+    (f"Elige un solo puesto, junta pocas piezas terminadas que demuestren que lo sabes hacer y postúlate a vacantes que acepten gente de tu país. Massive, el estudio de Ubisoft en Suecia, dice que para puestos junior y de pasante busca sobre todo potencial y pasión, y recomienda incluir proyectos personales ([Massive]({MASSIVE})). Riot Games acepta en el portafolio trabajos de escuela, proyectos propios, game jams y hasta fan art ([Riot Games]({RIOT_TIPS})).",
+     f"Pick one role, gather a few finished pieces that prove you can do it and apply to openings that take people from your country. Massive, Ubisoft's studio in Sweden, says that for junior and intern positions it mainly looks for potential and passion, and it recommends including hobby projects ([Massive]({MASSIVE})). Riot Games accepts coursework, passion projects, game jams and even fan art in a portfolio ([Riot Games]({RIOT_TIPS}))."),
+    (f"Desde Latinoamérica el filtro que más pesa es dónde te pueden contratar. Riot publica pasantías en Ciudad de México y São Paulo, todas pagadas ([Riot Games]({RIOT_PAS})). Wildlife tiene las suyas en São Paulo y pide inglés avanzado ([Wildlife]({WILD_INT})). En las vacantes remotas, revisa la región y el horario antes de escribir una sola línea de tu carta.",
+     f"From Latin America, the filter that weighs the most is where they can hire you. Riot posts internships in Mexico City and São Paulo, all of them paid ([Riot Games]({RIOT_PAS})). Wildlife runs its own in São Paulo and requires advanced English ([Wildlife]({WILD_INT})). For remote openings, check the region and time zone before you write a single line of your cover letter."),
+  ],
+  "secciones": [
+    ("pasos", "Paso a paso", "Step by step", [
+      ("pasos", [
+        ("Elige un puesto, uno solo", "Pick one role, just one",
+         [f"Programación, arte, diseño, audio, producción, QA y marketing son trabajos distintos y cada uno pide pruebas distintas. Massive lo dice sin rodeos: busca especialistas, no generalistas ([Massive]({MASSIVE})).",
+          f"Si no sabes cuál es el tuyo, entra a una game jam y prueba un papel diferente en cada una. Es de los primeros consejos de Auroch Digital, y sales con un juego para enseñar ([Auroch Digital]({AUROCH})). El calendario de jams de itch.io es público ([itch.io]({ITCH_JAMS}))."],
+         [f"Programming, art, design, audio, production, QA and marketing are different jobs, and each one asks for different proof. Massive says it plainly: it looks for specialists, not generalists ([Massive]({MASSIVE})).",
+          f"If you don't know which one is yours, join a game jam and try a different role in each. It's one of Auroch Digital's first tips, and you walk away with a game to show ([Auroch Digital]({AUROCH})). The itch.io jam calendar is public ([itch.io]({ITCH_JAMS}))."]),
+        ("Lee diez vacantes antes de armar nada", "Read ten openings before you build anything",
+         [f"Busca diez vacantes junior de ese puesto y apunta lo que se repite: motor, lenguaje, programas, idioma. Eso es lo que tu portafolio tiene que demostrar. En programación de gameplay, por ejemplo, lo primero que Massive revisa es que sepas C++ ([Massive]({MASSIVE})). Diez es un número nuestro, para que alcances a ver el patrón.",
+          "Si algo sale en casi todas y no lo sabes, ya tienes tema para tu siguiente proyecto."],
+         [f"Look up ten junior openings for that role and write down what repeats: engine, language, software, spoken language. That's what your portfolio has to prove. In gameplay programming, for example, the first thing Massive checks is that you know C++ ([Massive]({MASSIVE})). Ten is our number, so you get to see the pattern.",
+          "If something shows up in almost all of them and you don't know it, that's the topic of your next project."]),
+        ("Arma un portafolio corto y que abra", "Build a short portfolio that opens",
+         [f"Pocas piezas y las mejores hasta arriba. Riot prefiere un portafolio en línea, sin contraseña salvo que haya trabajo bajo NDA, y un reel de alrededor de un minuto si haces animación, VFX o rigging ([Riot Games]({RIOT_PORT})). También aclara que no necesitas gastar una fortuna en alojarlo ([Riot Games]({RIOT_TIPS})).",
+          f"Enseña el proceso: bocetos, pruebas, decisiones. En proyectos de equipo, escribe qué hiciste tú. Massive lo pide de forma expresa ([Massive]({MASSIVE})).",
+          "Abre tus ligas desde otro celular, sin tu sesión iniciada. Si te pide permiso, a quien recluta también."],
+         [f"A few pieces, the best ones at the top. Riot prefers an online portfolio, with no password unless there's work under NDA, and a reel of around one minute if you do animation, VFX or rigging ([Riot Games]({RIOT_PORT})). It also says you don't need to spend a fortune on hosting it ([Riot Games]({RIOT_TIPS})).",
+          f"Show the process: sketches, tests, decisions. On team projects, write down what you did. Massive asks for this explicitly ([Massive]({MASSIVE})).",
+          "Open your links from another phone, logged out. If it asks you for permission, it will ask the recruiter too."]),
+        ("Busca donde sí te pueden contratar", "Look where they can hire you",
+         [f"Empieza por los estudios con oficina en la región. Riot publica pasantías en Ciudad de México y São Paulo de forma continua ([Riot Games]({RIOT_PAS})). etermax recibe CV en su página y en jobs@etermax.com, y lista Argentina, Uruguay, México y Brasil entre sus ubicaciones ([etermax]({ETERMAX})). En nuestra [base de estudios](../database.html) hay más para revisar uno por uno.",
+          f"Para trabajo remoto, Remote Game Jobs marca la región y la zona horaria de cada vacante y tiene filtro para nivel de entrada ([Remote Game Jobs]({RGJ})). «Remoto» no quiere decir desde cualquier país: Riot espera que la mayoría de su gente viva en el mismo país que su oficina ([Riot Games]({RIOT_INT})) y Massive pide trabajar en su estudio de Malmö ([Massive]({MASSIVE}))."],
+         [f"Start with studios that have an office in the region. Riot posts internships in Mexico City and São Paulo on a rolling basis ([Riot Games]({RIOT_PAS})). etermax takes CVs on its page and at jobs@etermax.com, and lists Argentina, Uruguay, Mexico and Brazil among its locations ([etermax]({ETERMAX})). Our [studio database](../database.html) has more to go through one by one.",
+          f"For remote work, Remote Game Jobs shows the region and time zone of each opening and has an entry-level filter ([Remote Game Jobs]({RGJ})). \"Remote\" doesn't mean from any country: Riot expects most of its people to live in the same country as their office ([Riot Games]({RIOT_INT})) and Massive requires working at its Malmö studio ([Massive]({MASSIVE}))."]),
+        ("Mándale a cada estudio su propia solicitud", "Send each studio its own application",
+         [f"Pon la liga del portafolio hasta arriba y explica con las palabras de la vacante por qué encajas. Massive recomienda usar el anuncio como guía y releerlo antes de enviar, para que no falte ningún documento ([Massive]({MASSIVE})).",
+          f"Riot avisa que postularte a todas las vacantes que encuentres no es buena señal, y que después de enviar ya no puedes corregir ([Riot Games]({RIOT_INT})). Para el currículum, usa nuestra página del [CV](../guides/cv.html)."],
+         [f"Put your portfolio link at the very top and explain why you fit using the words in the opening. Massive recommends using the ad as support and reading it once more before you send, so no document is missing ([Massive]({MASSIVE})).",
+          f"Riot warns that applying to every opening you find is not a good sign, and that you can't edit an application once it's sent ([Riot Games]({RIOT_INT})). For your résumé, use our [CV page](../guides/cv.html)."]),
+        ("Prepara la entrevista y la prueba", "Prepare for the interview and the test",
+         [f"En Riot, algunos puestos de arte, diseño, escritura e ingeniería llevan una prueba para hacer en casa. Para contestar, sugieren contar la situación, qué hiciste y qué resultó ([Riot Games]({RIOT_INT})). Wildlife hace al menos tres etapas con sus pasantes: reclutamiento, parte técnica y la persona que lidera el equipo ([Wildlife]({WILD_INT})).",
+          f"Juega algo del estudio antes de hablar con ellos. Auroch Digital lo pone entre sus consejos: si quieres que se interesen en ti, interésate en ellos ([Auroch Digital]({AUROCH})). Si te dicen que no, Riot permite volver a postularte cuando hayas avanzado."],
+         [f"At Riot, some art, design, writing and engineering roles include a take-home test. For your answers, they suggest covering the situation, what you did and how it turned out ([Riot Games]({RIOT_INT})). Wildlife runs at least three stages with its interns: recruiter, technical and the person who leads the team ([Wildlife]({WILD_INT})).",
+          f"Play something by the studio before you talk to them. Auroch Digital lists it among its tips: if you want them to take an interest in you, take an interest in them ([Auroch Digital]({AUROCH})). If they say no, Riot lets you apply again once you've leveled up."]),
+      ]),
+    ]),
+    ("puertas", "Puertas de entrada, con sus condiciones", "Ways in, with their conditions", [
+      ("datos", [
+        ("Pasantías de Riot Games", "Riot Games internships", "Ciudad de México y São Paulo, entre otras sedes. Pagadas. Se publican todo el año y la duración depende del puesto.", "Mexico City and São Paulo, among other offices. Paid. Posted year-round, and the length depends on the role.", "Riot Games", RIOT_PAS),
+        ("Pasantía regular de Wildlife", "Wildlife regular internship", "Híbrida en São Paulo, 30 horas a la semana. Para universitarios que se gradúan este año o el siguiente, con al menos 6 meses disponibles e inglés avanzado. Las solicitudes abren en el segundo semestre del año anterior.", "Hybrid in São Paulo, 30 hours a week. For undergraduates finishing this year or the next, with at least 6 months available and advanced English. Applications open in the second half of the year before.", "Wildlife", WILD_INT),
+        ("Pasantía de vacaciones de Wildlife", "Wildlife break internship", "8 semanas, presencial en São Paulo. Una edición en verano y otra en invierno.", "8 weeks, on site in São Paulo. One edition in summer and one in winter.", "Wildlife", WILD_INT),
+        ("QA, probar juegos", "QA, testing games", "Hitmarker, bolsa de trabajo del sector, la describe como una entrada muy común: en nivel junior suele pedir mente analítica e interés por el juego.", "Hitmarker, an industry job board, describes it as a very common way in: at junior level it usually asks for an analytical mindset and interest in the game.", "Hitmarker", HITM),
+        ("Jóvenes Construyendo el Futuro (México)", "Jóvenes Construyendo el Futuro (Mexico)", "Capacitación de hasta 12 meses para personas de 18 a 29 años que no estudian ni trabajan, con apoyo de $9,582.47 pesos al mes según las reglas publicadas el 31 de diciembre de 2025. El registro es gratuito.", "Training for up to 12 months for people aged 18 to 29 who are neither studying nor working, with a monthly grant of 9,582.47 Mexican pesos under the rules published on December 31, 2025. Registration is free.", "Diario Oficial", JCF_ROP),
+      ]),
+      ("nota", f"El monto y las reglas de Jóvenes Construyendo el Futuro pueden cambiar en 2027. Antes de contar con eso, revisa en la [plataforma oficial]({JCF}) si el registro está abierto y si hay un estudio inscrito como centro de trabajo cerca de ti. No verificamos cuáles participan. Esto no es asesoría fiscal ni legal.",
+               f"The amount and rules of Jóvenes Construyendo el Futuro may change in 2027. Before you count on it, check on the [official platform]({JCF}) whether registration is open and whether a studio near you is listed as a workplace. We did not verify which ones take part. This is not tax or legal advice."),
+      ("p", "No ponemos sueldos: no encontramos una fuente pública, con fecha y método, para puestos junior en la región. Tampoco hay un plazo confiable de cuánto tarda en salir el primer trabajo.",
+            "We don't list salaries: we found no public source, with a date and a method, for junior roles in the region. There's no reliable figure for how long a first job takes to land either."),
+    ]),
+    ("falsas", "Cómo reconocer una oferta falsa", "How to spot a fake offer", [
+      ("p", f"Hay gente que se hace pasar por reclutadores de estudios en LinkedIn, Telegram y correo. Wildlife publicó un aviso con las señales ([Wildlife]({WILD_FAKE})):",
+            f"Some people pose as studio recruiters on LinkedIn, Telegram and email. Wildlife published a notice with the signs ([Wildlife]({WILD_FAKE})):"),
+      ("ul", [
+        ("**Te piden dinero** para visa, impuestos o viaje. Wildlife dice que nunca lo pide.", "**They ask you for money** for a visa, taxes or travel. Wildlife says it never does."),
+        ("**Te piden datos del banco, tarjeta o pasaporte** durante el proceso.", "**They ask for bank, card or passport details** during the process."),
+        ("**El correo no viene del dominio del estudio.** Compáralo con el de su página oficial, letra por letra.", "**The email doesn't come from the studio's domain.** Compare it with the one on its official site, letter by letter."),
+      ]),
+      ("p", "Si dudas, no contestes ese mensaje. Entra tú a la página de empleo del estudio y busca la vacante ahí.", "If in doubt, don't reply to that message. Go to the studio's careers page yourself and look for the opening there."),
+    ]),
+    ("errores", "Errores comunes", "Common mistakes", [
+      ("ul", [
+        ("**Enseñar todo lo que has hecho.** Riot prefiere unas cuantas piezas buenas.", "**Showing everything you've ever made.** Riot prefers a few good pieces."),
+        ("**Ligas rotas o con permiso.** Massive y Riot piden revisar que el portafolio abra.", "**Broken or locked links.** Massive and Riot both ask you to check that the portfolio opens."),
+        ("**No decir qué hiciste tú** en un proyecto de equipo.", "**Not saying what you did** on a team project."),
+        ("**El mismo correo para todos.** Auroch Digital pide no mandar mensajes genéricos.", "**The same email for everyone.** Auroch Digital asks you not to send generic messages."),
+        ("**Ignorar la región de la vacante** y enterarte al final de que no contratan en tu país.", "**Ignoring the region of the opening** and finding out at the end that they don't hire in your country."),
+        ("**Dejar el inglés para después.** Wildlife lo exige avanzado hasta para pasantes.", "**Leaving English for later.** Wildlife requires it at an advanced level even for interns."),
+      ]),
+    ]),
+  ],
+  "sig_es": "Si todavía no tienes una pieza terminada, empieza por ahí: busca una jam con fecha cercana y saca un juego chico. Si ya la tienes, arma tu CV y revisa qué estudios hay en tu país.",
+  "sig_en": "If you don't have a finished piece yet, start there: find a jam coming up soon and ship a small game. If you already do, put your CV together and see which studios are in your country.",
+  "siguiente": [("../convocatorias.html", "Ver jams y convocatorias", "See jams and open calls"), ("../database.html", "Estudios de la región", "Studios in the region"), ("../guides/cv.html", "Tu CV para videojuegos", "Your games CV"), ("./", "Más guías", "More guides")],
+  "fuentes": [
+    ("Riot Games: programas para talentos emergentes", "Riot Games: early talent programs (in Spanish)", RIOT_PAS),
+    ("Riot Games: consejos de portafolio, guía de pasantías vol. 3", "Riot Games: portfolio tips, internship study guide vol. 3", RIOT_TIPS),
+    ("Riot Games: sugerencias de portafolio y reel", "Riot Games: portfolio and reel suggestions", RIOT_PORT),
+    ("Riot Games: proceso de entrevistas y preguntas frecuentes", "Riot Games: interview process and FAQ", RIOT_INT),
+    ("Massive Entertainment (Ubisoft): cómo entrar a la industria", "Massive Entertainment (Ubisoft): how to get into the games industry", MASSIVE),
+    ("Auroch Digital: cómo conseguir trabajo en videojuegos", "Auroch Digital: how to get a job in video games", AUROCH),
+    ("Wildlife Studios: pasantías", "Wildlife Studios: internships", WILD_INT),
+    ("Wildlife Studios: aviso de reclutamiento falso", "Wildlife Studios: fake recruitment alert", WILD_FAKE),
+    ("etermax: empleo", "etermax: careers", ETERMAX),
+    ("Hitmarker: cómo conseguir trabajo en la industria", "Hitmarker: how to get a job in the industry", HITM),
+    ("Remote Game Jobs: vacantes remotas", "Remote Game Jobs: remote openings", RGJ),
+    ("itch.io: calendario de game jams", "itch.io: game jam calendar", ITCH_JAMS),
+    ("Reglas de Operación de Jóvenes Construyendo el Futuro, DOF, 31 de diciembre de 2025", "Jóvenes Construyendo el Futuro operating rules, DOF, December 31, 2025 (in Spanish)", JCF_ROP),
+    ("Jóvenes Construyendo el Futuro: plataforma oficial", "Jóvenes Construyendo el Futuro: official platform (in Spanish)", JCF),
+  ],
+})
