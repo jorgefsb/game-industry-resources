@@ -251,10 +251,10 @@ INFORMES = [
        fecha=("Segunda ola de 2024", "Second wave of 2024"),
        mide=("Quién juega en México y en qué dispositivos.", "Who plays in Mexico and on which devices."),
        metodo=("Se apoya en una encuesta de la consultora Omdia a personas de 18 a 64 años.", "It relies on a survey by the consultancy Omdia of people aged 18 to 64."),
-       dice=[("Es la edición que sigue en línea. Aquí no citamos sus cifras: la de 2025 es más reciente y hoy no abre.", "It is the edition still online. We quote no figures from it here: the 2025 one is newer and does not open today.")],
-       ojo=("Existe una edición del primer semestre de 2025, pero el sitio donde estaba (somosaudiencias.ift.org.mx) dejó de responder. La liga lleva a la edición anterior, que sigue en el sitio de la unidad.", "A first-half 2025 edition exists, but the site that hosted it (somosaudiencias.ift.org.mx) no longer responds. The link goes to the previous edition, still on the unit's site."),
+       dice=[("Es la edición que todavía se puede leer. Aquí no citamos sus cifras: la de 2025 es más reciente y hoy no abre.", "It is the edition you can still read. We quote no figures from it here: the 2025 one is newer and does not open today.")],
+       ojo=("Existe una edición del primer semestre de 2025, pero el sitio donde estaba (somosaudiencias.ift.org.mx) dejó de responder. La liga lleva a la edición anterior, en la copia de Internet Archive, porque el 31 de diciembre de 2026 el sitio de la unidad (umca.ift.org.mx) tampoco respondió.", "A first-half 2025 edition exists, but the site that hosted it (somosaudiencias.ift.org.mx) no longer responds. The link goes to the previous edition, in the Internet Archive copy, because on December 31, 2026 the unit's site (umca.ift.org.mx) did not respond either."),
        acceso=("PDF libre. Español.", "Free PDF. Spanish."),
-       url="https://umca.ift.org.mx/uploads/contenido_tema/264/ESTADODELGAMING_SEGUNDAOLA24.pdf", fuente="umca.ift.org.mx"),
+       url="https://web.archive.org/web/20260121125933/https://umca.ift.org.mx/uploads/contenido_tema/264/ESTADODELGAMING_SEGUNDAOLA24.pdf", fuente="web.archive.org"),
 ]
 
 # Existen, pero el 4-dic-2026 no se pudieron leer en la fuente. Van sin cifras.

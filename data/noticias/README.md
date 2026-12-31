@@ -9,12 +9,12 @@ Fuente de datos del digest semanal LATAM de `/noticias/`.
 
 ## Formato
 
-Un archivo JSON por semana: `YYYY-Www.json` (ejemplo `2026-W52.json`).
+Un archivo JSON por semana: `YYYY-Www.json` (ejemplo `2026-W53.json`).
 
 ```json
 {
-  "week": "2026-W52",
-  "published_at": "2026-12-21",
+  "week": "2026-W53",
+  "published_at": "2026-12-28",
   "items": [
     {
       "title_es": "",
@@ -45,16 +45,14 @@ Un archivo JSON por semana: `YYYY-Www.json` (ejemplo `2026-W52.json`).
 - Copy bilingüe ES + EN siempre, igual que el resto del sitio.
 - Sin em dash en el copy de UI. Guion normal o punto.
 
-Estado actual: **publicado**. Último digest: `2026-W52.json` (semana 2026-W52, publicada el 21 dic 2026, 6 items: 2 MX, 2 LATAM y 2 GLOBAL).
+Estado actual: **publicado**. Último digest: `2026-W53.json` (semana 2026-W53, publicada el 28 dic 2026, 3 items: 1 MX, 2 LATAM y 0 GLOBAL).
 
-Historial: `2026-W51.json` (publicada el 14 dic 2026, 7 items), `2026-W50.json` (publicada el 7 dic 2026, 7 items), `2026-W49.json` (publicada el 30 nov 2026, 6 items), `2026-W48.json` (publicada el 23 nov 2026, 4 items), `2026-W47.json` (publicada el 16 nov 2026, 6 items), `2026-W46.json` (publicada el 9 nov 2026, 4 items), `2026-W45.json` (publicada el 2 nov 2026, 6 items), `2026-W44.json` (publicada el 26 oct 2026, 6 items) y `2026-W43.json` (publicada el 24 oct 2026, 4 items LATAM). La lista visible de `/noticias/` muestra solo el digest más reciente; las ediciones anteriores viven en este directorio y en el bloque Semanas anteriores.
+Historial: `2026-W52.json` (publicada el 21 dic 2026, 6 items), `2026-W51.json` (publicada el 14 dic 2026, 7 items), `2026-W50.json` (publicada el 7 dic 2026, 7 items), `2026-W49.json` (publicada el 30 nov 2026, 6 items), `2026-W48.json` (publicada el 23 nov 2026, 4 items), `2026-W47.json` (publicada el 16 nov 2026, 6 items), `2026-W46.json` (publicada el 9 nov 2026, 4 items), `2026-W45.json` (publicada el 2 nov 2026, 6 items), `2026-W44.json` (publicada el 26 oct 2026, 6 items) y `2026-W43.json` (publicada el 24 oct 2026, 4 items LATAM). La lista visible de `/noticias/` muestra solo el digest más reciente; las ediciones anteriores viven en este directorio y en el bloque Semanas anteriores.
 
 Los items `GLOBAL` solo entran cuando mueven a la región, y el `summary` lo dice de forma explícita.
 
-Insumos de 2026-W52: volvieron los briefs de Littlebird (17, 18, 19 y 20 dic), usados solo como pista. Cada nota se verificó en su página con HTTP 200 y fecha visible. También se revisaron los feeds de Press Over, The Gaming Era, Alerta Geek y Cine Cassette, más búsqueda web en prensa de MX, AR, BR, CL, CO, PE y UY.
+Insumos de 2026-W53: nueve entradas de Littlebird como pistas, prensa regional y feeds de Press Over, The Gaming Era, Cine Cassette y Alerta Geek. También se revisaron Neutral Game, BeGamers, Abragames, ADVA, VGChile y ProChile.
 
-Gap conocido de 2026-W52: en la ventana 14 a 21 dic no se verificaron inversiones, cierres ni despidos de estudios MX. Las dos notas mexicanas salen del cierre de Conecta Challenge: el ganador (Big Monster Games, con Patchwork Heart), que quedó como [SIN DATO] en W51, y la entrevista de Excélsior al British Council. Solo hay dos items LATAM verificables; Chile, Colombia, Perú y Uruguay no aportaron un hecho nuevo en la ventana.
+Ventana del 21 al 28 dic de 2026. Se verificaron las tres páginas con curl (HTTP 200). Se usa la fecha de publicación, incluida la de los reportajes sobre eventos anteriores. Neutral Game muestra la fecha exacta en article:published_time.
 
-Criterio de fechas W52: `date` es la fecha de publicación visible de cada nota. El Reto Conecta Challenge se premió el 9 dic; Emprefinanzas publicó el boletín el 15 dic, pero se usa La Crónica de Hoy Jalisco (19 dic), la misma fuente de W50. El caso de El Eternauta tiene dos notas de Press Over (17 y 18 dic); entra la del 18 porque trae el desenlace. El resultado de la Seleção Petrobras Cultural se publicó el 15 dic según Diário do Comércio (17 dic); la línea de juegos solo aparece en la nota de Paulo Melo (18 dic), por eso es la fuente del item. La columna de Amir Satvat en GamesIndustry.biz es del 15 dic y la nota de GameMaker del 17 dic.
-
-Descartados de W52: el informe Game On de Endeavor y Santander, que Littlebird presentó como novedad del 16 dic, es de abril de 2025 (El Universal, Diario de México y DPL News lo publicaron el 2 y 8 abr 2025); la columna de El Heraldo de México que lo cita respondió HTTP 403. El estudio de BCG sobre ingresos globales no tiene ángulo regional y The Gaming Era lo publicó el 11 dic, fuera de ventana. La prévia de la encuesta de Abragames y Go Gamers salió a fines de noviembre (Canaltech, 2 dic). La convocatoria del BIG Festival 2027 abrió el 16 oct. Spcine Gamer ya salió en W50 y la nota del 21 dic en The Gaming Era es columna. Keepers of Vyrellia y Nacidos del Caos: Genesis (Press Over, 15 y 16 dic) no entran porque integrantes del medio participan en su producción, según la propia nota. FURIA y el PGL Major ya salieron en W51. Halo, Zelda, Paradox, Circana y GTA 6 no tienen ángulo regional. Good Game Labs (Yogonet, 18 dic) es iGaming.
+Descartes y huecos: No se verificaron nuevas inversiones ni cierres de estudios mexicanos, ni novedades de desarrollo en Colombia o Uruguay. Sin GLOBAL con impacto regional documentado. UnoTV fechó su cobertura del Retro Game Fest el 20 dic en México. Press Over identifica a un compañero entre los autores de Kiosco Simulator. Spcine Gamer ya apareció en W50. El informe Game On es de 2025.
