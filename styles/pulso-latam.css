@@ -1,0 +1,40 @@
+/* Pulso GAMDEV LATAM. Scope all presentation to the new section. */
+.gp{max-width:1160px;margin:auto;padding:44px 22px 56px;color:#f4e8d5}
+.gp *{box-sizing:border-box;min-width:0}.gp h2,.gp h3,.gp h4{font-family:Outfit,system-ui,sans-serif;margin:0;text-wrap:balance}
+.gp h2{font-size:clamp(40px,7vw,80px);line-height:.96;letter-spacing:-.045em}.gp h3{font-size:clamp(27px,4vw,44px);line-height:1.1;letter-spacing:-.03em}
+.gp h4{font-size:22px;line-height:1.15}.gp p{margin:0}.gp .gp-muted{color:#b7b3ad;font-size:14px;line-height:1.6;margin-top:12px}
+.gp .gp-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:32px;align-items:end;border-bottom:1px solid #4c4037;padding-bottom:26px}
+.gp .gp-eyebrow{font-size:12px;font-weight:700;letter-spacing:.09em;color:#ff8b60;margin:0 0 14px}
+.gp .gp-lede{font-size:18px;line-height:1.6;color:#d9caba;max-width:44ch;margin-top:18px}
+.gp .gp-status{padding:15px 18px;border-left:3px solid #ffa500;background:#191714;font-size:13px;line-height:1.45;display:grid;gap:5px}
+.gp .gp-status time{font-weight:700;font-size:16px;color:#f4e8d5}.gp .gp-status[data-expired=true]{border-color:#ff6b35}.gp .gp-status #gp-state{color:#d9caba}
+.gp .gp-nav,.gp .gp-links{display:flex;gap:12px 20px;flex-wrap:wrap;align-items:center}.gp .gp-nav{margin:18px 0 28px}
+.gp a{color:#ffc68b;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+.gp a:focus-visible{outline:3px solid #ffa500;outline-offset:4px;border-radius:3px}
+.gp .gp-nav a,.gp .gp-links a,.gp .gp-source{min-height:44px;display:inline-flex;align-items:center;font-size:14px;font-weight:600}
+.gp .gp-nav a{border:1px solid #65554a;border-radius:30px;padding:7px 14px;text-decoration:none}
+.gp .gp-nav a:hover,.gp .gp-countries a:hover{border-color:#ffa500}
+.gp .gp-block{padding:31px 0;border-top:1px solid #4c4037;scroll-margin-top:100px}
+.gp .gp-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:20px;flex-wrap:wrap}
+.gp .gp-kpis{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px}
+.gp .gp-kpis>div{padding:18px;background:#191714;border:1px solid #40382d;border-radius:12px}
+.gp .gp-kpis strong,.gp .gp-total strong{font:700 clamp(36px,5vw,58px)/1 Outfit,system-ui,sans-serif;letter-spacing:-.05em;display:block;color:#f4e8d5}
+.gp .gp-kpis span,.gp .gp-total span{display:block;font-size:14px;color:#b7b3ad;margin-top:8px}
+.gp .gp-kpis>div:first-child{border-top:3px solid #ff6b35}
+.gp .gp-games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.gp .gp-game{padding:18px;background:#191714;border:1px solid #40382d;border-radius:12px;display:flex;flex-direction:column;gap:8px}
+.gp .gp-game__meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;color:#e7b48b;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.gp .gp-game p{font-size:15px;color:#e2d5c4;line-height:1.5}.gp .gp-game p.gp-country{font-size:13px;color:#b7b3ad}.gp .gp-game .gp-links{margin-top:auto;gap:4px 12px}
+.gp .gp-live{margin-top:14px}
+.gp .gp-meter{background:#191714;border:1px solid #40382d;border-radius:12px;padding:21px}
+.gp .gp-track{display:flex;gap:2px;border-radius:9px;overflow:hidden;margin:20px 0;height:23px;background:#302b26}
+.gp .gp-track i{flex-basis:0;min-width:0}.gp .gp-solid{--sig:#65c5a5}.gp .gp-stable{--sig:#82a9d7}.gp .gp-weak{--sig:#f3b45a}.gp .gp-none{--sig:#aaa7a1}
+.gp .gp-track i,.gp .gp-legend i{background:var(--sig)}
+.gp .gp-legend{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px}
+.gp .gp-legend li{display:grid;align-items:center;grid-template-columns:13px 1fr auto;gap:8px;color:#e2d5c4;font-size:14px}.gp .gp-legend i{width:12px;height:12px;border-radius:2px}
+.gp .gp-countries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.gp .gp-countries a{display:flex;align-items:center;gap:10px;min-height:54px;padding:12px;border:1px solid #65554a;border-radius:8px;text-decoration:none;color:#f4e8d5}
+.gp .gp-countries b{color:#ff8b60;font-family:Outfit,system-ui,sans-serif;font-size:18px}.gp .gp-countries a>span:last-child{margin-left:auto;color:#b7b3ad}
+.gp .gp-foot{display:block;max-width:none;margin:0;border-top:1px solid #4c4037;padding:18px 0;font-size:14px;color:#b7b3ad;line-height:1.6}
+@media(max-width:790px){.gp .gp-top{grid-template-columns:1fr;gap:20px}.gp .gp-games{grid-template-columns:repeat(2,minmax(0,1fr))}.gp .gp-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.gp .gp-kpis>div:first-child{grid-column:1/-1}.gp .gp-countries{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:475px){.gp{padding-inline:16px}.gp .gp-games,.gp .gp-legend{grid-template-columns:1fr}.gp .gp-game{padding:15px}.gp .gp-status{padding:12px}.gp .gp-countries a{gap:7px;padding:9px}.gp .gp-kpis>div{padding:13px}.gp .gp-heading{gap:8px}.gp .gp-source{margin-top:3px}}
