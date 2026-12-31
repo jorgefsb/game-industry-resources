@@ -9,6 +9,7 @@ using the normal gate. This script never pushes or deploys.
 """
 import argparse
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 import html
 import json
 import os
@@ -20,13 +21,20 @@ import time
 
 OUT = Path(__file__).resolve().parents[1] / "data" / "pulso-latam.json"
 ANNUAL = "https://devuego.lat/ano"
+CDMX = ZoneInfo("America/Mexico_City")
+
+def annual_url(year):
+    return f"{ANNUAL}/{year}"
+
+def cdmx_year(now):
+    return now.astimezone(CDMX).year
 THERMO = "https://devuego.lat/termometro-estudios"
 
 def require(condition, message):
     if not condition:
         raise ValueError(message)
 
-def parse_annual(body):
+def parse_annual(body, expected_year):
     body = html.unescape(body)
     rows = re.findall(r'class="cg-kpi-num">\s*([\d.,]+)\s*</span>\s*<span class="cg-kpi-texto">\s*([^<]+)',body)
     def one(label):
@@ -37,8 +45,8 @@ def parse_annual(body):
     total,y = one("Total juegos publicados en")
     first,fy = one("Primer lanzamiento en")
     ports,py = one("Ports / versiones en")
-    require(y==fy==py and total==first+ports,"annual year or sum differs")
-    return y,{"total":total,"first":first,"ports":ports,"source":ANNUAL}
+    require(y==fy==py==expected_year and total==first+ports,"annual year or sum differs")
+    return y,{"total":total,"first":first,"ports":ports,"source":annual_url(y)}
 
 def parse_thermo(body):
     body = html.unescape(body)
@@ -55,11 +63,11 @@ def parse_thermo(body):
 
 def validate(d, now=None):
     now=now or datetime.now(timezone.utc)
-    require(d.get("schema")==1 and type(d.get("year")) is int and 2020<=d["year"]<=now.year+1,"invalid schema/year")
+    require(d.get("schema")==1 and type(d.get("year")) is int and 2020<=d["year"]<=cdmx_year(now),"invalid schema/year")
     stamp=datetime.fromisoformat(d["checked_at"].replace("Z","+00:00"))
-    require(stamp.tzinfo is not None and stamp<=now,"invalid observation time")
+    require(stamp.tzinfo is not None and stamp<=now and cdmx_year(stamp)==d["year"],"invalid observation time or source year")
     a,s=d["annual"],d["studios"]
-    require(a["source"]==ANNUAL and s["source"]==THERMO,"unexpected source")
+    require(a["source"]==annual_url(d["year"]) and s["source"]==THERMO,"unexpected source")
     vals=[a[k] for k in ("total","first","ports")]+[s[k] for k in ("total","solid","stable","weak","none")]
     require(all(type(v) is int and 0<=v<10_000_000 for v in vals),"invalid numeric domain")
     require(a["total"]==a["first"]+a["ports"],"annual sum mismatch")
@@ -67,7 +75,7 @@ def validate(d, now=None):
     return d
 
 def fetch(url):
-    require(url in (ANNUAL,THERMO),"unapproved URL")
+    require(url==THERMO or re.fullmatch(re.escape(ANNUAL)+r"/20\d{2}",url),"unapproved URL")
     # Fixed public pages only; timeout; no cookies, credentials, proxies or retry.
     proc=subprocess.run(["curl","-fSL","--max-time","25","--max-filesize","3000000",
         "--user-agent","GameIndustryResources-Pulso/1.0 (weekly public aggregate; contact jorgesuarez.com.mx)",url],
@@ -76,10 +84,13 @@ def fetch(url):
     return proc.stdout.decode("utf-8","replace")
 
 def collect():
-    y,a=parse_annual(fetch(ANNUAL))
+    expected=cdmx_year(datetime.now(timezone.utc))
+    y,a=parse_annual(fetch(annual_url(expected)), expected)
     time.sleep(5) # Site's published robots.txt Crawl-delay.
     s=parse_thermo(fetch(THERMO))
-    return validate({"schema":1,"checked_at":datetime.now(timezone.utc).isoformat().replace("+00:00","Z"),
+    checked=datetime.now(timezone.utc)
+    require(cdmx_year(checked)==expected,"CDMX year changed during fetch; retry next run")
+    return validate({"schema":1,"checked_at":checked.isoformat().replace("+00:00","Z"),
                      "year":y,"annual":a,"studios":s})
 
 def write_atomic(d):
@@ -94,13 +105,31 @@ def write_atomic(d):
 def self_test():
     a=''.join(f'<span class="cg-kpi-num">{n}</span><span class="cg-kpi-texto">{t} en 2026</span>' for n,t in [(284,"Total juegos publicados"),(253,"Primer lanzamiento"),(31,"Ports / versiones")])
     s=''.join(f'<a href="/termometro-estudios/?nivel={k}#listadotermometro"><strong>{n}</strong></a>' for k,n in [("maxima",316),("moderada",55),("silenciosa",126),("archivo",588)])+'Estudios en activo <span class="fj-num">1085</span>'
-    assert parse_annual(a)[0]==2026 and parse_annual(a)[1]["total"]==284
+    assert parse_annual(a,2026)[0]==2026 and parse_annual(a,2026)[1]["total"]==284
     assert parse_thermo(s)["total"]==1085
-    for func,bad in [(parse_annual,a.replace(">31<",">32<")),(parse_annual,a.replace("Primer lanzamiento","otro")),(parse_thermo,s.replace(">588<",">0<")),(parse_thermo,"<html>Access denied</html>")]:
+    for func,bad in [(lambda body:parse_annual(body,2026),a.replace(">31<",">32<")),(lambda body:parse_annual(body,2026),a.replace("Primer lanzamiento","otro")),(parse_thermo,s.replace(">588<",">0<")),(parse_thermo,"<html>Access denied</html>")]:
         try: func(bad)
         except ValueError: continue
         raise AssertionError("invalid input passed")
-    print("6/6 parser cases passed")
+    # The UTC new year precedes midnight in Mexico City by six hours.
+    assert cdmx_year(datetime.fromisoformat("2027-01-01T05:59:00+00:00"))==2026
+    january=datetime.fromisoformat("2027-01-01T06:01:00+00:00")
+    assert cdmx_year(january)==2027
+    zero=a.replace("2026","2027").replace(">284<",">0<").replace(">253<",">0<").replace(">31<",">0<")
+    year,annual=parse_annual(zero,cdmx_year(january))
+    assert year==2027 and annual["total"]==0 and annual["source"]==annual_url(2027)
+    for bad in (a,zero.replace(">0<","><",1),zero.replace("en 2027","en 2026",1)):
+        try: parse_annual(bad,cdmx_year(january))
+        except ValueError: continue
+        raise AssertionError("stale, missing or mixed year passed")
+    snapshot={"schema":1,"year":year,"checked_at":january.isoformat(),"annual":annual,"studios":parse_thermo(s)}
+    assert validate(snapshot,january)==snapshot
+    old={"schema":1,"year":2026,"checked_at":"2026-12-31T03:19:00Z","annual":parse_annual(a,2026)[1],"studios":parse_thermo(s)}
+    assert validate(old,january)==old
+    try: validate({**old,"checked_at":january.isoformat()},january)
+    except ValueError: pass
+    else: raise AssertionError("old year restamped")
+    print("15/15 parser, CDMX rollover and snapshot cases passed")
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
