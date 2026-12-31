@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "checked_at": "2026-12-31T03:19:00Z",
+  "year": 2026,
+  "annual": {
+    "total": 284,
+    "first": 253,
+    "ports": 31,
+    "source": "https://devuego.lat/ano"
+  },
+  "studios": {
+    "total": 1085,
+    "solid": 316,
+    "stable": 55,
+    "weak": 126,
+    "none": 588,
+    "source": "https://devuego.lat/termometro-estudios"
+  }
+}
