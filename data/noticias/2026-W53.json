@@ -1,0 +1,36 @@
+{
+  "week": "2026-W53",
+  "published_at": "2026-12-28",
+  "items": [
+    {
+      "title_es": "Fáyer y Benjamín Oribe explican cómo encuentran público y financiamiento los estudios mexicanos",
+      "title_en": "Fáyer and Benjamín Oribe discuss how Mexican studios find audiences and funding",
+      "summary_es": "Antonio «Fáyer» Uribe, creador de Pancito Merge, contó a Excélsior que cada vez más eventos en México lo invitan a mostrar su trabajo. Conseguir inversión privada sigue siendo difícil por los costos de producción y la incertidumbre sobre las ventas. Benjamín Oribe, cofundador de Oribe Ware Games, ve más interés de editoras internacionales por proyectos de cualquier país. Excélsior estima que en México hay cerca de 200 estudios activos y aclara que no existe un registro oficial.",
+      "summary_en": "Pancito Merge creator Antonio “Fáyer” Uribe told Excélsior that more events across Mexico are inviting him to show his work. Production costs and uncertain sales still make private funding hard to secure. Oribe Ware Games co-founder Benjamín Oribe sees more international publishers scouting projects regardless of where they come from. Excélsior puts the number of active Mexican studios at roughly 200 and notes that there is no official registry.",
+      "url": "https://www.excelsior.com.mx/finanzas/videojuegos-independientes-mexico-crecimiento",
+      "source": "Excélsior",
+      "date": "2026-12-25",
+      "region": "MX"
+    },
+    {
+      "title_es": "Discovery Days recibe juegos latinoamericanos de PC hasta el 5 de enero",
+      "title_en": "Discovery Days welcomes Latin American PC game submissions through January 5",
+      "summary_es": "Latin American Games Showcase acepta proyectos desarrollados en la región o liderados por latinoamericanos en cualquier país para su presentación en Discovery Days. El plazo para la presentación cierra el 5 de enero de 2027. También pueden postular juegos con fecha de lanzamiento ya anunciada para el primer trimestre. Los equipos con juegos publicados tienen hasta el 17 de enero para solicitar un lugar en la promoción de Steam y deben ofrecer un descuento del 22 de febrero al 1 de marzo.",
+      "summary_en": "Latin American Games Showcase is taking submissions for Discovery Days from teams developing games in Latin America or led by Latin Americans anywhere in the world. Showcase submissions close January 5, 2027. Games with announced release dates in the first quarter are eligible too. Teams with released games can apply for the Steam sale through January 17 and must offer a discount from February 22 to March 1.",
+      "url": "https://neutralgame.com.mx/discovery-days-juegos-latinos/",
+      "source": "Neutral Game",
+      "date": "2026-12-23",
+      "region": "LATAM"
+    },
+    {
+      "title_es": "Pixel Play Perú por dentro, con 18 juegos independientes y sus creadores",
+      "title_en": "Inside Pixel Play Peru with 18 indie games and their creators",
+      "summary_es": "Punto Gamer LATAM entrevistó a los equipos de 18 juegos independientes en el encuentro que organizó SANDA en Miraflores. Deadliners Interactive explicó cómo combina pixel art con escenarios 3D en The Book of Libiac, una aventura inspirada en leyendas andinas. El equipo ofrece una demo técnica en itch.io.",
+      "summary_en": "Punto Gamer LATAM spoke with the teams behind 18 indie games at SANDA’s event in Miraflores. Deadliners Interactive discussed mixing pixel art with 3D environments in The Book of Libiac, an adventure inspired by Andean legends. The team offers a technical demo on itch.io.",
+      "url": "https://www.puntogamerlatam.com/noticias/pixel-play-2026-videojuegos-independientes-peru/",
+      "source": "Punto Gamer LATAM",
+      "date": "2026-12-21",
+      "region": "LATAM"
+    }
+  ]
+}
