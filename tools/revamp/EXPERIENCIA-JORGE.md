@@ -22,3 +22,6 @@ Nada de Amber, Arden, Sparkplug, TecniMoto ni clientes más allá de lo que ya e
 1. Cuando publicaste tu primer juego en una tienda, ¿qué trámite te costó más trabajo y qué harías distinto hoy?
 2. ¿Cuál fue el error de presupuesto más caro que has visto en un juego chico?
 3. ¿Qué miras primero cuando alguien te enseña su juego para pedir apoyo o inversión?
+4. (Para la guía de wishlists, 8-ene) ¿Con cuántas wishlists salió alguno de tus juegos en Steam y qué pasó después?
+5. (Para la guía de wishlists, 8-ene) ¿Qué te trajo más wishlists: un festival, redes, prensa u otra cosa?
+6. (Para la guía de wishlists, 8-ene) ¿Alguna vez lanzaste antes de tiempo? ¿Qué esperarías hoy antes de dar el botonazo?
