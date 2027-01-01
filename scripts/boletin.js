@@ -4,9 +4,9 @@
   'use strict';
   var EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,24}$/;
   var T = {
-    es: { badEmail: 'Revisa tu correo, parece incompleto.', sending: 'Apuntándote…', ok: 'Listo. Te llega el primer número.', okKit: 'Listo. Ya está abierto en este navegador.',
+    es: { badEmail: 'Revisa tu correo, parece incompleto.', sending: 'Apuntándote…', ok: 'Listo. Revisa tu correo: cada martes te llega el boletín.', okKit: 'Listo. Ya está abierto en este navegador.',
           rate: 'Muchos intentos seguidos. Prueba en una hora.', error: 'No se pudo. Prueba otra vez en un momento.' },
-    en: { badEmail: 'Check your email, it looks incomplete.', sending: 'Signing you up…', ok: 'Done. The first issue is on its way.', okKit: 'Done. It is now unlocked in this browser.',
+    en: { badEmail: 'Check your email, it looks incomplete.', sending: 'Signing you up…', ok: 'Done. Check your inbox: the letter lands every Tuesday.', okKit: 'Done. It is now unlocked in this browser.',
           rate: 'Too many tries in a row. Try again in an hour.', error: 'That did not work. Try again in a moment.' }
   };
   function lang() { return document.documentElement.lang === 'en' ? 'en' : 'es'; }
