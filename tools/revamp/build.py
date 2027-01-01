@@ -79,7 +79,7 @@ SEO = {
                   "Dónde buscar trabajo en la industria de videojuegos desde Latinoamérica, con guías de carrera y CV.", "/jobs"),
     "database.html": ("Estudios de videojuegos en Latinoamérica | Jorge Suárez",
                       "Estudios de videojuegos de Latinoamérica, con liga a su sitio.", "/database"),
-    "ecosistema.html": ("Videojuegos en México: comunidades, eventos y escuelas | Jorge Suárez", None, "/ecosistema"),
+    "ecosistema.html": ("Videojuegos en México: comunidades, eventos y escuelas por ciudad | Jorge Suárez", None, "/ecosistema"),
     "mexico-indie.html": ("Estudios indie de México: la pista de INDI-ES | Jorge Suárez",
                           "Estudios indie y eventos de México según INDI-ES. Es una pista para buscar, no un censo.", "/mexico-indie"),
     "industria.html": ("Industria de videojuegos en México y Latinoamérica: qué informes hay y qué dicen | Jorge Suárez", None, "/industria"),
@@ -101,7 +101,7 @@ SEO_EN = {
     "marketing.html": "Marketing for indie games: how to get your game known | Jorge Suárez",
     "jobs.html": "Game industry jobs in Latin America: openings, CV and career | Jorge Suárez",
     "database.html": "Game studios in Latin America | Jorge Suárez",
-    "ecosistema.html": "Video games in Mexico: communities, events and schools | Jorge Suárez",
+    "ecosistema.html": "Video games in Mexico: communities, events and schools by city | Jorge Suárez",
     "mexico-indie.html": "Indie studios in Mexico: leads from INDI-ES | Jorge Suárez",
     "industria.html": "The game industry in Mexico and Latin America: which reports exist and what they say | Jorge Suárez",
     "actividad.html": "Games and studios in Spanish: recent activity | Jorge Suárez",
@@ -316,6 +316,18 @@ def radar():
     s = p.read_text(encoding="utf-8")
     s = s.replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">', 1)
     p.write_text(s.replace("</head>", R.ld() + "</head>", 1), encoding="utf-8")
+
+def ecosistema():
+    """Directorio de México (ecosistema.html), desde tools/revamp/ecosistema.py. Reescritura del 1-ene-2027."""
+    import sys
+    sys.path.insert(0, str(HERE))
+    import ecosistema as E
+    (HERE / "ecosistema_body.html").write_text(E.cuerpo(), encoding="utf-8")
+    page("ecosistema.html", E.TITLE, E.DESC, "ecosistema_body.html", extra_js='<script src="scripts/ecosistema.js" defer></script>')
+    p = ROOT / "ecosistema.html"
+    s = p.read_text(encoding="utf-8")
+    s = s.replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">', 1)
+    p.write_text(s.replace("</head>", E.ld() + "</head>", 1), encoding="utf-8")
 
 def guias():
     """Guías propias: una página por guía más el índice. Devuelve [(archivo, título, ruta canónica)]."""
@@ -660,6 +672,7 @@ if __name__ == "__main__":
          "gracias_body.html")
     convocatorias()
     radar()
+    ecosistema()
     GUIAS_PAGS = guias()
     for _rel, _tit, _c in GUIAS_PAGS:
         SEO[_rel] = (_tit, None, _c)
@@ -678,7 +691,7 @@ if __name__ == "__main__":
         patch(path, prefix, current)
     noticias_semana()
     noticias_archivo()
-    for path, prefix in [("ecosistema.html", ""), ("ciclo.html", ""), ("actividad.html", ""), ("mexico-indie.html", ""), ("historico/2024-2025/index.html", "../../")]:
+    for path, prefix in [("ciclo.html", ""), ("actividad.html", ""), ("mexico-indie.html", ""), ("historico/2024-2025/index.html", "../../")]:
         if "  </main>" in (ROOT / path).read_text(encoding="utf-8"):
             creditos(path, prefix)
         else:

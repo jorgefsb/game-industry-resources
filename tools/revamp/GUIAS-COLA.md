@@ -27,8 +27,7 @@ Una guía por semana (tarea de los viernes). La meta: que cada búsqueda en espa
 
 Estas secciones nacieron de la estructura de otra fuente. Se rehacen con formato propio:
 
-1. `ecosistema.html`: pasa a ser un directorio que se puede filtrar por ciudad y por tipo (comunidad, evento, escuela), cada ficha con liga oficial revisada.
-2. `ciclo.html`: pasa a ser una ruta con las plantillas del kit y la calculadora metidas en cada etapa.
+1. `ciclo.html`: pasa a ser una ruta con las plantillas del kit y la calculadora metidas en cada etapa.
 
 ## Publicadas
 
@@ -36,6 +35,7 @@ Estas secciones nacieron de la estructura de otra fuente. Se rehacen con formato
    - Fuentes: documentación de Steamworks (incorporación, cuota, impuestos, pagos, precios), tabla 1 de tratados del IRS (rev. mayo 2023), W-8BEN del IRS y trámites del RFC del SAT. Todas en 200 el 13-nov-2026.
    - Ojo al revisar: la espera entre cuota y lanzamiento hoy es de 21 días (antes eran 30). El porcentaje de Steam no está en la documentación abierta; no se publicó cifra.
    - Sin «Lo que hemos visto»: EXPERIENCIA-JORGE.md no tiene nada sobre publicar en tienda todavía.
+   - Visitas (Pulso, 28 días al 1-ene): 9 vistas. Gamedev: 323 vistas, 213 visitas, 37 de google.com y 2 de ChatGPT. Pulso sigue sin dar orígenes por página.
    - Visitas (Pulso, 28 días al 31-dic): 10 vistas. Gamedev tuvo 38 visitas de google.com en total. Pulso sigue sin dar orígenes por página.
    - Visitas (Pulso, 28 días al 18-dic): 6 vistas. Gamedev tuvo 20 visitas de google.com en total. Lleva 5 semanas; sigue sin poder evaluarse «revisar título» porque Pulso no da orígenes por página.
    - Visitas (Pulso, 28 días al 11-dic): 8 vistas. Gamedev tuvo 19 visitas de google.com en total. Cumple 4 semanas: no se puede saber si alguna vino de buscador porque Pulso no da orígenes por página. No se marca «revisar título» sin ese dato; pedir orígenes por ruta en Pulso.
@@ -46,6 +46,7 @@ Estas secciones nacieron de la estructura de otra fuente. Se rehacen con formato
    - Ojo al revisar: Unity Pro «desde 2,310 dólares al año» y el tope de 200,000 de Personal cambian seguido. El precio de GameMaker Enterprise no se publicó porque la página no deja claro si es mensual o anual. La comisión base de Steam sigue sin estar en documentación abierta.
    - Sin cifras de sueldos ni rangos de presupuesto: no hay fuente pública con fecha y método para LATAM. El ejemplo de la cuenta usa números inventados y lo dice.
    - Sin «Lo que hemos visto»: EXPERIENCIA-JORGE.md no tiene nada sobre presupuestos todavía (la pregunta abierta 2 lo resolvería).
+   - Visitas (Pulso, 28 días al 1-ene): no aparece entre las 12 rutas más vistas (la última tiene 1 vista).
    - Visitas (Pulso, 28 días al 31-dic): no aparece entre las 12 rutas más vistas (la última tiene 1 vista).
    - Visitas (Pulso, 28 días al 18-dic): no aparece entre las 12 rutas más vistas (la última tiene 1 vista). Lleva 3 semanas.
    - Visitas (Pulso, 28 días al 11-dic): no aparece entre las 12 rutas más vistas (la última tiene 1 vista). Lleva 2 semanas.
@@ -59,6 +60,7 @@ Estas secciones nacieron de la estructura de otra fuente. Se rehacen con formato
    - Ojo al revisar (marzo de 2027): el IFT 1S2025 vivía en somosaudiencias.ift.org.mx, dominio que ya no resuelve; Abragames presentó un avance 2026 que al 4-dic solo estaba en prensa; GDC ahora saca informe en noviembre; el Steam Year in Review 2026 debe salir en marzo.
    - Corrección de paso: el archivo 2024-2025 decía «79% en desarrollo». La fuente dice que 79% de los empleos está en empresas de servicios. Corregido en `historico/2024-2025/`, `i18n.js` y `data/pulsos/2025.json`, ya con liga a Motor de Juegos.
    - Sin «Lo que hemos visto»: EXPERIENCIA-JORGE.md no tiene nada sobre leer informes o cifras del sector.
+   - Visitas (Pulso, 28 días al 1-ene): 2 vistas en /industria.
    - Visitas (Pulso, 28 días al 31-dic): 2 vistas en /industria.
    - Visitas (Pulso, 28 días al 18-dic): 3 vistas en /industria.
    - Visitas (Pulso, 28 días al 11-dic): 2 vistas en /industria.
@@ -71,6 +73,7 @@ Estas secciones nacieron de la estructura de otra fuente. Se rehacen con formato
    - Sin cifras de comisiones bancarias ni de PayPal, Payoneer o Wise: no hay fuente oficial única. No se interpreta si el IVA a 0% aplica: solo se dice qué lista el artículo 29.
    - Sin «Lo que hemos visto»: EXPERIENCIA-JORGE.md no tiene nada sobre cobrar del extranjero.
    - Enlaces que entran: guía de Steam desde México (paso 2 y siguiente paso) y la calculadora de presupuesto.
+   - Visitas (Pulso, 28 días al 1-ene): no aparece entre las 12 rutas más vistas (la última tiene 1 vista).
    - Visitas (Pulso, 28 días al 31-dic): no aparece entre las 12 rutas más vistas (la última tiene 1 vista).
    - Visitas (Pulso, 28 días al 18-dic): no aparece entre las 12 rutas más vistas (la última tiene 1 vista). Lleva 1 semana.
 
@@ -80,6 +83,7 @@ Estas secciones nacieron de la estructura de otra fuente. Se rehacen con formato
    - Ojo al revisar: las páginas de pitch cambian sin aviso (formularios, correos, filtros como el de Kinetic sobre IA generativa). Ninguna publica costo ni plazo de respuesta; la guía lo dice así.
    - Sin «Lo que hemos visto»: EXPERIENCIA-JORGE.md no tiene nada sobre pitch a publishers (la pregunta abierta 3 ayudaría).
    - Enlaces que salen: kit (#pitch y #publisher), convocatorias. Enlaces que entran: guía de cuánto cuesta (siguiente paso) y kit #publisher.
+   - Visitas (Pulso, 28 días al 1-ene): no aparece entre las 12 rutas más vistas (la última tiene 1 vista).
    - Visitas (Pulso, 28 días al 31-dic): no aparece entre las 12 rutas más vistas (la última tiene 1 vista).
 
 6. 2026-12-31 · Cómo conseguir tu primer trabajo en videojuegos desde Latinoamérica · `guias/primer-trabajo-en-videojuegos-latinoamerica.html` · https://gamedev.jorgesuarez.com.mx/guias/primer-trabajo-en-videojuegos-latinoamerica
@@ -89,9 +93,24 @@ Estas secciones nacieron de la estructura de otra fuente. Se rehacen con formato
    - Sin sueldos junior ni plazos: no hay fuente pública con fecha y método para la región.
    - Sin «Lo que hemos visto»: EXPERIENCIA-JORGE.md no tiene nada sobre contratar o empezar en la industria.
    - Enlaces que entran: `jobs.html` (Guías de carrera) y `guides/cv.html`, la página más vista del sitio.
+   - Visitas (Pulso, 28 días al 1-ene): no aparece entre las 12 rutas más vistas. Lleva 1 día.
+
+7. 2027-01-01 · Reescritura mensual: Ecosistema MX como directorio por ciudad y tipo · `ecosistema.html`, datos en `tools/revamp/ecosistema.py` · https://gamedev.jorgesuarez.com.mx/ecosistema
+   - Qué es: 31 fichas (15 comunidades y espacios, 7 eventos, 9 escuelas) con filtro por ciudad y tipo. El filtro queda en la URL: `/ecosistema?ciudad=gdl&tipo=evento`.
+   - Fuentes: la página oficial de cada ficha, abierta desde la Mac el 1-ene-2027, todas en 200. SODVI se enlaza a UNAM Global porque no se encontró sitio propio que abriera.
+   - Salió de la página: las cifras sin fuente (empresas, juegos, jugadores, universidades), las listas de estudios y juegos (viven en `database.html` y `mexico-indie.html`) y ADD México, que es una asociación de agencias de publicidad.
+   - No entraron y se dice en la página: AJIC (página vacía), Super Indie Games (sin sitio oficial), Electronic Game Show (el dominio es otro sitio), UVM (no dice campus) y UNIR (403).
+   - Ojo al revisar: faltan fechas 2027 de GCMX, GAMACON, Festival Pixelatl y Women Game Jam. Quitar la Global Game Jam del Cenart después del 31-ene (también se menciona en el primer párrafo de `RESPUESTA`) y Talent Land después del 29-abr. Confirmar en qué campus abre cada carrera de Amerike. IGDA Norte, IGDA Sur, MIMEC y Crea Videojuegos no muestran actividad reciente.
+   - Sin colegiaturas: no están completas y con fecha en las páginas de las escuelas.
+   - Sin «Lo que hemos visto»: EXPERIENCIA-JORGE.md no tiene nada sobre comunidades o escuelas.
+   - Enlaces que entran: portada, `database.html`, `industria.html` y el menú. Enlaces que salen: estudios, independientes, convocatorias, guía del primer trabajo y `entrar.html`.
+   - Visitas antes de la reescritura (Pulso, 28 días al 1-ene): 2 vistas en /ecosistema.
+   - Esta semana no hubo guía de la cola. Sigue «Cuántas wishlists necesita tu juego antes de lanzar en Steam» el 8-ene.
 
 ## Cómo se arma una guía (técnico)
 
 El contenido vive en `tools/revamp/guias.py` (lista `GUIAS`). `build.py` genera `guias/<slug>.html` y `guias/index.html`, las mete al menú, al diccionario SEO y al sitemap. Texto en ES y EN por bloque; se muestra uno u otro con `data-l`.
 
 El Radar de la industria vive aparte en `tools/revamp/radar.py` (lista `INFORMES` y `NO_LEIDOS`); `build.py` genera `industria.html` con la función `radar()`. Regla: un informe solo entra con cifras si se abrió en la fuente el día de la revisión.
+
+El directorio de México vive en `tools/revamp/ecosistema.py` (listas `FICHAS`, `CIUDADES` y `NO_ENTRARON`); `build.py` genera `ecosistema.html` con la función `ecosistema()` y `scripts/ecosistema.js` filtra. Regla: una ficha solo entra si su página oficial abre el día de la revisión.
