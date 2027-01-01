@@ -21,9 +21,12 @@ Reglas de cada pieza:
 - 2026-11-23 · Press kit en una página
 - 2026-11-30 · Guion de tráiler de 30 segundos
 - 2026-12-07 · Correo a un publisher o fondo
+- 2026-12-14 · Checklist de demo para festival o Next Fest
+- 2026-12-21 · Postmortem de una página
+- 2026-12-28 · Hoja de playtest
 
 ## En cola
-1. Checklist de demo para festival o Next Fest
-2. Postmortem de una página (qué salió, qué no, qué cambia)
-3. Hoja de playtest (qué observar y qué preguntar)
-4. Contrato de trabajo por encargo: puntos que revisar antes de firmar (sin asesoría legal; liga a fuentes)
+1. Contrato de trabajo por encargo: puntos que revisar antes de firmar (sin asesoría legal; liga a fuentes)
+2. Guion de devlog en video de 2 minutos (qué enseñar, en qué orden, cierre con lista de deseados)
+3. Calendario de 4 semanas de publicaciones para el juego (qué subir cada semana y dónde)
+4. Página de itch.io que se entiende en 10 segundos (checklist de portada, capturas y descripción)
